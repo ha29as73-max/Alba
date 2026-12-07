@@ -4,13 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Alba | علي حسين علوان</title>
-
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Alba">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#070b16">
-
 <script>
   try { document.documentElement.dataset.theme = localStorage.getItem('alba_theme') === 'light' ? 'light' : 'dark'; } catch(e) { document.documentElement.dataset.theme = 'dark'; }
 </script>
@@ -18,51 +14,35 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
-
 <style>
-:root{
-  --bg:#f3f5fb; --surface:#ffffff; --surface2:#eef1f9; --text:#0f172a; --muted:#64748b; --line:#e3e8f2;
-  --p1:#6366f1; --p2:#8b5cf6; --p3:#06b6d4; --ok:#10b981; --warn:#f59e0b; --bad:#ef4444;
-  --glass:rgba(255,255,255,.78); --shadow:0 10px 30px -12px rgba(30,41,90,.25);
-  --grad:linear-gradient(135deg,#6366f1 0%,#8b5cf6 55%,#06b6d4 120%);
-}
-[data-theme="dark"]{
-  --bg:#070b16; --surface:#111827; --surface2:#1a2236; --text:#f1f5f9; --muted:#94a3b8; --line:#232e47;
-  --glass:rgba(17,24,39,.78); --shadow:0 14px 34px -14px rgba(0,0,0,.7);
-}
+:root{--bg:#f3f5fb;--surface:#fff;--surface2:#eef1f9;--text:#0f172a;--muted:#64748b;--line:#e3e8f2;--p1:#6366f1;--p2:#8b5cf6;--p3:#06b6d4;--ok:#10b981;--warn:#f59e0b;--bad:#ef4444;--glass:rgba(255,255,255,.8);--shadow:0 10px 30px -12px rgba(30,41,90,.25);--grad:linear-gradient(135deg,#6366f1 0%,#8b5cf6 55%,#06b6d4 120%)}
+[data-theme="dark"]{--bg:#070b16;--surface:#111827;--surface2:#1a2236;--text:#f1f5f9;--muted:#94a3b8;--line:#232e47;--glass:rgba(17,24,39,.8);--shadow:0 14px 34px -14px rgba(0,0,0,.7)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
 body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;transition:background .3s,color .3s}
 [x-cloak]{display:none!important}
 button,input,textarea,select{font-family:inherit;color:inherit;border:none;outline:none;background:none}
 button{cursor:pointer}
-
-/* أيقونات */
+a{color:inherit}
 .ic{display:inline-grid;place-items:center;line-height:1;flex-shrink:0}
 .ic svg{width:1em;height:1em;display:block}
-
 .aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35}
 .aurora i:nth-child(1){width:340px;height:340px;background:#6366f1;top:-100px;right:-80px}
 .aurora i:nth-child(2){width:300px;height:300px;background:#06b6d4;bottom:-120px;left:-100px;opacity:.25}
 .aurora i:nth-child(3){width:240px;height:240px;background:#ec4899;top:45%;left:50%;opacity:.14}
 [data-theme="light"] .aurora i{opacity:.18}
-
 .app{position:relative;z-index:1;max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:110px}
-
-/* شاشات كاملة: بداية / دخول / إنشاء ملف */
 .full{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--bg);overflow-y:auto}
-.card{width:100%;max-width:400px;text-align:center;background:var(--glass);backdrop-filter:blur(24px);border:1px solid var(--line);border-radius:36px;padding:34px 24px;box-shadow:var(--shadow);position:relative;z-index:2;margin:auto}
+.card{width:100%;max-width:400px;text-align:center;background:var(--glass);backdrop-filter:blur(24px);border:1px solid var(--line);border-radius:36px;padding:34px 24px;box-shadow:var(--shadow);margin:auto}
 .logo-orb{width:84px;height:84px;margin:0 auto 16px;border-radius:28px;background:var(--grad);display:grid;place-items:center;font-size:44px;font-weight:900;color:#fff;font-style:italic;box-shadow:0 18px 40px -10px rgba(99,102,241,.7);transform:rotate(-6deg)}
 .pulse{animation:pulse 1.4s ease-in-out infinite}
 @keyframes pulse{50%{transform:rotate(-6deg) scale(1.1)}}
-.card h1{font-size:30px;font-weight:900;letter-spacing:-1px}
+.card h1{font-size:30px;font-weight:900}
 .card .lead{color:var(--muted);font-size:13px;font-weight:600;margin:6px 0 22px;line-height:1.7}
 .shake{animation:shake .4s}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 .err{color:var(--bad);font-size:12px;font-weight:700;margin-top:10px;min-height:18px}
 .ok-t{color:var(--ok)}
-
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px;border-radius:20px;font-weight:900;font-size:15px;color:#fff;background:var(--grad);box-shadow:0 12px 26px -10px rgba(99,102,241,.8);transition:.2s}
 .btn:active{transform:scale(.97)}
 .btn:disabled{opacity:.55;pointer-events:none}
@@ -76,7 +56,6 @@ button{cursor:pointer}
 .divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--line)}
 .link{color:var(--p1);font-weight:800;font-size:13px;margin-top:14px;display:inline-block}
 .link:disabled{color:var(--muted)}
-
 .inp{width:100%;padding:14px 16px;border-radius:18px;background:var(--surface2);border:2px solid transparent;font-size:14px;font-weight:700;text-align:right;transition:.2s}
 .inp:focus{border-color:var(--p1);box-shadow:0 0 0 4px rgba(99,102,241,.14)}
 .inp.center{text-align:center}
@@ -90,37 +69,41 @@ select.inp{appearance:none}
 .field{display:block;text-align:right;margin-top:14px}
 .field>span{display:block;font-size:11px;font-weight:800;color:var(--muted);margin:0 4px 6px}
 .hint{font-size:11px;font-weight:700;margin:6px 4px 0;min-height:16px;text-align:right}
-
-/* الهيدر */
 .top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;background:var(--glass);backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
-.icon-btn{width:42px;height:42px;border-radius:14px;background:var(--surface2);display:grid;place-items:center;font-size:20px;transition:.2s;flex-shrink:0}
+.icon-btn{width:42px;height:42px;border-radius:14px;background:var(--surface2);display:grid;place-items:center;font-size:20px;transition:.2s;flex-shrink:0;position:relative}
 .icon-btn:active{transform:scale(.88)}
 .spacer{width:42px;flex-shrink:0}
 .brand{flex:1;text-align:center;line-height:1.1}
 .brand b{font-size:24px;font-weight:900;font-style:italic;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .brand small{display:block;font-size:10px;font-weight:800;color:var(--muted);margin-top:2px}
 .avatar-sm{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2.5px solid var(--p1);cursor:pointer;flex-shrink:0}
-.top .grp{display:flex;gap:8px;align-items:center}
-
+.grp{display:flex;gap:8px;align-items:center}
 .page{padding:18px 16px;animation:rise .35s ease both}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .h2{font-size:20px;font-weight:900;margin-bottom:4px;display:flex;align-items:center;gap:8px}
 .h2 .ic{color:var(--p1);font-size:24px}
 .sub{color:var(--muted);font-size:12px;font-weight:600;margin-bottom:16px}
-
-.hero{position:relative;height:190px;border-radius:32px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:22px}
-.hero img{width:100%;height:100%;object-fit:cover}
-.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,22,.1) 20%,rgba(7,11,22,.85))}
-.hero-in{position:absolute;inset:auto 18px 16px 18px;z-index:2;color:#fff}
+.badge-n{position:absolute;top:-4px;left:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--bad);color:#fff;font-size:10px;font-weight:900;display:grid;place-items:center}
+/* slider */
+.hero{position:relative;height:200px;border-radius:32px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:20px;background:var(--surface2)}
+.hero .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .9s,transform 5s}
+.hero .slide.on{opacity:1;transform:scale(1)}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,22,.05) 25%,rgba(7,11,22,.85));pointer-events:none}
+.hero-in{position:absolute;inset:auto 18px 16px 18px;z-index:2;color:#fff;pointer-events:none}
 .hero-in .tag{display:inline-block;font-size:10px;font-weight:800;padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);margin-bottom:8px}
 .hero-in h2{font-size:22px;font-weight:900}
 .hero-in p{font-size:12px;opacity:.8;font-weight:600}
-.hero-edit{position:absolute;top:12px;left:12px;z-index:3;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.2);backdrop-filter:blur(10px);display:grid;place-items:center;cursor:pointer;border:1px solid rgba(255,255,255,.3);color:#fff;font-size:19px}
-
+.hero-edit{position:absolute;top:12px;left:12px;z-index:3;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.2);backdrop-filter:blur(10px);display:grid;place-items:center;border:1px solid rgba(255,255,255,.3);color:#fff;font-size:19px}
+.dots{position:absolute;top:16px;right:16px;z-index:3;display:flex;gap:5px}
+.dots i{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.45);transition:.3s;cursor:pointer}
+.dots i.on{width:20px;background:#fff}
 .sec-title{display:flex;align-items:center;gap:8px;font-weight:900;font-size:15px;margin:6px 2px 12px}
 .sec-title .ic{color:var(--p1);font-size:18px}
 .sec-title::after{content:'';flex:1;height:1px;background:var(--line)}
-
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
+.q-item{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:14px 6px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;font-weight:800;box-shadow:var(--shadow);position:relative}
+.q-item:active{transform:scale(.95)}
+.q-item .qi{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:22px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .cls{position:relative;overflow:hidden;min-height:112px;border-radius:26px;padding:16px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;box-shadow:0 14px 26px -14px var(--c1);transition:.2s;text-align:right}
 .cls:active{transform:scale(.96)}
@@ -130,29 +113,25 @@ select.inp{appearance:none}
 .cls .ic{position:absolute;top:12px;right:14px;font-size:28px}
 .cls small{font-size:10px;font-weight:700;opacity:.8}
 .cls b{font-size:15px;font-weight:900;line-height:1.25}
-
-.row-card{display:flex;align-items:center;gap:14px;padding:16px;border-radius:24px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);margin-bottom:12px;cursor:pointer;transition:.2s;text-align:right;width:100%}
+.row-card{display:flex;align-items:center;gap:14px;padding:16px;border-radius:24px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);margin-bottom:12px;cursor:pointer;transition:.2s;text-align:right;width:100%;position:relative}
 .row-card:active{transform:scale(.98)}
-.row-ico{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;font-size:25px;flex-shrink:0;color:#fff}
+.row-ico{width:52px;height:52px;border-radius:17px;display:grid;place-items:center;font-size:26px;flex-shrink:0;color:#fff}
+.row-card .tx{flex:1;min-width:0}
 .row-card b{display:block;font-size:15px;font-weight:800}
 .row-card small{color:var(--muted);font-size:11px;font-weight:600}
 .row-card .chev{margin-right:auto;color:var(--muted);font-size:18px}
-
-.tile{position:relative;overflow:hidden;min-height:130px;border-radius:28px;padding:16px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-weight:900;cursor:pointer;transition:.2s;box-shadow:0 16px 28px -16px var(--c1);text-align:center}
+.tile{position:relative;overflow:hidden;min-height:116px;border-radius:28px;padding:16px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-weight:900;cursor:pointer;transition:.2s;box-shadow:0 16px 28px -16px var(--c1);text-align:center}
 .tile::before{content:'';position:absolute;inset:0;background:linear-gradient(145deg,var(--c1),var(--c2))}
 .tile>*{position:relative}
 .tile .ic{font-size:36px}
 .tile:active{transform:scale(.95)}
-
-.sec-pill{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:26px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);margin-bottom:12px;font-weight:900;font-size:18px;transition:.2s;width:100%;text-align:right}
+.sec-pill{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:26px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);margin-bottom:12px;font-weight:900;font-size:18px;width:100%;text-align:right}
 .sec-pill:active{transform:scale(.97)}
 .sec-pill .let{width:54px;height:54px;border-radius:18px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:24px}
 .banner{padding:20px;border-radius:28px;background:var(--grad);color:#fff;margin-bottom:18px;box-shadow:0 18px 34px -16px rgba(99,102,241,.8)}
 .banner h2{font-size:22px;font-weight:900}
 .banner p{font-size:12px;opacity:.85;font-weight:600}
-
 .title-input{width:100%;text-align:center;font-size:20px;font-weight:900;padding:12px;border-radius:18px;background:var(--surface);border:1px solid var(--line);margin-bottom:14px}
-.title-input:focus:not(:disabled){border-color:var(--p1)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
 .stat{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:12px 6px;text-align:center}
 .stat b{display:block;font-size:20px;font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -162,54 +141,19 @@ select.inp{appearance:none}
 .search input{flex:1;padding:14px 0;font-size:14px;font-weight:600;text-align:right}
 .list-box{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:12px;box-shadow:var(--shadow)}
 .scroll-v{max-height:52vh;overflow-y:auto;padding:2px}
-.t-row{display:flex;align-items:center;gap:8px;padding:6px;border-radius:18px}
+.t-row{display:flex;align-items:center;gap:8px;padding:6px}
 .t-row .no{width:28px;text-align:center;font-size:11px;font-weight:900;color:var(--muted)}
 .t-row input.name{flex:1;min-width:0;padding:13px 14px;border-radius:16px;background:var(--surface2);font-size:13px;font-weight:700;text-align:right}
 .t-row input.mid{width:96px;padding:13px 6px;border-radius:16px;background:rgba(99,102,241,.12);color:var(--p1);font-size:12px;font-weight:800;text-align:center}
 .mark{width:58px;padding:13px 4px;border-radius:16px;font-size:15px;font-weight:900;text-align:center;color:#fff}
-.mark.g{background:var(--ok)} .mark.y{background:var(--warn)} .mark.r{background:var(--bad)} .mark.n{background:var(--p1)}
+.mark.g{background:var(--ok)}.mark.y{background:var(--warn)}.mark.r{background:var(--bad)}.mark.n{background:var(--p1)}
 .x-btn{width:34px;height:34px;border-radius:12px;background:rgba(239,68,68,.12);color:var(--bad);font-size:18px;display:grid;place-items:center;flex-shrink:0}
 .actions{display:flex;gap:10px;margin-top:14px}
 .add-btn{flex:1;padding:14px;border:2px dashed var(--p1);border-radius:18px;font-weight:900;font-size:13px;color:var(--p1);display:flex;align-items:center;justify-content:center;gap:6px}
 .empty{text-align:center;padding:36px 10px;color:var(--muted);font-weight:700;font-size:13px}
-.empty .ic{font-size:44px;margin-bottom:8px;opacity:.7;display:grid}
-
-/* القناة */
-.chan{display:flex;flex-direction:column;height:calc(100vh - 78px - env(safe-area-inset-top))}
-.chan-head{margin:12px 16px 0;padding:12px 16px;border-radius:22px;background:var(--surface);border:1px solid var(--line);font-weight:900;font-size:14px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow)}
-.chan-head .dot{width:36px;height:36px;border-radius:12px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:19px}
-.chan-head img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--p1)}
-.chan-head small{display:block;font-size:11px;color:var(--muted);font-weight:700}
-.chan-head.click{cursor:pointer}
-.chat{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:14px}
-.msg{display:flex;gap:10px;max-width:92%;animation:rise .3s both;align-self:flex-start}
-.msg.mine{flex-direction:row-reverse;align-self:flex-end}
-.msg .av{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--line);flex-shrink:0;cursor:pointer;transition:.2s}
-.msg .av:active{transform:scale(.88)}
-.bubble{background:var(--surface);border:1px solid var(--line);border-radius:6px 22px 22px 22px;padding:10px 14px;box-shadow:var(--shadow);min-width:110px}
-.msg.mine .bubble{background:var(--grad);color:#fff;border:none;border-radius:22px 6px 22px 22px}
-.bubble .who{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:3px}
-.bubble .who b{font-size:11px;font-weight:900;color:var(--p1);cursor:pointer}
-.bubble .who b i{font-style:normal;font-weight:700;opacity:.65;margin-right:4px}
-.msg.mine .who b{color:#fff}
-.bubble .who small{font-size:9px;opacity:.6;font-weight:700}
-.bubble p{font-size:14px;font-weight:600;line-height:1.7;white-space:pre-wrap;word-break:break-word}
-.bubble img.pic{width:100%;border-radius:16px;margin-top:8px;display:block}
-.bubble .del{font-size:11px;font-weight:800;opacity:.7;margin-top:6px;display:flex;align-items:center;gap:4px}
-.composer{margin:0 16px calc(env(safe-area-inset-bottom) + 14px);padding:10px;border-radius:28px;background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--line);box-shadow:var(--shadow)}
-.composer .prev{position:relative;width:84px;margin:4px 6px 8px}
-.composer .prev img{width:84px;height:84px;object-fit:cover;border-radius:16px}
-.composer .prev button{position:absolute;top:-6px;left:-6px;width:24px;height:24px;border-radius:50%;background:var(--bad);color:#fff;display:grid;place-items:center;font-size:14px}
-.composer .line{display:flex;align-items:flex-end;gap:8px}
-.composer textarea{flex:1;resize:none;max-height:110px;min-height:46px;padding:12px 14px;border-radius:20px;background:var(--surface2);font-size:14px;font-weight:600;text-align:right}
-.send{width:46px;height:46px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;flex-shrink:0;box-shadow:0 8px 18px -6px rgba(99,102,241,.8);font-size:20px}
-.send .ic{transform:scaleX(-1)}
-.attach{width:46px;height:46px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;cursor:pointer;flex-shrink:0;font-size:20px;color:var(--muted)}
-
-/* ملفات */
+.empty .ic{font-size:44px;margin:0 auto 8px;opacity:.7;display:grid}
 .profile{background:var(--surface);border:1px solid var(--line);border-radius:34px;overflow:hidden;box-shadow:var(--shadow)}
 .cover{height:110px;background:var(--grad);position:relative}
-.cover::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 120%,rgba(255,255,255,.3),transparent 60%)}
 .pf-body{padding:0 22px 24px;text-align:center}
 .pf-av{position:relative;width:112px;height:112px;margin:-56px auto 10px}
 .pf-av img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:5px solid var(--surface);box-shadow:var(--shadow);background:var(--surface)}
@@ -219,33 +163,34 @@ select.inp{appearance:none}
 .pf-bio{color:var(--muted);font-size:13px;font-weight:600;line-height:1.8;margin:10px 0 4px;white-space:pre-wrap}
 .role{display:inline-flex;align-items:center;gap:5px;padding:5px 14px;border-radius:99px;background:rgba(245,158,11,.15);color:var(--warn);font-size:11px;font-weight:900}
 .role .ic{font-size:14px}
-.pf-actions{display:flex;gap:10px;margin-top:20px}
-
-/* قوائم المستخدمين */
-.user-row{display:flex;align-items:center;gap:12px;padding:12px;border-radius:22px;background:var(--surface);border:1px solid var(--line);margin-bottom:10px;cursor:pointer;text-align:right;width:100%;transition:.2s}
+.pf-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.pf-actions .btn{flex:1;min-width:130px}
+.user-row{display:flex;align-items:center;gap:12px;padding:12px;border-radius:22px;background:var(--surface);border:1px solid var(--line);margin-bottom:10px;cursor:pointer;text-align:right;width:100%}
 .user-row:active{transform:scale(.98)}
 .user-row img{width:50px;height:50px;border-radius:50%;object-fit:cover;border:2px solid var(--line);flex-shrink:0}
 .user-row .tx{flex:1;min-width:0}
 .user-row b{display:block;font-size:14px;font-weight:800}
 .user-row small{display:block;font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.user-row .tm{font-size:10px;color:var(--muted);font-weight:700;align-self:flex-start;margin-top:4px}
+.user-row .meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px;align-self:flex-start;margin-top:2px}
+.user-row .tm{font-size:10px;color:var(--muted);font-weight:700}
+.user-row .cnt{min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--p1);color:#fff;font-size:11px;font-weight:900;display:grid;place-items:center}
 .uname{direction:ltr;display:inline-block}
-
-/* الشريط السفلي */
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{flex:1;padding:10px;border-radius:14px;background:var(--surface2);font-size:12px;font-weight:800;color:var(--muted)}
+.tabs button.on{background:var(--grad);color:#fff}
 .nav{position:fixed;z-index:60;bottom:calc(env(safe-area-inset-bottom) + 14px);left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:440px;height:70px;border-radius:30px;background:var(--glass);backdrop-filter:blur(24px);border:1px solid var(--line);box-shadow:0 20px 40px -14px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:space-around;padding:0 8px}
-.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:800;color:var(--muted);padding:8px 0;border-radius:20px;transition:.2s}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:800;color:var(--muted);padding:8px 0;position:relative}
 .nav button .ic{font-size:24px;transition:.2s}
 .nav button.on{color:var(--p1)}
 .nav button.on .ic{transform:translateY(-2px) scale(1.12)}
-
-.toast{position:fixed;top:calc(env(safe-area-inset-top) + 16px);left:50%;transform:translateX(-50%);z-index:3000;padding:13px 22px;border-radius:99px;font-weight:800;font-size:13px;color:#fff;box-shadow:var(--shadow);display:flex;gap:8px;align-items:center;max-width:92%}
-.toast.ok{background:#059669} .toast.bad{background:#e11d48} .toast.info{background:#4f46e5}
+.nav .badge-n{top:2px;left:50%;margin-left:6px}
+.toast{position:fixed;top:calc(env(safe-area-inset-top) + 16px);left:50%;transform:translateX(-50%);z-index:6000;padding:13px 22px;border-radius:99px;font-weight:800;font-size:13px;color:#fff;box-shadow:var(--shadow);max-width:92%}
+.toast.ok{background:#059669}.toast.bad{background:#e11d48}.toast.info{background:#4f46e5}
 .modal-bg{position:fixed;inset:0;z-index:2500;background:rgba(2,6,23,.6);backdrop-filter:blur(8px);display:flex;align-items:flex-end;justify-content:center;padding:16px}
-.modal{width:100%;max-width:440px;background:var(--surface);border-radius:32px;padding:26px 22px;border:1px solid var(--line);animation:rise .3s both}
+.modal{width:100%;max-width:440px;max-height:88vh;overflow-y:auto;background:var(--surface);border-radius:32px;padding:26px 22px;border:1px solid var(--line);animation:rise .3s both}
 .modal h3{font-size:18px;font-weight:900;text-align:center;margin-bottom:6px}
 .modal p{font-size:13px;color:var(--muted);text-align:center;margin-bottom:18px;font-weight:600}
 .modal .two{display:flex;gap:10px;margin-top:14px}
-
 .admin-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:var(--surface2);margin-bottom:8px}
 .admin-item img{width:40px;height:40px;border-radius:50%;object-fit:cover}
 .admin-item b{font-size:13px;font-weight:800;display:block}
@@ -255,15 +200,144 @@ select.inp{appearance:none}
 @keyframes sk{to{background-position:-200% 0}}
 ::-webkit-scrollbar{width:0}
 </style>
+<style>
+/* المراسلة */
+.chan{display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:480px;margin:0 auto}
+.chan-head{margin:calc(env(safe-area-inset-top) + 10px) 12px 0;padding:10px 12px;border-radius:24px;background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--line);display:flex;align-items:center;gap:10px;box-shadow:var(--shadow)}
+.chan-head .back{width:38px;height:38px;border-radius:13px;background:var(--surface2);display:grid;place-items:center;font-size:19px}
+.chan-head .hav{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--p1);flex-shrink:0}
+.chan-head .dotic{width:44px;height:44px;border-radius:15px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:22px;flex-shrink:0}
+.chan-head .ht{flex:1;min-width:0;cursor:pointer}
+.chan-head .ht b{display:block;font-size:14px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chan-head .ht small{display:block;font-size:11px;font-weight:700;color:var(--muted)}
+.chan-head .ht small.live{color:var(--ok)}
+.chan-head .hb{width:38px;height:38px;border-radius:13px;background:var(--surface2);display:grid;place-items:center;font-size:19px;color:var(--p1)}
+.chat{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:3px}
+.rw{display:flex;flex-direction:column}
+.day{align-self:center;margin:10px 0 6px}
+.day span{background:var(--surface2);color:var(--muted);font-size:11px;font-weight:800;padding:5px 14px;border-radius:99px}
+.sys{align-self:center;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:12px;font-weight:700;color:var(--muted);margin:6px 0}
+.sys .ic{color:var(--p1);font-size:15px}
+.sys button{color:var(--p1);font-weight:900;font-size:12px}
+.msg{display:flex;gap:8px;max-width:86%;align-self:flex-start;margin-top:6px;animation:rise .25s both}
+.msg.mine{flex-direction:row-reverse;align-self:flex-end}
+.msg .av{width:34px;height:34px;border-radius:50%;object-fit:cover;flex-shrink:0;cursor:pointer;align-self:flex-end}
+.bubble{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:6px 20px 20px 20px;padding:8px 12px 6px;box-shadow:0 4px 14px -8px rgba(0,0,0,.35);min-width:92px;max-width:100%}
+.msg.mine .bubble{background:var(--grad);color:#fff;border:none;border-radius:20px 6px 20px 20px}
+.msg.hl .bubble{box-shadow:0 0 0 2px var(--warn)}
+.bubble .who{font-size:11px;font-weight:900;color:var(--p1);margin-bottom:2px;cursor:pointer;display:flex;gap:6px;align-items:center}
+.bubble .who i{font-style:normal;opacity:.6;font-weight:700;direction:ltr}
+.bubble p{font-size:14px;font-weight:600;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.bubble p a{text-decoration:underline;word-break:break-all}
+.mention{color:var(--p1);font-weight:900;cursor:pointer}
+.msg.mine .mention{color:#fde68a}
+.bubble .pic{display:block;max-width:100%;max-height:300px;border-radius:14px;margin:2px 0 4px;cursor:zoom-in}
+.bubble .meta{display:flex;align-items:center;justify-content:flex-end;gap:4px;font-size:10px;opacity:.65;font-weight:700;margin-top:2px}
+.bubble .meta .ic{font-size:14px}
+.bubble .meta .rd{color:#67e8f9;opacity:1}
+.bubble .more{position:absolute;top:4px;left:6px;opacity:0;font-size:15px;color:var(--muted);transition:.2s}
+.bubble:hover .more,.bubble:focus-within .more{opacity:.8}
+@media (hover:none){.bubble .more{opacity:.45}}
+.quote{background:rgba(99,102,241,.12);border-right:3px solid var(--p1);border-radius:10px;padding:5px 9px;margin-bottom:5px;font-size:12px;font-weight:700;cursor:pointer}
+.quote b{display:block;font-size:11px;color:var(--p1)}
+.quote span{display:block;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msg.mine .quote{background:rgba(255,255,255,.18);border-color:#fff}
+.msg.mine .quote b{color:#fff}
+.reacts{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.reacts button{display:flex;align-items:center;gap:3px;padding:2px 8px;border-radius:99px;background:var(--surface2);font-size:11px;font-weight:900;color:var(--text);border:1px solid var(--line)}
+.reacts button.me{border-color:var(--p1);background:rgba(99,102,241,.15)}
+.reacts .ic{font-size:13px;color:var(--p1)}
+.voice{display:flex;align-items:center;gap:10px;min-width:210px;padding:2px 0}
+.voice .pl{width:38px;height:38px;border-radius:50%;background:var(--p1);color:#fff;display:grid;place-items:center;font-size:17px;flex-shrink:0}
+.msg.mine .voice .pl{background:#fff;color:var(--p1)}
+.voice .bar{flex:1;height:5px;border-radius:9px;background:rgba(127,127,127,.3);overflow:hidden}
+.voice .bar i{display:block;height:100%;background:var(--p1);width:0;transition:width .2s linear}
+.msg.mine .voice .bar i{background:#fff}
+.voice small{font-size:11px;font-weight:800;opacity:.75;min-width:34px;text-align:left}
+.filec{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:200px}
+.filec .fi{width:40px;height:40px;border-radius:12px;background:rgba(99,102,241,.15);color:var(--p1);display:grid;place-items:center;font-size:20px}
+.msg.mine .filec .fi{background:rgba(255,255,255,.22);color:#fff}
+.filec span{flex:1;font-size:13px;font-weight:700;word-break:break-all}
+.composer{margin:0 12px calc(env(safe-area-inset-bottom) + 12px);padding:8px;border-radius:28px;background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--line);box-shadow:var(--shadow);position:relative}
+.cbar{display:flex;align-items:center;gap:8px;background:var(--surface2);border-radius:14px;padding:7px 10px;margin:0 4px 8px;font-size:12px;font-weight:700}
+.cbar .ic{color:var(--p1);font-size:17px}
+.cbar span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbar button{color:var(--muted);font-size:17px;display:grid}
+.composer .line{display:flex;align-items:flex-end;gap:6px}
+.composer textarea{flex:1;resize:none;max-height:110px;min-height:44px;padding:11px 14px;border-radius:22px;background:var(--surface2);font-size:14px;font-weight:600;text-align:right}
+.cbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;font-size:21px;cursor:pointer}
+.cbtn.soft{background:var(--surface2);color:var(--muted)}
+.cbtn.main{background:var(--grad);color:#fff;box-shadow:0 8px 18px -6px rgba(99,102,241,.8)}
+.cbtn.main .ic.flip{transform:scaleX(-1)}
+.rec{display:flex;align-items:center;gap:12px;padding:4px 8px}
+.rec .dot{width:12px;height:12px;border-radius:50%;background:var(--bad);animation:pulse2 1s infinite}
+@keyframes pulse2{50%{opacity:.25}}
+.rec b{flex:1;font-size:16px;font-weight:900;direction:ltr;text-align:right}
+.mpop{position:absolute;bottom:calc(100% + 8px);right:8px;left:8px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;z-index:5}
+.mpop button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 14px;text-align:right}
+.mpop button:active{background:var(--surface2)}
+.mpop img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.mpop b{font-size:13px;font-weight:800;display:block}
+.mpop small{font-size:11px;color:var(--muted);direction:ltr;display:block;text-align:right}
+.sheet{width:100%;max-width:440px;background:var(--surface);border-radius:30px 30px 24px 24px;padding:16px;border:1px solid var(--line);animation:rise .25s both}
+.sheet .rx{display:flex;justify-content:space-around;background:var(--surface2);border-radius:20px;padding:8px;margin-bottom:10px}
+.sheet .rx button{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;color:var(--p1)}
+.sheet .rx button:active{background:var(--surface)}
+.sheet .it{display:flex;align-items:center;gap:12px;width:100%;padding:13px 10px;font-size:14px;font-weight:800;border-radius:14px;text-align:right}
+.sheet .it:active{background:var(--surface2)}
+.sheet .it .ic{font-size:20px;color:var(--p1)}
+.sheet .it.red,.sheet .it.red .ic{color:var(--bad)}
+.lightbox{position:fixed;inset:0;z-index:5000;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:14px}
+.lightbox img{max-width:100%;max-height:100%;border-radius:12px}
+.lightbox button{position:absolute;top:calc(env(safe-area-inset-top) + 14px);left:14px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:20px;display:grid;place-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{display:flex;align-items:center;gap:6px;background:rgba(99,102,241,.14);color:var(--p1);padding:5px 6px 5px 12px;border-radius:99px;font-size:12px;font-weight:800}
+.chip button{display:grid;font-size:14px}
+.sl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.sl-grid div{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden}
+.sl-grid img{width:100%;height:100%;object-fit:cover}
+.sl-grid button{position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;display:grid;place-items:center;font-size:14px}
+.rep{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
+.rep .rl{display:flex;gap:8px;font-size:12px;font-weight:800;margin-bottom:4px}
+.rep .rl span{color:var(--muted);min-width:64px}
+.rep .rt{background:var(--surface2);border-radius:14px;padding:10px;font-size:13px;font-weight:600;line-height:1.7;margin:8px 0;white-space:pre-wrap}
+.rep .rb{display:flex;gap:8px}
+.rep .rb .btn{padding:10px;font-size:12px;border-radius:14px}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;font-weight:700}
+.kv:last-child{border:none}
+.kv span:first-child{color:var(--muted)}
+.kv span:last-child{text-align:left;direction:ltr;word-break:break-all}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:14px 16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.box h4{font-size:14px;font-weight:900;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.box h4 .ic{color:var(--p1);font-size:18px}
+/* المكالمات */
+.callui{position:fixed;inset:0;z-index:4000;background:radial-gradient(circle at 50% 0,#1e1b4b,#050816 70%);color:#fff;display:flex;flex-direction:column}
+.call-top{text-align:center;padding:calc(env(safe-area-inset-top) + 24px) 16px 8px}
+.call-top b{display:block;font-size:20px;font-weight:900}
+.call-top small{font-size:13px;opacity:.7;font-weight:700}
+.call-grid{flex:1;display:grid;gap:10px;padding:10px;grid-template-columns:1fr;grid-auto-rows:1fr;min-height:0}
+.call-grid[data-n="2"],.call-grid[data-n="3"],.call-grid[data-n="4"]{grid-template-columns:1fr 1fr}
+.call-grid[data-n="5"],.call-grid[data-n="6"],.call-grid[data-n="7"],.call-grid[data-n="8"]{grid-template-columns:1fr 1fr}
+.tile-c{position:relative;border-radius:24px;overflow:hidden;background:#111a33;display:grid;place-items:center;min-height:0}
+.tile-c video.rv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.tile-c video.rv.aud{width:1px;height:1px;opacity:0}
+.tile-c .big{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.25)}
+.tile-c .nm{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.55);padding:4px 12px;border-radius:99px;font-size:12px;font-weight:800;z-index:2}
+.tile-c .ring{animation:pulse3 1.6s infinite}
+@keyframes pulse3{0%{box-shadow:0 0 0 0 rgba(99,102,241,.7)}100%{box-shadow:0 0 0 40px rgba(99,102,241,0)}}
+.pip{position:absolute;bottom:130px;left:14px;width:104px;height:150px;object-fit:cover;border-radius:18px;border:2px solid rgba(255,255,255,.4);background:#000;transform:scaleX(-1);z-index:5}
+.call-ctl{display:flex;justify-content:center;gap:16px;padding:16px 16px calc(env(safe-area-inset-bottom) + 28px)}
+.call-ctl button{width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:26px;display:grid;place-items:center;backdrop-filter:blur(10px)}
+.call-ctl button.off{background:#fff;color:#111}
+.call-ctl button.end{background:#ef4444}
+.call-ctl button.end .ic{transform:rotate(135deg)}
+.call-ctl button.acc{background:#10b981}
+</style>
 </head>
-
 <body x-data="app()" x-init="boot()" x-cloak>
 <div class="aurora"><i></i><i></i><i></i></div>
-
-<!-- Toast -->
 <div class="toast" :class="toast.type" x-show="toast.show" x-transition x-text="toast.msg"></div>
 
-<!-- نافذة التأكيد -->
 <div class="modal-bg" x-show="confirmBox.open" x-transition.opacity @click.self="confirmBox.open=false">
   <div class="modal">
     <h3>تأكيد العملية</h3>
@@ -275,40 +349,27 @@ select.inp{appearance:none}
   </div>
 </div>
 
-<!-- شاشة البداية -->
-<div class="full" x-show="!booted">
-  <div class="logo-orb pulse">A</div>
-</div>
+<div class="full" x-show="!booted"><div class="logo-orb pulse">A</div></div>
 
 <!-- تسجيل الدخول -->
 <div class="full" x-show="booted && !session" x-transition.opacity>
   <div class="card" :class="shake && 'shake'">
     <div class="logo-orb">A</div>
     <h1>Alba</h1>
-    <p class="lead" x-text="authStep === 'otp' ? 'أدخلنا رمز التحقق المرسل إلى ' + email : 'منصتك التعليمية • علي حسين علوان'"></p>
-
+    <p class="lead" x-text="authStep === 'otp' ? 'أدخل رمز التحقق المرسل إلى ' + email : 'منصتك التعليمية • علي حسين علوان'"></p>
     <template x-if="authStep === 'choose'">
       <div>
-        <button class="btn btn-google" @click="googleLogin()" :disabled="busy">
-          <span x-html="googleLogo()"></span> المتابعة باستخدام Google
-        </button>
+        <button class="btn btn-google" @click="googleLogin()" :disabled="busy"><span x-html="googleLogo()"></span> المتابعة باستخدام Google</button>
         <div class="divider">أو بالبريد الإلكتروني</div>
-        <div class="with-ic">
-          <span class="ic" x-html="ic('mail')"></span>
-          <input type="email" class="inp ltr" x-model.trim="email" @keydown.enter="sendCode()" placeholder="name@email.com" autocomplete="email" inputmode="email">
-        </div>
-        <button class="btn" style="margin-top:12px" @click="sendCode()" :disabled="busy">
-          <span class="ic" x-html="ic('send')"></span> إرسال رمز الدخول
-        </button>
+        <div class="with-ic"><span class="ic" x-html="ic('mail')"></span>
+          <input type="email" class="inp ltr" x-model.trim="email" @keydown.enter="sendCode()" placeholder="name@email.com" autocomplete="email" inputmode="email"></div>
+        <button class="btn" style="margin-top:12px" @click="sendCode()" :disabled="busy"><span class="ic" x-html="ic('send')"></span> إرسال رمز الدخول</button>
       </div>
     </template>
-
     <template x-if="authStep === 'otp'">
       <div>
         <input type="text" class="inp code" x-model.trim="otp" maxlength="8" inputmode="numeric" autocomplete="one-time-code" placeholder="••••••" @keydown.enter="verifyCode()">
-        <button class="btn" style="margin-top:12px" @click="verifyCode()" :disabled="busy || otp.length < 6">
-          <span class="ic" x-html="ic('check')"></span> تأكيد ودخول
-        </button>
+        <button class="btn" style="margin-top:12px" @click="verifyCode()" :disabled="busy || otp.length < 6"><span class="ic" x-html="ic('check')"></span> تأكيد ودخول</button>
         <button class="link" :disabled="cooldown > 0" @click="sendCode()" x-text="cooldown > 0 ? 'إعادة الإرسال بعد ' + cooldown + ' ث' : 'إعادة إرسال الرمز'"></button><br>
         <button class="link" style="color:var(--muted)" @click="authStep='choose'; otp=''; authErr=''">تغيير البريد</button>
       </div>
@@ -317,35 +378,27 @@ select.inp{appearance:none}
   </div>
 </div>
 
-<!-- إنشاء الملف الشخصي (أول دخول) -->
+<!-- إنشاء الملف الشخصي -->
 <template x-if="session && !me && booted">
-  <div class="full">
-    <div class="card">
-      <div class="pf-av" style="margin-top:0">
-        <img :src="avatarOf({avatar: form.avatar}, form.name)" alt="">
-        <label><span class="ic" x-html="ic('camera')"></span><input type="file" accept="image/*" hidden @change="pickAvatar($event)"></label>
-      </div>
-      <h1 style="font-size:24px">أكمل ملفك الشخصي</h1>
-      <p class="lead">اختر اسمك ويوزرك ليجدك زملاؤك ويراسلوك</p>
-
-      <label class="field" style="margin-top:0"><span>الاسم</span><input class="inp" x-model="form.name" placeholder="اسمك الكامل" maxlength="40"></label>
-      <label class="field"><span>اليوزر</span>
-        <div class="with-ic"><span class="ic" x-html="ic('at')"></span>
-          <input class="inp ltr" x-model="form.username" @input="onUname()" placeholder="username" maxlength="20" autocapitalize="none" autocomplete="off"></div>
-        <div class="hint" :class="unameState==='ok' ? 'ok-t' : ''" :style="['taken','invalid'].includes(unameState) ? 'color:var(--bad)' : ''" x-text="unameMsg()"></div>
-      </label>
-      <label class="field"><span>نبذة (اختياري)</span><textarea class="inp" x-model="form.bio" maxlength="160" placeholder="تحدث عن نفسك..."></textarea></label>
-      <button class="btn" style="margin-top:18px" @click="saveProfile(true)" :disabled="busy || unameState !== 'ok' || !form.name.trim()">ابدأ الآن</button>
-      <button class="link" style="color:var(--muted)" @click="signOut()">تسجيل الخروج</button>
-    </div>
-  </div>
+  <div class="full"><div class="card">
+    <div class="pf-av" style="margin-top:0"><img :src="avatarOf({avatar: form.avatar}, form.name)" alt="">
+      <label><span class="ic" x-html="ic('camera')"></span><input type="file" accept="image/*" hidden @change="pickAvatar($event)"></label></div>
+    <h1 style="font-size:24px">أكمل ملفك الشخصي</h1>
+    <p class="lead">اختر اسمك ويوزرك ليجدك زملاؤك ويراسلوك</p>
+    <label class="field" style="margin-top:0"><span>الاسم</span><input class="inp" x-model="form.name" placeholder="اسمك الكامل" maxlength="40"></label>
+    <label class="field"><span>اليوزر</span>
+      <div class="with-ic"><span class="ic" x-html="ic('at')"></span><input class="inp ltr" x-model="form.username" @input="onUname()" placeholder="username" maxlength="20" autocapitalize="none" autocomplete="off"></div>
+      <div class="hint" :class="unameState==='ok' ? 'ok-t' : ''" :style="['taken','invalid'].includes(unameState) ? 'color:var(--bad)' : ''" x-text="unameMsg()"></div></label>
+    <label class="field"><span>نبذة (اختياري)</span><textarea class="inp" x-model="form.bio" maxlength="160" placeholder="تحدث عن نفسك..."></textarea></label>
+    <button class="btn" style="margin-top:18px" @click="saveProfile(true)" :disabled="busy || unameState !== 'ok' || !form.name.trim()">ابدأ الآن</button>
+    <button class="link" style="color:var(--muted)" @click="signOut()">تسجيل الخروج</button>
+  </div></div>
 </template>
 
 <!-- التطبيق -->
 <template x-if="session && me">
 <div class="app">
-
-  <header class="top">
+  <header class="top" x-show="subStep !== 'channel'">
     <button class="icon-btn" x-show="stack.length" @click="goBack()" aria-label="رجوع"><span class="ic" x-html="ic('arrow-right')"></span></button>
     <div class="spacer" x-show="!stack.length"></div>
     <div class="brand"><b>Alba</b><small x-text="roleName(me.id)"></small></div>
@@ -358,24 +411,23 @@ select.inp{appearance:none}
   <!-- الرئيسية -->
   <section class="page" x-show="subStep === 'main'">
     <div class="hero">
-      <img :src="sliderImg" alt="">
-      <template x-if="isTeacher()">
-        <label class="hero-edit"><span class="ic" x-html="ic('camera')"></span><input type="file" accept="image/*" hidden @change="uploadSliderImg($event)"></label>
-      </template>
-      <div class="hero-in">
-        <span class="tag">منصة تعليمية</span>
-        <h2>أهلاً، <span x-text="me.name.split(' ')[0]"></span></h2>
-        <p>علي حسين علوان • Alba</p>
-      </div>
+      <template x-for="(s,i) in slides" :key="i"><img class="slide" :class="i===slideIdx && 'on'" :src="s" alt=""></template>
+      <div class="dots" x-show="slides.length > 1"><template x-for="(s,i) in slides" :key="i"><i :class="i===slideIdx && 'on'" @click="slideIdx=i"></i></template></div>
+      <template x-if="isTeacher()"><button class="hero-edit" @click="slideModal=true" aria-label="إدارة الصور"><span class="ic" x-html="ic('image')"></span></button></template>
+      <div class="hero-in"><span class="tag">منصة تعليمية</span><h2>أهلاً، <span x-text="me.name.split(' ')[0]"></span></h2><p>علي حسين علوان • Alba</p></div>
+    </div>
+
+    <div class="quick">
+      <button class="q-item" @click="openAI()"><span class="qi" style="background:linear-gradient(135deg,#8b5cf6,#6366f1)"><span class="ic" x-html="ic('bot')"></span></span>المساعد الذكي</button>
+      <button class="q-item" @click="tab('inbox')"><span class="qi" style="background:linear-gradient(135deg,#06b6d4,#3b82f6)"><span class="ic" x-html="ic('message')"></span></span>الرسائل<span class="badge-n" x-show="unreadTotal" x-text="unreadTotal"></span></button>
+      <button class="q-item" @click="inboxTab='group'; tab('inbox')"><span class="qi" style="background:linear-gradient(135deg,#10b981,#14b8a6)"><span class="ic" x-html="ic('users')"></span></span>المجموعات</button>
     </div>
 
     <div class="sec-title"><span class="ic" x-html="ic('book-open')"></span>الصفوف الدراسية</div>
     <div class="grid2">
       <template x-for="c in classes" :key="c.name">
         <div class="cls" :style="`--c1:${c.c1};--c2:${c.c2}`" @click="openClass(c)">
-          <span class="ic" x-html="ic(c.icon)"></span>
-          <small x-text="c.cat"></small>
-          <b x-text="c.name"></b>
+          <span class="ic" x-html="ic(c.icon)"></span><small x-text="c.cat"></small><b x-text="c.name"></b>
         </div>
       </template>
     </div>
@@ -383,16 +435,27 @@ select.inp{appearance:none}
     <div class="sec-title" style="margin-top:24px"><span class="ic" x-html="ic('sparkles')"></span>خدمات المنصة</div>
     <button class="row-card" @click="openTable('teachers')">
       <span class="row-ico" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9)"><span class="ic" x-html="ic('graduation')"></span></span>
-      <span><b>قائمة المدرسين</b><small>الكادر التدريسي ومواده</small></span><span class="ic chev" x-html="ic('chevron-left')"></span>
-    </button>
+      <span class="tx"><b>قائمة المدرسين</b><small>الكادر التدريسي ومواده</small></span><span class="ic chev" x-html="ic('chevron-left')"></span></button>
     <button class="row-card" @click="openChannel('واحة الإرشاد التربوي','ch_global_irshad','heart')">
       <span class="row-ico" style="background:linear-gradient(135deg,#10b981,#047857)"><span class="ic" x-html="ic('heart')"></span></span>
-      <span><b>واحة الإرشاد التربوي</b><small>نصائح وتوجيهات للطلاب</small></span><span class="ic chev" x-html="ic('chevron-left')"></span>
-    </button>
+      <span class="tx"><b>واحة الإرشاد التربوي</b><small>نصائح وتوجيهات للطلاب</small></span><span class="ic chev" x-html="ic('chevron-left')"></span></button>
+    <button class="row-card" @click="openReport(null)">
+      <span class="row-ico" style="background:linear-gradient(135deg,#f59e0b,#d97706)"><span class="ic" x-html="ic('flag')"></span></span>
+      <span class="tx"><b>إبلاغ عن شخص</b><small>أرسل شكوى إلى المدرسين</small></span><span class="ic chev" x-html="ic('chevron-left')"></span></button>
+    <template x-if="isTeacher()">
+      <div>
+        <button class="row-card" @click="openReports()">
+          <span class="row-ico" style="background:linear-gradient(135deg,#ef4444,#b91c1c)"><span class="ic" x-html="ic('flag')"></span></span>
+          <span class="tx"><b>قسم البلاغات</b><small>الشكاوى الواردة من الطلاب</small></span>
+          <span class="badge-n" style="top:12px;left:12px" x-show="reportsNew" x-text="reportsNew"></span><span class="ic chev" x-html="ic('chevron-left')"></span></button>
+        <button class="row-card" @click="go('student-search'); stQuery=''; stResults=[]">
+          <span class="row-ico" style="background:linear-gradient(135deg,#0ea5e9,#0369a1)"><span class="ic" x-html="ic('search')"></span></span>
+          <span class="tx"><b>بحث عن طالب</b><small>كل معلومات الطالب في مكان واحد</small></span><span class="ic chev" x-html="ic('chevron-left')"></span></button>
+      </div>
+    </template>
     <button class="row-card" x-show="isOwner()" @click="openAdmin()">
       <span class="row-ico" style="background:linear-gradient(135deg,#f43f5e,#be123c)"><span class="ic" x-html="ic('shield')"></span></span>
-      <span><b>لوحة الإدارة والحماية</b><small>الصلاحيات والرتب</small></span><span class="ic chev" x-html="ic('chevron-left')"></span>
-    </button>
+      <span class="tx"><b>لوحة الإدارة والحماية</b><small>رفع الصلاحيات (للمالك فقط)</small></span><span class="ic chev" x-html="ic('chevron-left')"></span></button>
   </section>
 
   <!-- الشعب -->
@@ -403,31 +466,34 @@ select.inp{appearance:none}
     </template>
   </section>
 
-  <!-- الخيارات -->
+  <!-- أقسام الشعبة -->
   <section class="page" x-show="subStep === 'options'">
-    <div class="banner"><h2><span x-text="selectedClass.name"></span> • شعبة <span x-text="selectedSection"></span></h2><p>كل ما يخص هذه الشعبة</p></div>
-    <div class="grid2">
-      <div class="tile" style="--c1:#6366f1;--c2:#4338ca" @click="openChannel('قناة الواجبات', classKey('homework'), 'clipboard')"><span class="ic" x-html="ic('clipboard')"></span>الواجبات</div>
-      <div class="tile" style="--c1:#f59e0b;--c2:#ea580c" @click="go('grades-subjects')"><span class="ic" x-html="ic('trophy')"></span>الدرجات</div>
-      <div class="tile" style="--c1:#ec4899;--c2:#be185d" @click="openChannel('المناقشة', classKey('discussion'), 'message')"><span class="ic" x-html="ic('message')"></span>المناقشة</div>
-      <div class="tile" style="--c1:#14b8a6;--c2:#0f766e" @click="openTable('students')"><span class="ic" x-html="ic('users')"></span>الطلاب</div>
-    </div>
+    <div class="banner"><h2><span x-text="selectedClass.name"></span> • شعبة <span x-text="selectedSection"></span></h2><p>كل ما يخص هذه الشعبة في مكان واحد</p></div>
+    <button class="row-card" @click="openChannel('قناة الواجبات', classKey('homework'), 'clipboard')">
+      <span class="row-ico" style="background:linear-gradient(135deg,#6366f1,#4338ca)"><span class="ic" x-html="ic('clipboard')"></span></span>
+      <span class="tx"><b>الواجبات</b><small>المهام اليومية ومتابعتها</small></span><span class="ic chev" x-html="ic('chevron-left')"></span></button>
+    <button class="row-card" @click="openChannel('مناقشة الشعبة', classKey('discussion'), 'message')">
+      <span class="row-ico" style="background:linear-gradient(135deg,#ec4899,#be185d)"><span class="ic" x-html="ic('message')"></span></span>
+      <span class="tx"><b>المناقشة</b><small>اسأل وناقش زملاءك ومعلميك</small></span><span class="ic chev" x-html="ic('chevron-left')"></span></button>
+    <button class="row-card" @click="go('grades-subjects')">
+      <span class="row-ico" style="background:linear-gradient(135deg,#f59e0b,#ea580c)"><span class="ic" x-html="ic('trophy')"></span></span>
+      <span class="tx"><b>الدرجات</b><small>نتائج المواد الدراسية</small></span><span class="ic chev" x-html="ic('chevron-left')"></span></button>
+    <button class="row-card" @click="openTable('students')">
+      <span class="row-ico" style="background:linear-gradient(135deg,#14b8a6,#0f766e)"><span class="ic" x-html="ic('users')"></span></span>
+      <span class="tx"><b>الطلاب</b><small>قائمة طلاب الشعبة</small></span><span class="ic chev" x-html="ic('chevron-left')"></span></button>
   </section>
 
-  <!-- مواد الدرجات -->
   <section class="page" x-show="subStep === 'grades-subjects'">
     <h2 class="h2"><span class="ic" x-html="ic('trophy')"></span>الدرجات</h2>
     <p class="sub">اختر المادة لعرض الدرجات</p>
     <div class="grid2">
       <template x-for="(sub,i) in subjectsFull" :key="sub">
-        <div class="tile" :style="`--c1:${subColors[i][0]};--c2:${subColors[i][1]}`" style="min-height:104px" @click="openTableWithSubject('grades', sub)">
-          <span class="ic" x-html="ic(subIcons[i])"></span><span x-text="sub" style="font-size:14px"></span>
-        </div>
+        <div class="tile" :style="`--c1:${subColors[i][0]};--c2:${subColors[i][1]}`" @click="openTableWithSubject('grades', sub)">
+          <span class="ic" x-html="ic(subIcons[i])"></span><span x-text="sub" style="font-size:14px"></span></div>
       </template>
     </div>
   </section>
 
-  <!-- الجداول -->
   <section class="page" x-show="['grades','students','teachers'].includes(subStep)">
     <input class="title-input" x-model="tableTitle" :disabled="!isTeacher()" placeholder="عنوان القائمة">
     <div class="stats">
@@ -458,195 +524,353 @@ select.inp{appearance:none}
     </div>
   </section>
 
-  <!-- القناة / المحادثة الخاصة -->
+  <!-- المحادثة (قناة / خاصة / مجموعة / مساعد) -->
   <section class="chan" x-show="subStep === 'channel'">
-    <template x-if="!chan.dm">
-      <div class="chan-head"><span class="dot"><span class="ic" x-html="ic(chan.icon || 'message')"></span></span><span x-text="chan.title"></span></div>
-    </template>
-    <template x-if="chan.dm">
-      <div class="chan-head click" @click="viewProfile(chan.dm)">
-        <img :src="avatarOf(profiles[chan.dm], profiles[chan.dm]?.name)" alt="">
-        <span><span x-text="profiles[chan.dm]?.name || 'مستخدم'"></span><small class="uname" x-text="'@' + (profiles[chan.dm]?.username || '')"></small></span>
+    <div class="chan-head">
+      <button class="back" @click="goBack()" aria-label="رجوع"><span class="ic" x-html="ic('arrow-right')"></span></button>
+      <template x-if="chan.type==='dm'"><img class="hav" :src="avatarOf(profiles[chan.dm], profiles[chan.dm]?.name)" alt="" @click="viewProfile(chan.dm)"></template>
+      <template x-if="chan.type==='group'"><img class="hav" :src="avatarOf({avatar: chan.group?.avatar}, chan.title)" alt="" @click="go('group-info')"></template>
+      <template x-if="chan.type==='channel' || chan.type==='ai'"><span class="dotic"><span class="ic" x-html="ic(chan.icon || 'message')"></span></span></template>
+      <div class="ht" @click="headClick()">
+        <b x-text="chan.type==='dm' ? (profiles[chan.dm]?.name || 'مستخدم') : chan.title"></b>
+        <small :class="(typingText() || (chan.type==='dm' && isOnline(chan.dm))) && 'live'" x-text="headSub()"></small>
       </div>
-    </template>
-    <div class="chat" id="chat-box">
-      <template x-for="msg in currentChannelMsgs" :key="msg.id">
-        <div class="msg" :class="msg.userId === me.id && 'mine'">
-          <img class="av" :src="avatarOf(profiles[msg.userId], msg.userName, msg.userPic)" @click="viewProfile(msg.userId)" alt="">
-          <div class="bubble">
-            <div class="who">
-              <b @click="viewProfile(msg.userId)"><span x-text="profiles[msg.userId]?.name || msg.userName"></span><i x-show="profiles[msg.userId]?.username" x-text="'@' + profiles[msg.userId]?.username"></i></b>
-              <small x-text="msg.time"></small>
-            </div>
-            <p x-show="msg.text" x-text="msg.text"></p>
-            <template x-if="msg.image"><img class="pic" :src="msg.image" alt=""></template>
-            <button class="del" x-show="canDelete(msg)" @click="deleteMsg(msg.id)"><span class="ic" x-html="ic('trash')"></span>حذف</button>
-          </div>
+      <template x-if="chan.type==='dm' || chan.type==='group'">
+        <div class="grp">
+          <button class="hb" @click="startCall('video')" aria-label="مكالمة فيديو"><span class="ic" x-html="ic('video')"></span></button>
+          <button class="hb" @click="startCall('audio')" aria-label="مكالمة صوتية"><span class="ic" x-html="ic('phone')"></span></button>
         </div>
       </template>
-      <div class="empty" x-show="currentChannelMsgs.length === 0"><span class="ic" x-html="ic('message')"></span>لا توجد رسائل. كن أول من يكتب!</div>
+      <template x-if="chan.type==='ai'"><button class="hb" @click="clearAI()" aria-label="مسح"><span class="ic" x-html="ic('trash')"></span></button></template>
     </div>
+
+    <div class="chat" id="chat-box">
+      <template x-for="it in chatItems" :key="it.key">
+        <div class="rw">
+          <template x-if="it.t==='day'"><div class="day"><span x-text="it.label"></span></div></template>
+          <template x-if="it.t==='msg' && it.m.kind==='call'">
+            <div class="sys"><span class="ic" x-html="ic(it.m.text==='video' ? 'video' : 'phone')"></span>
+              <span x-text="(profiles[it.m.userId]?.name || it.m.userName) + ' بدأ مكالمة ' + (it.m.text==='video' ? 'فيديو' : 'صوتية') + ' • ' + fmtTime(it.m.created_at)"></span>
+              <button x-show="chan.type==='group' && callJoinable(it.m)" @click="joinCallFromMsg(it.m)">انضمام</button></div>
+          </template>
+          <template x-if="it.t==='msg' && it.m.kind!=='call'">
+            <div class="msg" :id="'m_'+it.m.id" :class="[it.m.userId===me.id && 'mine', (it.m.mentions||[]).includes(me.id) && it.m.userId!==me.id && 'hl']">
+              <img class="av" x-show="it.m.userId!==me.id && chan.type!=='dm'" :src="avatarOf(profiles[it.m.userId], it.m.userName, it.m.userPic)" @click="viewProfile(it.m.userId)" alt="">
+              <div class="bubble">
+                <button class="more" x-show="chan.type!=='ai'" @click="openMenu(it.m)" aria-label="خيارات"><span class="ic" x-html="ic('more')"></span></button>
+                <div class="who" x-show="it.m.userId!==me.id && chan.type!=='dm'" @click="viewProfile(it.m.userId)">
+                  <span x-text="profiles[it.m.userId]?.name || it.m.userName"></span><i x-show="profiles[it.m.userId]?.username" x-text="'@'+profiles[it.m.userId]?.username"></i></div>
+                <template x-if="it.m.reply_to && replyOf(it.m)">
+                  <div class="quote" @click="jumpTo(it.m.reply_to)"><b x-text="profiles[replyOf(it.m).userId]?.name || replyOf(it.m).userName"></b><span x-text="snippet(replyOf(it.m))"></span></div>
+                </template>
+                <template x-if="it.m.kind==='image'"><img class="pic" :src="it.m.media" loading="lazy" @click="lightbox=it.m.media" alt=""></template>
+                <template x-if="it.m.kind==='voice'">
+                  <div class="voice"><button class="pl" @click="toggleVoice(it.m)"><span class="ic" x-html="ic(audio.id===it.m.id && audio.playing ? 'pause' : 'play')"></span></button>
+                    <div class="bar"><i :style="`width:${audio.id===it.m.id ? audio.pct : 0}%`"></i></div><small x-text="fmtDur(audio.id===it.m.id && audio.cur ? audio.cur : it.m.duration)"></small></div>
+                </template>
+                <template x-if="it.m.kind==='file'"><a class="filec" :href="it.m.media" target="_blank" rel="noopener"><span class="fi"><span class="ic" x-html="ic('file')"></span></span><span x-text="it.m.text"></span><span class="ic" x-html="ic('download')"></span></a></template>
+                <p x-show="it.m.kind!=='file' && it.m.text" x-html="renderText(it.m)" @click="bubbleClick($event)"></p>
+                <div class="reacts" x-show="reactList(it.m).length">
+                  <template x-for="r in reactList(it.m)" :key="r.k"><button :class="r.mine && 'me'" @click="react(it.m, r.k)"><span class="ic" x-html="ic(r.k)"></span><span x-text="r.n"></span></button></template></div>
+                <div class="meta"><span x-show="it.m.edited">معدّلة</span><span x-text="fmtTime(it.m.created_at)"></span>
+                  <span class="ic" :class="it.m.read_at && 'rd'" x-show="it.m.userId===me.id && chan.type==='dm'" x-html="ic(it.m.read_at ? 'check-check' : 'check')"></span></div>
+              </div>
+            </div>
+          </template>
+        </div>
+      </template>
+      <div class="empty" x-show="currentChannelMsgs.length === 0"><span class="ic" x-html="ic('message')"></span>لا توجد رسائل. ابدأ المحادثة!</div>
+    </div>
+
     <div class="composer">
-      <div class="prev" x-show="tempImg"><img :src="tempImg" alt=""><button @click="tempImg=null"><span class="ic" x-html="ic('x')"></span></button></div>
-      <div class="line">
-        <label class="attach"><span class="ic" x-html="ic('image')"></span><input type="file" accept="image/*" hidden @change="handleMsgImage($event)"></label>
-        <textarea x-model="postText" rows="1" placeholder="اكتب رسالتك..." @keydown.enter.prevent="if(!$event.shiftKey) sendToChannel()"></textarea>
-        <button class="send" @click="sendToChannel()" aria-label="إرسال"><span class="ic" x-html="ic('send')"></span></button>
-      </div>
+      <div class="mpop" x-show="mention.open"><template x-for="p in mention.list" :key="p.id">
+        <button @click="pickMention(p)"><img :src="avatarOf(p,p.name)" alt=""><span><b x-text="p.name"></b><small x-text="'@'+p.username"></small></span></button></template></div>
+      <div class="cbar" x-show="replyTo"><span class="ic" x-html="ic('reply')"></span><span x-text="'رد على ' + (profiles[replyTo?.userId]?.name || replyTo?.userName || '') + ': ' + snippet(replyTo)"></span><button @click="replyTo=null"><span class="ic" x-html="ic('x')"></span></button></div>
+      <div class="cbar" x-show="editing"><span class="ic" x-html="ic('pen')"></span><span>تعديل الرسالة</span><button @click="editing=null; postText=''"><span class="ic" x-html="ic('x')"></span></button></div>
+      <template x-if="rec.on">
+        <div class="rec"><button class="cbtn soft" @click="stopRec(false)"><span class="ic" x-html="ic('trash')"></span></button><span class="dot"></span><b x-text="fmtDur(rec.secs)"></b>
+          <button class="cbtn main" @click="stopRec(true)"><span class="ic flip" x-html="ic('send')"></span></button></div>
+      </template>
+      <template x-if="!rec.on">
+        <div class="line">
+          <template x-if="chan.type!=='ai'"><div class="grp" style="gap:4px">
+            <label class="cbtn soft"><span class="ic" x-html="ic('image')"></span><input type="file" accept="image/*" hidden @change="sendImage($event)"></label>
+            <label class="cbtn soft"><span class="ic" x-html="ic('paperclip')"></span><input type="file" hidden @change="sendFile($event)"></label></div></template>
+          <textarea x-model="postText" rows="1" :placeholder="chan.type==='ai' ? 'اسأل المساعد...' : 'اكتب رسالة... (@ للمنشن)'" @input="onType()" @keydown.enter.prevent="if(!$event.shiftKey) sendToChannel()"></textarea>
+          <button class="cbtn main" x-show="postText.trim() || chan.type==='ai'" @click="sendToChannel()" :disabled="aiBusy" aria-label="إرسال"><span class="ic flip" x-html="ic('send')"></span></button>
+          <button class="cbtn main" x-show="!postText.trim() && chan.type!=='ai'" @click="startRec()" aria-label="تسجيل صوتي"><span class="ic" x-html="ic('mic')"></span></button>
+        </div>
+      </template>
     </div>
   </section>
 
-  <!-- الرسائل الخاصة -->
+  <!-- الرسائل -->
   <section class="page" x-show="subStep === 'inbox'">
-    <h2 class="h2"><span class="ic" x-html="ic('message')"></span>الرسائل</h2>
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <h2 class="h2"><span class="ic" x-html="ic('message')"></span>الرسائل</h2>
+      <button class="btn sm" @click="newGroup()"><span class="ic" x-html="ic('users')"></span>مجموعة جديدة</button>
+    </div>
     <p class="sub">ابحث عن زميلك بيوزره أو اسمه وراسله</p>
     <div class="search"><span class="ic" x-html="ic('search')"></span><input type="text" x-model="userQuery" @input.debounce.300ms="searchUsers()" placeholder="ابحث عن مستخدم... (@username)"></div>
-
     <template x-if="userQuery.trim().length > 0">
       <div>
         <template x-for="u in userResults" :key="u.id">
-          <button class="user-row" @click="viewProfile(u.id)">
-            <img :src="avatarOf(u, u.name)" alt="">
-            <span class="tx"><b x-text="u.name"></b><small class="uname" x-text="'@' + u.username"></small></span>
-            <span class="ic chev" style="color:var(--muted)" x-html="ic('chevron-left')"></span>
-          </button>
-        </template>
+          <button class="user-row" @click="viewProfile(u.id)"><img :src="avatarOf(u, u.name)" alt=""><span class="tx"><b x-text="u.name"></b><small class="uname" x-text="'@' + u.username"></small></span></button></template>
         <div class="empty" x-show="!searching && userResults.length === 0"><span class="ic" x-html="ic('search')"></span>لا توجد نتائج</div>
       </div>
     </template>
-
     <template x-if="userQuery.trim().length === 0">
       <div>
+        <div class="tabs"><button :class="inboxTab==='all' && 'on'" @click="inboxTab='all'">الكل</button><button :class="inboxTab==='dm' && 'on'" @click="inboxTab='dm'">الأفراد</button><button :class="inboxTab==='group' && 'on'" @click="inboxTab='group'">المجموعات</button></div>
+        <button class="user-row" @click="openAI()"><img :src="profiles.ai.avatar" alt=""><span class="tx"><b>مساعد Alba</b><small>اسأل أي سؤال دراسي</small></span><span class="ic" style="color:var(--p1);font-size:20px" x-html="ic('sparkles')"></span></button>
         <template x-if="loadingInbox"><div><div class="skel"></div><div class="skel"></div></div></template>
-        <template x-for="c in convos" :key="c.key">
-          <button class="user-row" @click="openDM(c.other)">
-            <img :src="avatarOf(profiles[c.other], profiles[c.other]?.name)" alt="">
-            <span class="tx"><b x-text="profiles[c.other]?.name || 'مستخدم'"></b><small x-text="(c.last.userId === me.id ? 'أنت: ' : '') + (c.last.text || 'صورة')"></small></span>
-            <span class="tm" x-text="c.last.time"></span>
-          </button>
+        <template x-for="c in inboxList()" :key="c.key">
+          <button class="user-row" @click="openConvo(c)">
+            <img :src="c.type==='dm' ? avatarOf(profiles[c.other], profiles[c.other]?.name) : avatarOf({avatar:c.group.avatar}, c.group.name)" alt="">
+            <span class="tx"><b x-text="c.type==='dm' ? (profiles[c.other]?.name || 'مستخدم') : c.group.name"></b><small x-text="convoSub(c)"></small></span>
+            <span class="meta"><span class="tm" x-text="c.last ? fmtTime(c.last.created_at) : ''"></span><span class="cnt" x-show="c.unread" x-text="c.unread"></span></span></button>
         </template>
-        <div class="empty" x-show="!loadingInbox && convos.length === 0"><span class="ic" x-html="ic('message')"></span>لا توجد محادثات بعد. ابحث عن زميل وابدأ!</div>
+        <div class="empty" x-show="!loadingInbox && inboxList().length === 0"><span class="ic" x-html="ic('message')"></span>لا توجد محادثات بعد</div>
       </div>
     </template>
   </section>
 
-  <!-- عرض ملف مستخدم -->
+  <!-- مجموعة جديدة -->
+  <section class="page" x-show="subStep === 'group-new'">
+    <h2 class="h2"><span class="ic" x-html="ic('users')"></span>مجموعة جديدة</h2>
+    <p class="sub">اختر اسماً وصورة ثم أضف أصدقاءك باليوزر</p>
+    <div style="text-align:center"><div class="pf-av" style="margin:0 auto 6px"><img :src="avatarOf({avatar: gform.avatar}, gform.name || 'م')" alt="">
+      <label><span class="ic" x-html="ic('camera')"></span><input type="file" accept="image/*" hidden @change="pickGroupAvatar($event)"></label></div></div>
+    <label class="field"><span>اسم المجموعة</span><input class="inp" x-model="gform.name" maxlength="40" placeholder="اسم المجموعة"></label>
+    <label class="field"><span>إضافة أعضاء</span><div class="with-ic"><span class="ic" x-html="ic('search')"></span><input class="inp" x-model="memberQuery" @input.debounce.300ms="searchMembers()" placeholder="ابحث باليوزر أو الاسم"></div></label>
+    <div class="chips"><template x-for="p in gform.selected" :key="p.id"><span class="chip"><span x-text="p.name"></span><button @click="gform.selected=gform.selected.filter(x=>x.id!==p.id)"><span class="ic" x-html="ic('x')"></span></button></span></template></div>
+    <template x-for="u in memberResults" :key="u.id"><button class="user-row" @click="toggleSelect(u)"><img :src="avatarOf(u,u.name)" alt=""><span class="tx"><b x-text="u.name"></b><small class="uname" x-text="'@'+u.username"></small></span>
+      <span class="ic" style="color:var(--p1);font-size:22px" x-html="ic(gform.selected.some(x=>x.id===u.id) ? 'check' : 'plus')"></span></button></template>
+    <button class="btn" style="margin-top:14px" @click="createGroup()" :disabled="busy || !gform.name.trim()"><span class="ic" x-html="ic('check')"></span>إنشاء المجموعة</button>
+  </section>
+
+  <!-- معلومات المجموعة -->
+  <section class="page" x-show="subStep === 'group-info'">
+    <template x-if="chan.group">
+      <div>
+        <div class="profile"><div class="cover"></div><div class="pf-body">
+          <div class="pf-av"><img :src="avatarOf({avatar: chan.group.avatar}, chan.group.name)" alt="">
+            <label x-show="chan.group.created_by===me.id"><span class="ic" x-html="ic('camera')"></span><input type="file" accept="image/*" hidden @change="changeGroupAvatar($event)"></label></div>
+          <div class="pf-name" x-text="chan.group.name"></div>
+          <p class="pf-bio" x-text="groupMembers.length + ' عضو'"></p>
+          <div class="pf-actions"><button class="btn" @click="startCall('video')"><span class="ic" x-html="ic('video')"></span>فيديو</button><button class="btn ghost" @click="startCall('audio')"><span class="ic" x-html="ic('phone')"></span>صوتي</button></div>
+        </div></div>
+        <div class="sec-title" style="margin-top:18px"><span class="ic" x-html="ic('user-plus')"></span>إضافة عضو</div>
+        <div class="search"><span class="ic" x-html="ic('search')"></span><input type="text" x-model="memberQuery" @input.debounce.300ms="searchMembers()" placeholder="ابحث باليوزر أو الاسم"></div>
+        <template x-for="u in memberResults.filter(x=>!groupMembers.some(m=>m.user_id===x.id))" :key="u.id"><button class="user-row" @click="addMember(u)"><img :src="avatarOf(u,u.name)" alt=""><span class="tx"><b x-text="u.name"></b><small class="uname" x-text="'@'+u.username"></small></span><span class="ic" style="color:var(--p1);font-size:22px" x-html="ic('plus')"></span></button></template>
+        <div class="sec-title" style="margin-top:14px"><span class="ic" x-html="ic('users')"></span>الأعضاء</div>
+        <template x-for="m in groupMembers" :key="m.user_id"><div class="user-row" @click="viewProfile(m.user_id)"><img :src="avatarOf(profiles[m.user_id], profiles[m.user_id]?.name)" alt=""><span class="tx"><b x-text="profiles[m.user_id]?.name || 'مستخدم'"></b><small x-text="m.user_id===chan.group.created_by ? 'مشرف المجموعة' : '@' + (profiles[m.user_id]?.username || '')"></small></span>
+          <button class="x-btn" x-show="chan.group.created_by===me.id && m.user_id!==me.id" @click.stop="removeMember(m.user_id)"><span class="ic" x-html="ic('x')"></span></button></div></template>
+        <button class="btn ghost" style="margin-top:14px" x-show="chan.group.created_by!==me.id" @click="leaveGroup()"><span class="ic" x-html="ic('log-out')"></span>مغادرة المجموعة</button>
+        <button class="btn danger" style="margin-top:14px" x-show="chan.group.created_by===me.id" @click="deleteGroup()"><span class="ic" x-html="ic('trash')"></span>حذف المجموعة</button>
+      </div>
+    </template>
+  </section>
+
+  <!-- ملف مستخدم -->
   <section class="page" x-show="subStep === 'profile-view'">
     <template x-if="viewing">
-      <div class="profile">
-        <div class="cover"></div>
-        <div class="pf-body">
-          <div class="pf-av"><img :src="avatarOf(viewing, viewing.name)" alt=""></div>
-          <div class="pf-name" x-text="viewing.name"></div>
-          <div class="pf-user" x-text="'@' + viewing.username"></div><br>
-          <span class="role"><span class="ic" x-html="ic(viewing.role === 'owner' ? 'crown' : (roleKey(viewing.id) === 'teacher' ? 'graduation' : (roleKey(viewing.id) === 'admin' ? 'shield' : 'user')))"></span><span x-text="roleName(viewing.id)"></span></span>
-          <p class="pf-bio" x-show="viewing.bio" x-text="viewing.bio"></p>
-          <div class="pf-actions">
-            <template x-if="viewing.id !== me.id">
-              <button class="btn" @click="openDM(viewing.id)"><span class="ic" x-html="ic('message')"></span>مراسلة</button>
-            </template>
-            <template x-if="viewing.id === me.id">
-              <button class="btn" @click="tab('settings')"><span class="ic" x-html="ic('pen')"></span>تعديل ملفي</button>
-            </template>
-          </div>
+      <div class="profile"><div class="cover"></div><div class="pf-body">
+        <div class="pf-av"><img :src="avatarOf(viewing, viewing.name)" alt=""></div>
+        <div class="pf-name" x-text="viewing.name"></div><div class="pf-user" x-text="'@' + viewing.username"></div><br>
+        <span class="role"><span class="ic" x-html="ic(viewing.role === 'owner' ? 'crown' : (roleKey(viewing.id) === 'teacher' ? 'graduation' : (roleKey(viewing.id) === 'admin' ? 'shield' : 'user')))"></span><span x-text="roleName(viewing.id)"></span></span>
+        <p class="pf-bio" x-show="viewing.bio" x-text="viewing.bio"></p>
+        <div class="pf-actions">
+          <template x-if="viewing.id !== me.id"><button class="btn" @click="openDM(viewing.id)"><span class="ic" x-html="ic('message')"></span>مراسلة</button></template>
+          <template x-if="viewing.id !== me.id"><button class="btn ghost" @click="openReport(viewing)"><span class="ic" x-html="ic('flag')"></span>إبلاغ</button></template>
+          <template x-if="viewing.id !== me.id && isTeacher()"><button class="btn ghost" @click="openStudent(viewing.id)"><span class="ic" x-html="ic('info')"></span>كل المعلومات</button></template>
+          <template x-if="viewing.id === me.id"><button class="btn" @click="tab('settings')"><span class="ic" x-html="ic('pen')"></span>تعديل ملفي</button></template>
         </div>
-      </div>
+      </div></div>
     </template>
   </section>
 
-  <!-- الإعدادات / تعديل الملف -->
+  <!-- الإعدادات -->
   <section class="page" x-show="subStep === 'settings'">
-    <div class="profile">
-      <div class="cover"></div>
-      <div class="pf-body">
-        <div class="pf-av">
-          <img :src="avatarOf({avatar: form.avatar}, form.name)" alt="">
-          <label><span class="ic" x-html="ic('camera')"></span><input type="file" accept="image/*" hidden @change="pickAvatar($event)"></label>
-        </div>
-        <span class="role"><span class="ic" x-html="ic('shield')"></span><span x-text="roleName(me.id)"></span></span>
-
-        <label class="field"><span>البريد الإلكتروني</span>
-          <div class="with-ic"><span class="ic" x-html="ic('mail')"></span><input class="inp ltr" :value="session.user.email" disabled style="opacity:.7"></div></label>
-        <label class="field"><span>الاسم</span><input class="inp" x-model="form.name" maxlength="40" placeholder="اسمك"></label>
-        <label class="field"><span>اليوزر</span>
-          <div class="with-ic"><span class="ic" x-html="ic('at')"></span>
-            <input class="inp ltr" x-model="form.username" @input="onUname()" maxlength="20" autocapitalize="none" autocomplete="off"></div>
-          <div class="hint" :class="unameState==='ok' ? 'ok-t' : ''" :style="['taken','invalid'].includes(unameState) ? 'color:var(--bad)' : ''" x-text="unameMsg()"></div>
-        </label>
-        <label class="field"><span>نبذة عنك</span><textarea class="inp" x-model="form.bio" maxlength="160" placeholder="تحدث عن نفسك..."></textarea></label>
-
-        <button class="btn" style="margin-top:20px" @click="saveProfile(false)" :disabled="busy || unameState === 'taken' || unameState === 'invalid'"><span class="ic" x-html="ic('check')"></span>حفظ التغييرات</button>
-        <button class="btn ghost" style="margin-top:10px" @click="viewProfile(me.id)"><span class="ic" x-html="ic('eye')"></span>عرض ملفي كما يراه الآخرون</button>
-        <button class="btn ghost" style="margin-top:10px" @click="logout()"><span class="ic" x-html="ic('log-out')"></span>تسجيل الخروج</button>
-      </div>
-    </div>
+    <div class="profile"><div class="cover"></div><div class="pf-body">
+      <div class="pf-av"><img :src="avatarOf({avatar: form.avatar}, form.name)" alt=""><label><span class="ic" x-html="ic('camera')"></span><input type="file" accept="image/*" hidden @change="pickAvatar($event)"></label></div>
+      <span class="role"><span class="ic" x-html="ic('shield')"></span><span x-text="roleName(me.id)"></span></span>
+      <label class="field"><span>البريد الإلكتروني</span><div class="with-ic"><span class="ic" x-html="ic('mail')"></span><input class="inp ltr" :value="session.user.email" disabled style="opacity:.7"></div></label>
+      <label class="field"><span>الاسم</span><input class="inp" x-model="form.name" maxlength="40" placeholder="اسمك"></label>
+      <label class="field"><span>اليوزر</span><div class="with-ic"><span class="ic" x-html="ic('at')"></span><input class="inp ltr" x-model="form.username" @input="onUname()" maxlength="20" autocapitalize="none" autocomplete="off"></div>
+        <div class="hint" :class="unameState==='ok' ? 'ok-t' : ''" :style="['taken','invalid'].includes(unameState) ? 'color:var(--bad)' : ''" x-text="unameMsg()"></div></label>
+      <label class="field"><span>نبذة عنك</span><textarea class="inp" x-model="form.bio" maxlength="160" placeholder="تحدث عن نفسك..."></textarea></label>
+      <button class="btn" style="margin-top:20px" @click="saveProfile(false)" :disabled="busy || unameState === 'taken' || unameState === 'invalid'"><span class="ic" x-html="ic('check')"></span>حفظ التغييرات</button>
+      <button class="btn ghost" style="margin-top:10px" @click="viewProfile(me.id)"><span class="ic" x-html="ic('eye')"></span>عرض ملفي كما يراه الآخرون</button>
+      <button class="btn ghost" style="margin-top:10px" @click="logout()"><span class="ic" x-html="ic('log-out')"></span>تسجيل الخروج</button>
+    </div></div>
   </section>
 
   <!-- المحاضرات -->
   <section class="page" x-show="subStep === 'lectures-classes'">
-    <h2 class="h2"><span class="ic" x-html="ic('book-open')"></span>مكتبة المحاضرات</h2>
-    <p class="sub">اختر الصف الدراسي</p>
-    <div class="grid2">
-      <template x-for="c in classes" :key="c.name">
-        <div class="cls" :style="`--c1:${c.c1};--c2:${c.c2}`" style="min-height:96px" @click="openLectureSubjects(c)">
-          <span class="ic" x-html="ic(c.icon)"></span><b x-text="c.name"></b>
-        </div>
-      </template>
-    </div>
+    <h2 class="h2"><span class="ic" x-html="ic('book-open')"></span>مكتبة المحاضرات</h2><p class="sub">اختر الصف الدراسي</p>
+    <div class="grid2"><template x-for="c in classes" :key="c.name"><div class="cls" :style="`--c1:${c.c1};--c2:${c.c2}`" style="min-height:96px" @click="openLectureSubjects(c)"><span class="ic" x-html="ic(c.icon)"></span><b x-text="c.name"></b></div></template></div>
   </section>
-
   <section class="page" x-show="subStep === 'lectures-subjects'">
     <div class="banner"><h2 x-text="'مواد ' + selectedClass.name"></h2><p>اختر المادة لفتح قناة المحاضرات</p></div>
-    <div class="grid2">
-      <template x-for="(sub,i) in subjectsShort" :key="sub">
-        <div class="tile" :style="`--c1:${subColors[i][0]};--c2:${subColors[i][1]}`" style="min-height:104px" @click="openChannel('قناة ' + sub, classKey(sub), subIcons[i])">
-          <span class="ic" x-html="ic(subIcons[i])"></span><span x-text="sub" style="font-size:15px"></span>
-        </div>
-      </template>
-    </div>
+    <div class="grid2"><template x-for="(sub,i) in subjectsShort" :key="sub"><div class="tile" :style="`--c1:${subColors[i][0]};--c2:${subColors[i][1]}`" @click="openChannel('قناة ' + sub, classKey(sub), subIcons[i])"><span class="ic" x-html="ic(subIcons[i])"></span><span x-text="sub" style="font-size:15px"></span></div></template></div>
   </section>
 
   <!-- الإدارة -->
   <section class="page" x-show="subStep === 'admin-panel'">
     <div class="banner" style="background:linear-gradient(135deg,#f43f5e,#be123c)"><h2>رفع الصلاحيات</h2><p>ترقية الأعضاء إلى أدمن أو معلم باليوزر</p></div>
     <div class="list-box">
-      <label class="field" style="margin-top:0"><span>يوزر العضو</span>
-        <div class="with-ic"><span class="ic" x-html="ic('at')"></span><input class="inp ltr" x-model="targetUser" placeholder="username" autocapitalize="none"></div></label>
-      <label class="field"><span>الرتبة</span>
-        <select class="inp center" x-model="targetRole">
-          <option value="admin">أدمن شعبة</option>
-          <option value="teacher">معلم كامل</option>
-        </select>
-      </label>
+      <label class="field" style="margin-top:0"><span>يوزر العضو</span><div class="with-ic"><span class="ic" x-html="ic('at')"></span><input class="inp ltr" x-model="targetUser" placeholder="username" autocapitalize="none"></div></label>
+      <label class="field"><span>الرتبة</span><select class="inp center" x-model="targetRole"><option value="admin">أدمن شعبة</option><option value="teacher">معلم كامل</option></select></label>
       <button class="btn danger" style="margin-top:18px" @click="promoteUser()"><span class="ic" x-html="ic('check')"></span>ترقية</button>
     </div>
     <div class="sec-title" style="margin-top:22px"><span class="ic" x-html="ic('users')"></span>أصحاب الصلاحيات</div>
-    <template x-for="a in allAdmins" :key="a.user_id">
-      <div class="admin-item">
-        <img :src="avatarOf(profiles[a.user_id], a.name)" alt="">
-        <div><b x-text="profiles[a.user_id]?.name || a.name || 'مستخدم'"></b><small x-text="(profiles[a.user_id] ? '@' + profiles[a.user_id].username + ' • ' : '') + (a.role === 'teacher' ? 'معلم' : 'أدمن')"></small></div>
-        <button class="x-btn" @click="removeAdmin(a.user_id)"><span class="ic" x-html="ic('x')"></span></button>
-      </div>
-    </template>
+    <template x-for="a in allAdmins" :key="a.user_id"><div class="admin-item"><img :src="avatarOf(profiles[a.user_id], a.name)" alt="">
+      <div><b x-text="profiles[a.user_id]?.name || a.name || 'مستخدم'"></b><small x-text="(profiles[a.user_id] ? '@' + profiles[a.user_id].username + ' • ' : '') + (a.role === 'teacher' ? 'معلم' : 'أدمن')"></small></div>
+      <button class="x-btn" @click="removeAdmin(a.user_id)"><span class="ic" x-html="ic('x')"></span></button></div></template>
     <div class="empty" x-show="allAdmins.length === 0"><span class="ic" x-html="ic('shield')"></span>لا يوجد أحد بعد</div>
   </section>
 
-  <!-- الشريط السفلي -->
+  <!-- البلاغات -->
+  <section class="page" x-show="subStep === 'reports'">
+    <h2 class="h2"><span class="ic" x-html="ic('flag')"></span>قسم البلاغات</h2><p class="sub">الشكاوى الواردة من الطلاب</p>
+    <template x-for="r in reports" :key="r.id"><div class="rep">
+      <div class="rl"><span>المُبلِّغ:</span><b x-text="(profiles[r.reporter]?.name || 'مستخدم') + ' (@' + (profiles[r.reporter]?.username || '') + ')'"></b></div>
+      <div class="rl"><span>المبلَّغ عليه:</span><b x-text="(profiles[r.reported]?.name || 'مستخدم') + ' (@' + (profiles[r.reported]?.username || '') + ')'"></b></div>
+      <div class="rt" x-text="r.text"></div>
+      <div class="rl" x-show="r.context"><span>الرسالة:</span><b x-text="r.context"></b></div>
+      <div class="rl"><span>الوقت:</span><b x-text="fmtFull(r.created_at)"></b></div>
+      <div class="rb"><button class="btn ghost" @click="openStudent(r.reported)">ملف المبلَّغ عليه</button><button class="btn danger" @click="resolveReport(r.id)">تمت المعالجة</button></div></div></template>
+    <div class="empty" x-show="reports.length === 0"><span class="ic" x-html="ic('check')"></span>لا توجد بلاغات</div>
+  </section>
+
+  <!-- بحث طالب -->
+  <section class="page" x-show="subStep === 'student-search'">
+    <h2 class="h2"><span class="ic" x-html="ic('search')"></span>بحث عن طالب</h2><p class="sub">للمدرسين والمالك فقط</p>
+    <div class="search"><span class="ic" x-html="ic('search')"></span><input type="text" x-model="stQuery" @input.debounce.300ms="searchStudents()" placeholder="اسم الطالب أو يوزره"></div>
+    <template x-for="u in stResults" :key="u.id"><button class="user-row" @click="openStudent(u.id)"><img :src="avatarOf(u,u.name)" alt=""><span class="tx"><b x-text="u.name"></b><small class="uname" x-text="'@'+u.username"></small></span></button></template>
+    <div class="empty" x-show="stQuery.trim() && stResults.length===0"><span class="ic" x-html="ic('search')"></span>لا توجد نتائج</div>
+  </section>
+
+  <section class="page" x-show="subStep === 'student-detail'">
+    <template x-if="st.p">
+      <div>
+        <div class="profile"><div class="cover"></div><div class="pf-body">
+          <div class="pf-av"><img :src="avatarOf(st.p, st.p.name)" alt=""></div>
+          <div class="pf-name" x-text="st.p.name"></div><div class="pf-user" x-text="'@'+st.p.username"></div><br>
+          <span class="role" x-text="roleName(st.p.id)"></span>
+          <p class="pf-bio" x-show="st.p.bio" x-text="st.p.bio"></p>
+          <div class="pf-actions"><button class="btn" @click="openDM(st.p.id)"><span class="ic" x-html="ic('message')"></span>مراسلة</button></div></div></div>
+        <div class="box" style="margin-top:14px"><h4><span class="ic" x-html="ic('info')"></span>معلومات الحساب</h4>
+          <div class="kv"><span>البريد</span><span x-text="st.info?.email || '—'"></span></div>
+          <div class="kv"><span>تاريخ التسجيل</span><span x-text="fmtFull(st.p.created_at)"></span></div>
+          <div class="kv"><span>آخر دخول</span><span x-text="st.info?.last_sign_in_at ? fmtFull(st.info.last_sign_in_at) : '—'"></span></div>
+          <div class="kv"><span>المجموعات</span><span x-text="st.groups.length ? st.groups.join('، ') : '—'" style="direction:rtl"></span></div></div>
+        <div class="box"><h4><span class="ic" x-html="ic('trophy')"></span>الدرجات والقوائم</h4>
+          <template x-for="g in st.grades" :key="g.id"><div class="kv"><span x-text="g.label" style="direction:rtl;text-align:right"></span><span x-text="g.value"></span></div></template>
+          <div class="hint" x-show="!st.grades.length">لا يوجد اسم مطابق في أي قائمة</div></div>
+        <div class="box"><h4><span class="ic" x-html="ic('flag')"></span>بلاغات ضده (<span x-text="st.against.length"></span>)</h4>
+          <template x-for="r in st.against" :key="r.id"><div class="rep" style="box-shadow:none"><div class="rl"><span>من:</span><b x-text="profiles[r.reporter]?.name || 'مستخدم'"></b></div><div class="rt" x-text="r.text"></div></div></template>
+          <div class="hint" x-show="!st.against.length">لا توجد بلاغات</div></div>
+        <div class="box"><h4><span class="ic" x-html="ic('flag')"></span>بلاغات قدّمها (<span x-text="st.by.length"></span>)</h4>
+          <template x-for="r in st.by" :key="r.id"><div class="rep" style="box-shadow:none"><div class="rl"><span>على:</span><b x-text="profiles[r.reported]?.name || 'مستخدم'"></b></div><div class="rt" x-text="r.text"></div></div></template>
+          <div class="hint" x-show="!st.by.length">لا توجد بلاغات</div></div>
+        <div class="box"><h4><span class="ic" x-html="ic('message')"></span>آخر رسائله في القنوات</h4>
+          <template x-for="m in st.msgs" :key="m.id"><div class="kv"><span x-text="fmtFull(m.created_at)" style="direction:rtl"></span><span x-text="m.kind==='text' ? m.text : snippet(m)" style="direction:rtl;text-align:right"></span></div></template>
+          <div class="hint" x-show="!st.msgs.length">لا توجد رسائل</div></div>
+      </div>
+    </template>
+  </section>
+
   <nav class="nav" x-show="subStep !== 'channel'">
     <button :class="subStep === 'main' && 'on'" @click="tab('main')"><span class="ic" x-html="ic('home')"></span><span>الرئيسية</span></button>
     <button :class="subStep.startsWith('lectures') && 'on'" @click="tab('lectures-classes')"><span class="ic" x-html="ic('book-open')"></span><span>المحاضرات</span></button>
-    <button :class="subStep === 'inbox' && 'on'" @click="tab('inbox')"><span class="ic" x-html="ic('message')"></span><span>الرسائل</span></button>
+    <button :class="subStep === 'inbox' && 'on'" @click="tab('inbox')"><span class="ic" x-html="ic('message')"></span><span>الرسائل</span><span class="badge-n" x-show="unreadTotal" x-text="unreadTotal"></span></button>
     <button :class="subStep === 'settings' && 'on'" @click="tab('settings')"><span class="ic" x-html="ic('user')"></span><span>ملفي</span></button>
   </nav>
 </div>
 </template>
 
+<!-- إدارة صور الواجهة -->
+<div class="modal-bg" x-show="slideModal" x-transition.opacity @click.self="slideModal=false">
+  <div class="modal">
+    <h3>صور الواجهة المتحركة</h3><p>أضف صورة أو أكثر وستتحرك تلقائياً لكل المستخدمين</p>
+    <div class="sl-grid"><template x-for="(s,i) in slides" :key="i"><div><img :src="s" alt=""><button @click="removeSlide(i)"><span class="ic" x-html="ic('x')"></span></button></div></template></div>
+    <label class="btn"><span class="ic" x-html="ic('plus')"></span>إضافة صور<input type="file" accept="image/*" multiple hidden @change="addSlides($event)"></label>
+    <button class="btn ghost" style="margin-top:10px" @click="slideModal=false">إغلاق</button>
+  </div>
+</div>
+
+<!-- إبلاغ -->
+<div class="modal-bg" x-show="reportModal.open" x-transition.opacity @click.self="reportModal.open=false">
+  <div class="modal">
+    <h3>إبلاغ عن شخص</h3><p>ستصل الشكوى إلى المدرسين والإدارة فقط</p>
+    <template x-if="reportModal.target">
+      <div class="user-row" style="cursor:default"><img :src="avatarOf(reportModal.target, reportModal.target.name)" alt=""><span class="tx"><b x-text="reportModal.target.name"></b><small class="uname" x-text="'@'+reportModal.target.username"></small></span>
+        <button class="x-btn" @click="reportModal.target=null"><span class="ic" x-html="ic('x')"></span></button></div>
+    </template>
+    <template x-if="!reportModal.target">
+      <div><div class="search"><span class="ic" x-html="ic('search')"></span><input type="text" x-model="reportModal.q" @input.debounce.300ms="searchReportUsers()" placeholder="ابحث عن المبلَّغ عليه بيوزره"></div>
+        <template x-for="u in reportModal.results" :key="u.id"><button class="user-row" @click="reportModal.target=u"><img :src="avatarOf(u,u.name)" alt=""><span class="tx"><b x-text="u.name"></b><small class="uname" x-text="'@'+u.username"></small></span></button></template></div>
+    </template>
+    <div class="rt" style="background:var(--surface2);border-radius:14px;padding:10px;font-size:12px;font-weight:700;margin-bottom:10px" x-show="reportModal.ctx" x-text="'الرسالة: ' + reportModal.ctx"></div>
+    <textarea class="inp" x-model="reportModal.text" maxlength="800" placeholder="اكتب سبب الإبلاغ..."></textarea>
+    <div class="two"><button class="btn danger sm" style="flex:1" @click="submitReport()" :disabled="busy || !reportModal.target || !reportModal.text.trim()">إرسال البلاغ</button><button class="btn ghost sm" style="flex:1" @click="reportModal.open=false">إلغاء</button></div>
+  </div>
+</div>
+
+<!-- قائمة الرسالة -->
+<div class="modal-bg" x-show="menu.open" x-transition.opacity @click.self="menu.open=false">
+  <div class="sheet" x-show="menu.msg">
+    <div class="rx"><template x-for="k in ['heart','thumb','star','flame']" :key="k"><button @click="react(menu.msg,k); menu.open=false"><span class="ic" x-html="ic(k)"></span></button></template></div>
+    <button class="it" @click="replyTo=menu.msg; menu.open=false"><span class="ic" x-html="ic('reply')"></span>رد</button>
+    <button class="it" x-show="menu.msg?.kind==='text'" @click="copyMsg(menu.msg)"><span class="ic" x-html="ic('copy')"></span>نسخ النص</button>
+    <button class="it" x-show="menu.msg?.userId===me.id && menu.msg?.kind==='text'" @click="startEdit(menu.msg)"><span class="ic" x-html="ic('pen')"></span>تعديل</button>
+    <button class="it" x-show="menu.msg?.userId!==me.id" @click="openReport(profiles[menu.msg.userId] || {id:menu.msg.userId,name:menu.msg.userName,username:''}, snippet(menu.msg)); menu.open=false"><span class="ic" x-html="ic('flag')"></span>إبلاغ عن المرسل</button>
+    <button class="it red" x-show="canDelete(menu.msg)" @click="deleteMsg(menu.msg.id); menu.open=false"><span class="ic" x-html="ic('trash')"></span>حذف</button>
+  </div>
+</div>
+
+<div class="lightbox" x-show="lightbox" x-transition.opacity @click="lightbox=null"><button @click="lightbox=null"><span class="ic" x-html="ic('x')"></span></button><img :src="lightbox" alt=""></div>
+
+<!-- المكالمات -->
+<div class="callui" x-show="call.state!=='idle'" x-cloak>
+  <div class="call-top"><b x-text="call.title"></b><small x-text="callStatus()"></small></div>
+  <template x-if="call.state==='ringing-in'">
+    <div class="call-grid" style="place-items:center"><div class="tile-c" style="background:none"><img class="big ring" style="width:130px;height:130px" :src="avatarOf(profiles[call.incoming?.from], call.incoming?.name)" alt=""></div></div>
+  </template>
+  <template x-if="call.state!=='ringing-in'">
+    <div class="call-grid" :data-n="Math.max(call.peers.length,1)">
+      <template x-for="p in call.peers" :key="p.id">
+        <div class="tile-c"><img class="big" :src="avatarOf(profiles[p.id], profiles[p.id]?.name)" alt="">
+          <video class="rv" :class="call.kind==='audio' && 'aud'" :id="'rv_'+p.id" autoplay playsinline x-init="attachStream(p.id,$el)"></video>
+          <span class="nm" x-text="profiles[p.id]?.name || 'مشارك'"></span></div>
+      </template>
+      <div class="tile-c" x-show="call.peers.length===0"><img class="big ring" :src="avatarOf(profiles[call.target], call.title)" alt=""><span class="nm" x-text="call.state==='ringing-out' ? 'جارٍ الاتصال...' : 'بانتظار المشاركين'"></span></div>
+    </div>
+  </template>
+  <video id="lv" class="pip" x-show="call.state!=='ringing-in' && call.kind==='video' && !call.camOff" muted autoplay playsinline></video>
+  <div class="call-ctl">
+    <template x-if="call.state==='ringing-in'">
+      <div style="display:flex;gap:40px"><button class="end" @click="declineCall()" aria-label="رفض"><span class="ic" x-html="ic('phone')"></span></button><button class="acc" @click="acceptCall()" aria-label="رد"><span class="ic" x-html="ic(call.kind==='video' ? 'video' : 'phone')"></span></button></div>
+    </template>
+    <template x-if="call.state!=='ringing-in'">
+      <div style="display:flex;gap:16px">
+        <button :class="call.muted && 'off'" @click="toggleMute()" aria-label="كتم"><span class="ic" x-html="ic(call.muted ? 'mic-off' : 'mic')"></span></button>
+        <button x-show="call.kind==='video'" :class="call.camOff && 'off'" @click="toggleCam()" aria-label="الكاميرا"><span class="ic" x-html="ic(call.camOff ? 'video-off' : 'video')"></span></button>
+        <button x-show="call.kind==='video'" @click="flipCam()" aria-label="تبديل الكاميرا"><span class="ic" x-html="ic('refresh')"></span></button>
+        <button class="end" @click="endCall(true)" aria-label="إنهاء"><span class="ic" x-html="ic('phone')"></span></button>
+      </div>
+    </template>
+  </div>
+</div>
 <script>
 const ICONS = {
   'home':'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
   'book-open':'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
   'user':'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
   'users':'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+  'user-plus':'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',
   'sun':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/>',
   'moon':'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
   'arrow-right':'<path d="M5 12h14M12 5l7 7-7 7"/>',
@@ -678,78 +902,125 @@ const ICONS = {
   'atom':'<circle cx="12" cy="12" r="1"/><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"/><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"/>',
   'at':'<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/>',
   'check':'<path d="M20 6 9 17l-5-5"/>',
+  'check-check':'<path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/>',
   'inbox':'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/>',
-  'sparkles':'<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/>'
+  'sparkles':'<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/>',
+  'phone':'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
+  'video':'<path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2"/>',
+  'video-off':'<path d="M10.66 6H14a2 2 0 0 1 2 2v2.5l5.25-3.06A.5.5 0 0 1 22 7.87v8.2"/><path d="M16 16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2"/><path d="m2 2 20 20"/>',
+  'mic':'<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/>',
+  'mic-off':'<path d="m2 2 20 20"/><path d="M18.9 13A7 7 0 0 0 19 12v-2"/><path d="M5 10v2a7 7 0 0 0 12 5"/><path d="M15 9.3V5a3 3 0 0 0-5.7-1.3"/><path d="M9 9v3a3 3 0 0 0 5.1 2.1"/><path d="M12 19v3"/>',
+  'paperclip':'<path d="m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/>',
+  'play':'<path d="M7 4v16l13-8z"/>',
+  'pause':'<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',
+  'reply':'<path d="M9 17 4 12l5-5"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/>',
+  'copy':'<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+  'flag':'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>',
+  'bot':'<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/>',
+  'thumb':'<path d="M7 10v12"/><path d="M15 5.9 14 10h5.8a2 2 0 0 1 1.9 2.5l-2.3 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.8a2 2 0 0 0 1.8-1.1L12 2a3.1 3.1 0 0 1 3 3.9z"/>',
+  'star':'<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.3L5.8 21 7 14.2 2 9.3l6.9-1z"/>',
+  'flame':'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.4 1-3 0 1.3.9 2.5 2.5 2.5z"/>',
+  'more':'<circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/>',
+  'file':'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>',
+  'download':'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
+  'info':'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+  'refresh':'<path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/>'
 };
+const AI_AVATAR = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs><rect width="100" height="100" fill="url(#g)"/><text x="50" y="64" font-size="42" font-family="Arial" font-weight="700" text-anchor="middle" fill="#fff">AI</text></svg>');
+const ICE = [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }];
+const KIND_LABEL = { voice: 'رسالة صوتية', image: 'صورة', file: 'ملف', call: 'مكالمة' };
 
 function app() {
   return {
-    /* ===== الإعدادات ===== */
     supaUrl: 'https://bxztqgnjffnhlabdwjro.supabase.co',
     supaKey: 'sb_publishable_m8CfMRG3NOB9OPc9TPH-uQ_8xwhGTGx',
 
     supabase: null, booted: false, session: null, me: null, busy: false,
     darkMode: document.documentElement.dataset.theme === 'dark',
     subStep: 'main', stack: [],
-    chan: { key: '', title: '', icon: '', dm: null },
-
-    // مصادقة
+    chan: { type: 'channel', key: '', title: '', icon: '', dm: null, group: null },
     authStep: 'choose', email: '', otp: '', authErr: '', cooldown: 0, shake: false,
-    // نموذج الملف الشخصي
     form: { name: '', username: '', bio: '', avatar: null }, unameState: 'idle',
-    // بيانات
-    profiles: {}, allAdmins: [], viewing: null,
-    userQuery: '', userResults: [], searching: false, convos: [], loadingInbox: false,
-    postText: '', tempImg: null, tableTitle: '', search: '', loadingTable: false,
+    profiles: { ai: { id: 'ai', name: 'مساعد Alba', username: 'alba_ai', avatar: AI_AVATAR, role: 'student' } },
+    allAdmins: [], viewing: null, online: {}, typers: {},
+    userQuery: '', userResults: [], searching: false, loadingInbox: false,
+    convos: [], inboxTab: 'all', unreadTotal: 0, groups: [], groupMembers: [],
+    gform: { name: '', avatar: null, selected: [] }, memberQuery: '', memberResults: [],
+    postText: '', replyTo: null, editing: null, menu: { open: false, msg: null }, lightbox: null,
+    mention: { open: false, list: [] }, rec: { on: false, secs: 0 }, audio: { id: null, playing: false, pct: 0, cur: 0 },
+    aiBusy: false, currentChannelMsgs: [],
+    tableTitle: '', search: '', loadingTable: false, tableData: [],
     targetUser: '', targetRole: 'admin',
+    slides: [], slideIdx: 0, slideModal: false,
+    reports: [], reportsNew: 0, reportModal: { open: false, target: null, text: '', ctx: '', q: '', results: [] },
+    stQuery: '', stResults: [], st: { p: null, info: null, grades: [], against: [], by: [], msgs: [], groups: [] },
+    call: { state: 'idle', kind: 'audio', room: '', title: '', target: null, peers: [], muted: false, camOff: false, secs: 0, incoming: null, isGroup: false },
     toast: { show: false, msg: '', type: 'ok' },
     confirmBox: { open: false, msg: '', fn: null },
 
     classes: [
-      { name: 'الأول متوسط',  cat: 'متوسط', icon: 'sprout', c1: '#6366f1', c2: '#4338ca' },
+      { name: 'الأول متوسط', cat: 'متوسط', icon: 'sprout', c1: '#6366f1', c2: '#4338ca' },
       { name: 'الثاني متوسط', cat: 'متوسط', icon: 'leaf', c1: '#8b5cf6', c2: '#6d28d9' },
       { name: 'الثالث متوسط', cat: 'متوسط', icon: 'book-open', c1: '#ec4899', c2: '#be185d' },
       { name: 'الرابع إعدادي', cat: 'إعدادي', icon: 'flask', c1: '#3b82f6', c2: '#1d4ed8' },
       { name: 'الخامس إعدادي', cat: 'إعدادي', icon: 'atom', c1: '#10b981', c2: '#047857' },
       { name: 'السادس إعدادي', cat: 'إعدادي', icon: 'graduation', c1: '#f59e0b', c2: '#d97706' }
     ],
-    subjectsFull:  ['اللغة العربية', 'اللغة الإنجليزية', 'الكيمياء', 'الرياضيات', 'الفيزياء', 'الأحياء'],
+    subjectsFull: ['اللغة العربية', 'اللغة الإنجليزية', 'الكيمياء', 'الرياضيات', 'الفيزياء', 'الأحياء'],
     subjectsShort: ['عربي', 'إنجليزي', 'كيمياء', 'رياضيات', 'فيزياء', 'أحياء'],
-    subIcons:  ['pen', 'globe', 'flask', 'calc', 'atom', 'leaf'],
+    subIcons: ['pen', 'globe', 'flask', 'calc', 'atom', 'leaf'],
     subColors: [['#f59e0b','#d97706'],['#3b82f6','#1d4ed8'],['#10b981','#047857'],['#8b5cf6','#6d28d9'],['#ef4444','#b91c1c'],['#14b8a6','#0f766e']],
-    selectedClass: {}, selectedSection: '', selectedSubject: '', currentChannelMsgs: [], tableData: [],
-    sliderImg: 'https://images.unsplash.com/photo-1523050853063-bd8012fec21b?w=800',
+    selectedClass: {}, selectedSection: '', selectedSubject: '',
 
-    /* ===== الأيقونات والصور ===== */
+    /* ===== أدوات ===== */
     ic(n) { return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[n] || ''}</svg>`; },
     googleLogo() { return '<svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>'; },
     avatarOf(p, name, fallback) {
       const url = (p && p.avatar) || fallback;
       if (url) return url;
-      const ch = ((name || p?.name || '?').trim()[0] || '?');
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs><rect width="100" height="100" fill="url(#g)"/><text x="50" y="66" font-size="48" font-family="Arial" font-weight="700" text-anchor="middle" fill="#fff">${ch.replace(/[<&>]/g,'')}</text></svg>`;
+      const ch = ((name || p?.name || '?').trim()[0] || '?').replace(/[<&>]/g, '');
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs><rect width="100" height="100" fill="url(#g)"/><text x="50" y="66" font-size="48" font-family="Arial" font-weight="700" text-anchor="middle" fill="#fff">${ch}</text></svg>`;
       return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     },
-    compress(file, max = 1000, q = 0.72) {
+    esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); },
+    notify(msg, type = 'ok') { this.toast = { show: true, msg, type }; clearTimeout(this._t); this._t = setTimeout(() => this.toast.show = false, 2800); },
+    ask(msg, fn) { this.confirmBox = { open: true, msg, fn }; },
+    toggleTheme() {
+      this.darkMode = !this.darkMode;
+      document.documentElement.dataset.theme = this.darkMode ? 'dark' : 'light';
+      try { localStorage.setItem('alba_theme', this.darkMode ? 'dark' : 'light'); } catch (e) {}
+    },
+    fmtTime(t) { if (!t) return ''; return new Date(t).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }); },
+    fmtFull(t) { if (!t) return '—'; return new Date(t).toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' }); },
+    fmtDur(s) { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); },
+    dayLabel(t) {
+      const d = new Date(t), n = new Date(), y = new Date(Date.now() - 864e5);
+      if (d.toDateString() === n.toDateString()) return 'اليوم';
+      if (d.toDateString() === y.toDateString()) return 'أمس';
+      return d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' });
+    },
+    compressBlob(file, max = 1100, q = 0.78) {
       return new Promise((resolve) => {
-        const fr = new FileReader();
-        fr.onload = (e) => {
-          const img = new Image();
-          img.onload = () => {
-            const k = Math.min(1, max / Math.max(img.width, img.height));
-            const c = document.createElement('canvas');
-            c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
-            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-            resolve(c.toDataURL('image/jpeg', q));
-          };
-          img.onerror = () => resolve(e.target.result);
-          img.src = e.target.result;
+        const img = new Image(), url = URL.createObjectURL(file);
+        img.onload = () => {
+          const k = Math.min(1, max / Math.max(img.width, img.height));
+          const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          c.toBlob(b => { URL.revokeObjectURL(url); resolve(b || file); }, 'image/jpeg', q);
         };
-        fr.readAsDataURL(file);
+        img.onerror = () => { URL.revokeObjectURL(url); resolve(file); };
+        img.src = url;
       });
     },
+    async compressData(file, max, q) { const b = await this.compressBlob(file, max, q); return new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(b); }); },
+    async uploadMedia(blob, ext, ct) {
+      const path = `${this.me.id}/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
+      const { error } = await this.supabase.storage.from('alba-media').upload(path, blob, { contentType: ct || blob.type || 'application/octet-stream' });
+      if (error) throw error;
+      return this.supabase.storage.from('alba-media').getPublicUrl(path).data.publicUrl;
+    },
 
-    /* ===== البدء والجلسة ===== */
+    /* ===== البدء ===== */
     async boot() {
       this.supabase = window.supabase.createClient(this.supaUrl, this.supaKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
       const { data } = await this.supabase.auth.getSession();
@@ -759,16 +1030,20 @@ function app() {
         if (ev === 'SIGNED_OUT') { this.session = null; this.me = null; this.resetNav(); }
         else if (ev === 'SIGNED_IN' && (!this.session || this.session.user.id !== s.user.id)) setTimeout(() => this.onSession(s), 0);
       });
-      this.$watch('subStep', () => window.scrollTo({ top: 0 }));
+      this.$watch('subStep', (v, old) => {
+        window.scrollTo({ top: 0 });
+        if (old === 'channel' && v !== 'channel') this.leaveChat();
+        if (v === 'channel' && old !== 'channel') this.joinChat();
+      });
+      window.addEventListener('beforeunload', () => { if (this.call.state !== 'idle') this.endCall(true); });
+      setInterval(() => { if (this.slides.length > 1 && this.subStep === 'main') this.slideIdx = (this.slideIdx + 1) % this.slides.length; }, 4500);
     },
     async onSession(s) {
       this.session = s;
       if (!s) { this.me = null; return; }
       const { data } = await this.supabase.from('alba_profiles').select('*').eq('id', s.user.id).maybeSingle();
-      if (data) {
-        this.me = data; this.profiles[data.id] = data; this.fillForm();
-        await this.startApp();
-      } else {
+      if (data) { this.me = data; this.profiles[data.id] = data; this.fillForm(); await this.startApp(); }
+      else {
         this.me = null;
         const md = s.user.user_metadata || {};
         const base = (s.user.email || 'user').split('@')[0].toLowerCase().replace(/[^a-z0-9_.]/g, '').slice(0, 16);
@@ -778,14 +1053,22 @@ function app() {
     },
     realtimeOn: false,
     async startApp() {
-      await Promise.all([this.loadAdmins(), this.loadSliderFromCloud()]);
-      if (!this.realtimeOn) {
-        this.realtimeOn = true;
-        this.supabase.channel('messages').on('postgres_changes', { event: '*', schema: 'public', table: 'alba_messages' }, () => {
-          if (this.subStep === 'channel') this.loadMessages(); else if (this.subStep === 'inbox') this.loadInbox();
-        }).subscribe();
-      }
+      await Promise.all([this.loadAdmins(), this.loadSlides()]);
+      if (this.isTeacher()) this.loadReportsCount();
+      this.loadInbox();
+      if (this.realtimeOn) return;
+      this.realtimeOn = true;
+      this.supabase.channel('alba-msgs').on('postgres_changes', { event: '*', schema: 'public', table: 'alba_messages' }, p => this.onRealtimeMsg(p)).subscribe();
+      this._userCh = this.supabase.channel('alba-user-' + this.me.id)
+        .on('broadcast', { event: 'invite' }, ({ payload }) => this.onInvite(payload))
+        .on('broadcast', { event: 'decline' }, ({ payload }) => this.onDecline(payload))
+        .on('broadcast', { event: 'cancel' }, ({ payload }) => this.onCancel(payload))
+        .subscribe();
+      this._presCh = this.supabase.channel('alba-online', { config: { presence: { key: this.me.id } } });
+      this._presCh.on('presence', { event: 'sync' }, () => { this.online = { ...this._presCh.presenceState() }; })
+        .subscribe(st => { if (st === 'SUBSCRIBED') this._presCh.track({ at: Date.now() }); });
     },
+    isOnline(id) { return !!this.online[id]; },
 
     /* ===== تسجيل الدخول ===== */
     arErr(e) {
@@ -798,7 +1081,7 @@ function app() {
     async googleLogin() {
       this.authErr = ''; this.busy = true;
       const { error } = await this.supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
-      if (error) { this.authErr = 'تعذر الدخول عبر Google، تأكد من تفعيله في Supabase'; this.busy = false; }
+      if (error) { this.authErr = 'تعذر الدخول عبر Google'; this.busy = false; }
     },
     async sendCode() {
       if (this.cooldown > 0) return;
@@ -818,20 +1101,12 @@ function app() {
     },
     logout() { this.ask('هل تريد تسجيل الخروج؟', () => this.signOut()); },
     async signOut() {
+      if (this.call.state !== 'idle') this.endCall(true);
       await this.supabase.auth.signOut();
       this.session = null; this.me = null; this.authStep = 'choose'; this.otp = ''; this.resetNav();
     },
 
-    /* ===== واجهة ===== */
-    notify(msg, type = 'ok') { this.toast = { show: true, msg, type }; clearTimeout(this._t); this._t = setTimeout(() => this.toast.show = false, 2600); },
-    ask(msg, fn) { this.confirmBox = { open: true, msg, fn }; },
-    toggleTheme() {
-      this.darkMode = !this.darkMode;
-      document.documentElement.dataset.theme = this.darkMode ? 'dark' : 'light';
-      try { localStorage.setItem('alba_theme', this.darkMode ? 'dark' : 'light'); } catch (e) {}
-    },
-
-    /* ===== التنقل (مكدس رجوع حقيقي) ===== */
+    /* ===== التنقل ===== */
     resetNav() { this.stack = []; this.subStep = 'main'; },
     go(step) { this.stack.push({ step: this.subStep, chan: { ...this.chan } }); this.subStep = step; },
     tab(step) {
@@ -843,7 +1118,6 @@ function app() {
       const s = this.stack.pop();
       if (!s) { this.subStep = 'main'; return; }
       this.subStep = s.step; this.chan = s.chan;
-      if (s.step === 'channel') this.loadMessages();
       if (s.step === 'inbox') this.loadInbox();
     },
     openClass(c) { this.selectedClass = c; this.go('sections'); },
@@ -858,10 +1132,7 @@ function app() {
       await this.ensureProfiles(this.allAdmins.map(a => String(a.user_id)));
     },
     adminRow(uid) { return this.allAdmins.find(a => String(a.user_id) === String(uid)); },
-    roleKey(uid) {
-      if ((this.profiles[uid] || (this.me && this.me.id === uid && this.me))?.role === 'owner') return 'owner';
-      return this.adminRow(uid)?.role || 'student';
-    },
+    roleKey(uid) { if (this.profiles[uid]?.role === 'owner') return 'owner'; return this.adminRow(uid)?.role || 'student'; },
     roleName(uid) { return { owner: 'المالك', teacher: 'معلم', admin: 'أدمن', student: 'طالب' }[this.roleKey(uid)]; },
     isOwner() { return this.me?.role === 'owner'; },
     isTeacher() { return this.isOwner() || this.adminRow(this.me?.id)?.role === 'teacher'; },
@@ -872,27 +1143,21 @@ function app() {
       if (!p) return this.notify('لا يوجد مستخدم بهذا اليوزر', 'bad');
       this.profiles[p.id] = p;
       await this.supabase.from('alba_admins').delete().eq('user_id', p.id);
-      let { error } = await this.supabase.from('alba_admins').insert([{ user_id: p.id, role: this.targetRole, name: p.name }]);
-      if (error) ({ error } = await this.supabase.from('alba_admins').insert([{ user_id: p.id, role: this.targetRole }]));
+      const { error } = await this.supabase.from('alba_admins').insert([{ user_id: p.id, role: this.targetRole, name: p.name }]);
       if (error) return this.notify('تعذرت الترقية', 'bad');
       this.targetUser = ''; await this.loadAdmins(); this.notify('تمت الترقية بنجاح');
     },
-    removeAdmin(id) {
-      this.ask('سحب الصلاحية من هذا العضو؟', async () => {
-        await this.supabase.from('alba_admins').delete().eq('user_id', id); await this.loadAdmins(); this.notify('تم سحب الصلاحية');
-      });
-    },
+    removeAdmin(id) { this.ask('سحب الصلاحية من هذا العضو؟', async () => { await this.supabase.from('alba_admins').delete().eq('user_id', id); await this.loadAdmins(); this.notify('تم سحب الصلاحية'); }); },
 
     /* ===== الملفات الشخصية ===== */
     async ensureProfiles(ids) {
-      const need = [...new Set(ids.filter(Boolean))].filter(i => !this.profiles[i]);
+      const need = [...new Set(ids.filter(Boolean))].filter(i => !this.profiles[i] && i !== 'ai');
       if (!need.length) return;
       const { data } = await this.supabase.from('alba_profiles').select('*').in('id', need);
       (data || []).forEach(p => this.profiles[p.id] = p);
     },
     async viewProfile(uid) {
-      if (!uid) return;
-      await this.ensureProfiles([uid]);
+      if (!uid || uid === 'ai') return;
       const { data } = await this.supabase.from('alba_profiles').select('*').eq('id', uid).maybeSingle();
       if (data) this.profiles[uid] = data;
       if (!this.profiles[uid]) return this.notify('هذا الحساب غير متاح', 'bad');
@@ -901,11 +1166,10 @@ function app() {
       this.go('profile-view');
     },
     fillForm() { if (this.me) { this.form = { name: this.me.name, username: this.me.username, bio: this.me.bio || '', avatar: this.me.avatar || null }; this.unameState = 'ok'; } },
-    async pickAvatar(e) { const f = e.target.files[0]; if (f) this.form.avatar = await this.compress(f, 320, 0.8); e.target.value = ''; },
+    async pickAvatar(e) { const f = e.target.files[0]; if (f) this.form.avatar = await this.compressData(f, 320, 0.8); e.target.value = ''; },
     onUname() {
       this.form.username = this.form.username.toLowerCase().replace(/[^a-z0-9_.]/g, '');
-      const u = this.form.username;
-      clearTimeout(this._u);
+      const u = this.form.username; clearTimeout(this._u);
       if (this.me && u === this.me.username) { this.unameState = 'ok'; return; }
       if (!/^[a-z0-9_.]{3,20}$/.test(u)) { this.unameState = 'invalid'; return; }
       this.unameState = 'checking';
@@ -915,9 +1179,7 @@ function app() {
         this.unameState = (data && data.id !== this.session?.user.id) ? 'taken' : 'ok';
       }, 400);
     },
-    unameMsg() {
-      return { idle: '', checking: 'جارٍ التحقق...', ok: 'اليوزر متاح', taken: 'هذا اليوزر مستخدم، جرّب غيره', invalid: 'من 3 إلى 20 حرفاً: إنجليزية صغيرة وأرقام و _ .' }[this.unameState];
-    },
+    unameMsg() { return { idle: '', checking: 'جارٍ التحقق...', ok: 'اليوزر متاح', taken: 'هذا اليوزر مستخدم، جرّب غيره', invalid: 'من 3 إلى 20 حرفاً: إنجليزية صغيرة وأرقام و _ .' }[this.unameState]; },
     async saveProfile(isNew) {
       if (!this.form.name.trim()) return this.notify('اكتب اسمك', 'bad');
       if (this.unameState !== 'ok') return this.notify('اختر يوزراً صالحاً', 'bad');
@@ -927,54 +1189,20 @@ function app() {
       if (isNew || !this.me) res = await this.supabase.from('alba_profiles').insert([{ id: this.session.user.id, ...row }]).select().single();
       else res = await this.supabase.from('alba_profiles').update(row).eq('id', this.me.id).select().single();
       this.busy = false;
-      if (res.error) { this.unameState = res.error.code === '23505' ? 'taken' : this.unameState; return this.notify(res.error.code === '23505' ? 'اليوزر مستخدم' : 'تعذر الحفظ', 'bad'); }
+      if (res.error) { if (res.error.code === '23505') this.unameState = 'taken'; return this.notify(res.error.code === '23505' ? 'اليوزر مستخدم' : 'تعذر الحفظ', 'bad'); }
       this.me = res.data; this.profiles[this.me.id] = this.me;
       if (isNew) { await this.startApp(); this.resetNav(); }
       this.notify('تم حفظ ملفك');
     },
 
-    /* ===== الرسائل الخاصة ===== */
-    dmKey(other) { return 'dm_' + [this.me.id, other].sort().join('_'); },
-    async openDM(uid) {
-      await this.ensureProfiles([uid]);
-      this.go('channel');
-      this.chan = { key: this.dmKey(uid), title: '', icon: '', dm: uid };
-      this.currentChannelMsgs = []; this.loadMessages();
-    },
-    async loadInbox() {
-      this.loadingInbox = true;
-      const { data } = await this.supabase.from('alba_messages').select('*').like('channel_key', 'dm\\_%').like('channel_key', '%' + this.me.id + '%').order('created_at', { ascending: false }).limit(400);
-      const seen = {}, list = [];
-      (data || []).forEach(m => {
-        if (seen[m.channel_key]) return; seen[m.channel_key] = 1;
-        const other = m.channel_key.slice(3).split('_').find(x => x !== this.me.id);
-        if (other) list.push({ key: m.channel_key, other, last: m });
-      });
-      await this.ensureProfiles(list.map(c => c.other));
-      this.convos = list; this.loadingInbox = false;
-    },
-    async searchUsers() {
-      const q = this.userQuery.trim().replace(/^@/, '').replace(/[^\p{L}\p{N}_. ]/gu, '');
-      if (!q) { this.userResults = []; return; }
-      this.searching = true;
-      const { data } = await this.supabase.from('alba_profiles').select('*').or(`username.ilike.%${q}%,name.ilike.%${q}%`).neq('id', this.me.id).limit(20);
-      this.userResults = data || []; (data || []).forEach(p => this.profiles[p.id] = p);
-      this.searching = false;
-    },
-
     /* ===== الجداول ===== */
-    tableKey() {
-      if (this.subStep === 'teachers') return 'teachers_global';
-      return `${this.subStep}_${this.selectedClass.name}_${this.selectedSection}_${this.selectedSubject}`;
-    },
+    tableKey() { return this.subStep === 'teachers' ? 'teachers_global' : `${this.subStep}_${this.selectedClass.name}_${this.selectedSection}_${this.selectedSubject}`; },
     openTableWithSubject(type, subject) { this.selectedSubject = subject; this.openTable(type); },
     openTable(type) { this.search = ''; this.go(type); this.loadTableFromCloud(); },
     async loadTableFromCloud() {
       this.loadingTable = true; this.tableData = [];
       const { data } = await this.supabase.from('alba_tables').select('*').eq('table_id', this.tableKey()).maybeSingle();
-      this.tableTitle = data ? data.title : 'قائمة جديدة';
-      this.tableData = data ? (data.data || []) : [];
-      this.loadingTable = false;
+      this.tableTitle = data ? data.title : 'قائمة جديدة'; this.tableData = data ? (data.data || []) : []; this.loadingTable = false;
     },
     async saveTableToCloud() {
       const { error } = await this.supabase.from('alba_tables').upsert([{ table_id: this.tableKey(), title: this.tableTitle, data: this.tableData }]);
@@ -987,46 +1215,509 @@ function app() {
     maxMark() { const n = this.nums(); return n.length ? Math.max(...n) : '0'; },
     markClass(m) { const v = parseFloat(m); if (isNaN(v)) return 'n'; return v >= 80 ? 'g' : v >= 50 ? 'y' : 'r'; },
 
-    /* ===== السلايدر ===== */
-    async uploadSliderImg(e) {
-      const f = e.target.files[0]; if (!f) return;
-      const data = await this.compress(f, 1100, 0.75);
-      const { error } = await this.supabase.from('alba_settings').upsert([{ id: 'global_slider', slider_url: data }]);
-      if (error) return this.notify('تعذر تحديث الصورة', 'bad');
-      this.sliderImg = data; this.notify('تم تحديث الصورة للجميع');
+    /* ===== الصور المتحركة ===== */
+    async loadSlides() {
+      const { data } = await this.supabase.from('alba_settings').select('slider_url').eq('id', 'slides').maybeSingle();
+      let arr = []; try { arr = JSON.parse(data?.slider_url || '[]'); } catch (e) {}
+      this.slides = arr.length ? arr : ['https://images.unsplash.com/photo-1523050853063-bd8012fec21b?w=900'];
     },
-    async loadSliderFromCloud() {
-      const { data } = await this.supabase.from('alba_settings').select('slider_url').eq('id', 'global_slider').maybeSingle();
-      if (data) this.sliderImg = data.slider_url;
+    async saveSlides(list) {
+      const { error } = await this.supabase.from('alba_settings').upsert([{ id: 'slides', slider_url: JSON.stringify(list) }]);
+      if (error) return this.notify('تعذر حفظ الصور', 'bad');
+      this.slides = list.length ? list : ['https://images.unsplash.com/photo-1523050853063-bd8012fec21b?w=900']; this.slideIdx = 0;
     },
+    async addSlides(e) {
+      const files = [...e.target.files]; e.target.value = ''; if (!files.length) return;
+      this.notify('جارٍ رفع الصور...', 'info');
+      try {
+        const cur = this.slides.filter(s => s.includes('/alba-media/'));
+        for (const f of files) { const b = await this.compressBlob(f, 1200, 0.78); cur.push(await this.uploadMedia(b, 'jpg', 'image/jpeg')); }
+        await this.saveSlides(cur); this.notify('تمت إضافة الصور للجميع');
+      } catch (err) { this.notify('تعذر رفع الصور', 'bad'); }
+    },
+    removeSlide(i) { const cur = this.slides.filter((s, k) => k !== i && s.includes('/alba-media/')); this.saveSlides(cur); },
 
-    /* ===== القنوات ===== */
-    classKey(sub) { return `ch_${this.selectedClass.name}_${sub}`; },
-    openChannel(title, key, icon) {
-      this.go('channel');
-      this.chan = { key, title, icon, dm: null };
-      this.currentChannelMsgs = []; this.loadMessages();
+    /* ===== المحادثات ===== */
+    dmKey(other) { return 'dm_' + [this.me.id, other].sort().join('_'); },
+    classKey(sub) { return `ch_${this.selectedClass.name}_${this.selectedSection}_${sub}`; },
+    openChannel(title, key, icon) { this.go('channel'); this.chan = { type: 'channel', key, title, icon, dm: null, group: null }; this.currentChannelMsgs = []; },
+    async openDM(uid) {
+      await this.ensureProfiles([uid]);
+      this.go('channel'); this.chan = { type: 'dm', key: this.dmKey(uid), title: '', icon: '', dm: uid, group: null }; this.currentChannelMsgs = [];
+    },
+    async openGroup(g) {
+      await this.loadGroupMembers(g.id);
+      this.go('channel'); this.chan = { type: 'group', key: 'g_' + g.id, title: g.name, icon: 'users', dm: null, group: g }; this.currentChannelMsgs = [];
+    },
+    openAI() { this.go('channel'); this.chan = { type: 'ai', key: 'ai', title: 'مساعد Alba', icon: 'bot', dm: null, group: null }; this.currentChannelMsgs = []; },
+    openConvo(c) { c.type === 'dm' ? this.openDM(c.other) : this.openGroup(c.group); },
+    headClick() { if (this.chan.type === 'dm') this.viewProfile(this.chan.dm); else if (this.chan.type === 'group') this.go('group-info'); },
+    joinChat() {
+      this._first = true; this.replyTo = null; this.editing = null; this.postText = ''; this.mention.open = false;
+      this.leaveChat();
+      this.loadMessages();
+      if (this.chan.type === 'ai' || !this.chan.key) return;
+      this._typCh = this.supabase.channel('typing:' + this.chan.key).on('broadcast', { event: 'typing' }, ({ payload }) => {
+        if (payload.id === this.me.id) return;
+        this.typers = { ...this.typers, [payload.id]: Date.now() };
+        setTimeout(() => { const t = { ...this.typers }; if (Date.now() - (t[payload.id] || 0) > 3300) { delete t[payload.id]; this.typers = t; } }, 3500);
+      }).subscribe();
+    },
+    leaveChat() { if (this._typCh) { this.supabase.removeChannel(this._typCh); this._typCh = null; } this.typers = {}; if (this._au) { this._au.pause(); this._au = null; this.audio = { id: null, playing: false, pct: 0, cur: 0 }; } if (this.rec.on) this.stopRec(false); },
+    sendTyping() { if (!this._typCh || Date.now() - (this._lt || 0) < 2000) return; this._lt = Date.now(); this._typCh.send({ type: 'broadcast', event: 'typing', payload: { id: this.me.id } }); },
+    typingText() {
+      const ids = Object.entries(this.typers).filter(([, t]) => Date.now() - t < 3300).map(([id]) => id);
+      if (!ids.length) return '';
+      return this.chan.type === 'dm' ? 'يكتب...' : ids.map(i => this.profiles[i]?.name || 'مستخدم').join('، ') + ' يكتب...';
+    },
+    headSub() {
+      const t = this.typingText(); if (t) return t;
+      if (this.chan.type === 'ai') return this.aiBusy ? 'يفكر...' : 'مساعد ذكي';
+      if (this.chan.type === 'dm') return this.isOnline(this.chan.dm) ? 'متصل الآن' : '@' + (this.profiles[this.chan.dm]?.username || '');
+      if (this.chan.type === 'group') return this.groupMembers.length + ' عضو';
+      return 'قناة عامة';
+    },
+    get chatItems() {
+      const out = []; let last = '';
+      for (const m of this.currentChannelMsgs) {
+        const d = this.dayLabel(m.created_at);
+        if (d !== last) { out.push({ t: 'day', key: 'd' + out.length + d, label: d }); last = d; }
+        out.push({ t: 'msg', key: m.id, m });
+      }
+      return out;
     },
     async loadMessages() {
+      if (this.chan.type === 'ai') { this.aiLoad(); return; }
       const key = this.chan.key; if (!key) return;
-      const { data } = await this.supabase.from('alba_messages').select('*').eq('channel_key', key).order('created_at', { ascending: true });
+      const { data } = await this.supabase.from('alba_messages').select('*').eq('channel_key', key).order('created_at', { ascending: false }).limit(200);
       if (key !== this.chan.key) return;
-      await this.ensureProfiles((data || []).map(m => m.userId));
-      this.currentChannelMsgs = data || [];
-      this.$nextTick(() => { const b = document.getElementById('chat-box'); if (b) b.scrollTop = b.scrollHeight; });
+      const list = (data || []).reverse();
+      await this.ensureProfiles(list.map(m => m.userId));
+      const box = document.getElementById('chat-box');
+      const near = !box || box.scrollHeight - box.scrollTop - box.clientHeight < 160;
+      this.currentChannelMsgs = list;
+      if (this._first || near) { this._first = false; this.$nextTick(() => { const b = document.getElementById('chat-box'); if (b) b.scrollTop = b.scrollHeight; }); }
+      if (this.chan.type === 'dm' && list.some(m => m.userId !== this.me.id && !m.read_at)) { await this.supabase.rpc('alba_mark_read', { k: key }); this.loadInbox(); }
+    },
+    onRealtimeMsg(p) {
+      const m = p.new || {}, k = m.channel_key || this.chan.key;
+      const here = this.subStep === 'channel' && k === this.chan.key;
+      if (this.subStep === 'channel' && (p.eventType === 'DELETE' || here)) this.loadMessages();
+      if (p.eventType === 'INSERT' && m.userId !== this.me.id) {
+        const mentioned = (m.mentions || []).includes(this.me.id);
+        if (!here && (k.startsWith('dm_') || k.startsWith('g_') || mentioned)) {
+          const who = this.profiles[m.userId]?.name || m.userName || 'مستخدم';
+          this.notify(mentioned ? who + ' ذكرك في رسالة' : 'رسالة جديدة من ' + who, 'info');
+        }
+        this.loadInbox();
+      } else if (this.subStep === 'inbox') this.loadInbox();
+    },
+    /* ===== إرسال ===== */
+    extractMentions(text) {
+      const ids = new Set(); const all = Object.values(this.profiles);
+      for (const m of (text || '').matchAll(/@([a-z0-9_.]{3,20})/gi)) { const p = all.find(x => x.username === m[1].toLowerCase()); if (p) ids.add(p.id); }
+      return [...ids];
+    },
+    async postMessage(o) {
+      const row = {
+        channel_key: this.chan.key, userId: this.me.id, userName: this.me.name, userPic: this.me.avatar || null,
+        text: o.text || '', kind: o.kind || 'text', media: o.media || null, duration: o.duration || null,
+        reply_to: this.replyTo?.id || null, mentions: this.extractMentions(o.text || ''),
+        time: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
+      };
+      const { error } = await this.supabase.from('alba_messages').insert([row]);
+      if (error) { this.notify('تعذر الإرسال', 'bad'); return false; }
+      this.replyTo = null; this._first = true; await this.loadMessages(); return true;
     },
     async sendToChannel() {
-      if (!this.postText.trim() && !this.tempImg) return;
-      const { error } = await this.supabase.from('alba_messages').insert([{
-        channel_key: this.chan.key, userId: this.me.id, userName: this.me.name, userPic: this.me.avatar || null,
-        text: this.postText.trim(), image: this.tempImg, time: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
-      }]);
-      if (error) return this.notify('تعذر الإرسال', 'bad');
-      this.postText = ''; this.tempImg = null; this.loadMessages();
+      const text = this.postText.trim();
+      if (this.chan.type === 'ai') return this.sendAI(text);
+      if (!text) return;
+      if (this.editing) {
+        const { error } = await this.supabase.from('alba_messages').update({ text, edited: true, mentions: this.extractMentions(text) }).eq('id', this.editing.id);
+        this.editing = null; this.postText = ''; error ? this.notify('تعذر التعديل', 'bad') : this.loadMessages(); return;
+      }
+      this.postText = ''; this.mention.open = false;
+      await this.postMessage({ text, kind: 'text' });
     },
-    async handleMsgImage(e) { const f = e.target.files[0]; if (f) this.tempImg = await this.compress(f, 1000, 0.7); e.target.value = ''; },
-    canDelete(msg) { return this.isTeacher() || msg.userId === this.me.id; },
-    deleteMsg(id) { this.ask('حذف هذه الرسالة؟', async () => { await this.supabase.from('alba_messages').delete().eq('id', id); this.loadMessages(); }); }
+    async sendImage(e) {
+      const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+      this.notify('جارٍ رفع الصورة...', 'info');
+      try { const b = await this.compressBlob(f, 1280, 0.8); const url = await this.uploadMedia(b, 'jpg', 'image/jpeg'); const cap = this.postText.trim(); this.postText = ''; await this.postMessage({ kind: 'image', media: url, text: cap }); }
+      catch (err) { this.notify('تعذر رفع الصورة', 'bad'); }
+    },
+    async sendFile(e) {
+      const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+      if (f.size > 15 * 1024 * 1024) return this.notify('الحد الأقصى للملف 15 ميغابايت', 'bad');
+      this.notify('جارٍ رفع الملف...', 'info');
+      try { const ext = (f.name.split('.').pop() || 'bin').replace(/[^a-z0-9]/gi, '').slice(0, 8) || 'bin'; const url = await this.uploadMedia(f, ext, f.type); await this.postMessage({ kind: 'file', media: url, text: f.name }); }
+      catch (err) { this.notify('تعذر رفع الملف', 'bad'); }
+    },
+    async onType() {
+      this.sendTyping();
+      const m = this.postText.match(/(?:^|\s)@([a-z0-9_.]*)$/i);
+      if (!m || this.chan.type === 'ai') { this.mention.open = false; return; }
+      const q = m[1].toLowerCase(); let pool = [];
+      if (this.chan.type === 'group') pool = this.groupMembers.map(x => this.profiles[x.user_id]);
+      else if (this.chan.type === 'dm') pool = [this.profiles[this.chan.dm]];
+      else {
+        const { data } = await this.supabase.from('alba_profiles').select('*').ilike('username', q + '%').limit(8);
+        (data || []).forEach(p => this.profiles[p.id] = p); pool = data || [];
+      }
+      pool = pool.filter(p => p && p.id !== this.me.id && (p.username.startsWith(q) || (p.name || '').toLowerCase().includes(q))).slice(0, 6);
+      this.mention = { open: pool.length > 0, list: pool };
+    },
+    pickMention(p) { this.postText = this.postText.replace(/@([a-z0-9_.]*)$/i, '@' + p.username + ' '); this.mention.open = false; },
+    /* ===== عرض الرسائل ===== */
+    renderText(m) {
+      let t = this.esc(m.text || '');
+      t = t.replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+      const all = Object.values(this.profiles);
+      t = t.replace(/(^|\s)@([a-z0-9_.]{3,20})/gi, (s, sp, u) => { const p = all.find(x => x.username === u.toLowerCase()); return p ? `${sp}<span class="mention" data-uid="${p.id}">@${u}</span>` : s; });
+      return t;
+    },
+    bubbleClick(e) { const el = e.target.closest('.mention'); if (el) this.viewProfile(el.dataset.uid); },
+    replyOf(m) { return this.currentChannelMsgs.find(x => x.id === m.reply_to); },
+    snippet(m) { if (!m) return ''; return (m.kind === 'text' || !m.kind) ? (m.text || '').slice(0, 60) : (KIND_LABEL[m.kind] || ''); },
+    jumpTo(id) { const el = document.getElementById('m_' + id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); },
+    reactList(m) { const r = m.reactions || {}; return ['heart', 'thumb', 'star', 'flame'].filter(k => (r[k] || []).length).map(k => ({ k, n: r[k].length, mine: r[k].includes(this.me.id) })); },
+    async react(m, k) { const { error } = await this.supabase.rpc('alba_react', { mid: m.id, emo: k }); error ? this.notify('تعذر التفاعل', 'bad') : this.loadMessages(); },
+    openMenu(m) { this.menu = { open: true, msg: m }; },
+    copyMsg(m) { try { navigator.clipboard.writeText(m.text); this.notify('تم النسخ'); } catch (e) {} this.menu.open = false; },
+    startEdit(m) { this.editing = m; this.postText = m.text; this.menu.open = false; },
+    canDelete(m) { return !!m && this.chan.type !== 'ai' && (this.isTeacher() || m.userId === this.me.id); },
+    deleteMsg(id) { this.ask('حذف هذه الرسالة؟', async () => { await this.supabase.from('alba_messages').delete().eq('id', id); this.loadMessages(); }); },
+    /* ===== الصوت ===== */
+    async startRec() {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const mime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'].find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || '';
+        const r = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined); this._chunks = []; this._send = false;
+        r.ondataavailable = e => { if (e.data.size) this._chunks.push(e.data); };
+        r.onstop = async () => {
+          stream.getTracks().forEach(t => t.stop()); clearInterval(this._recT);
+          const secs = this.rec.secs; this.rec = { on: false, secs: 0 };
+          if (!this._send || !this._chunks.length || secs < 1) return;
+          const type = r.mimeType || mime || 'audio/webm'; const blob = new Blob(this._chunks, { type });
+          const ext = type.includes('mp4') ? 'm4a' : type.includes('ogg') ? 'ogg' : 'webm';
+          try { const url = await this.uploadMedia(blob, ext, type.split(';')[0]); await this.postMessage({ kind: 'voice', media: url, duration: secs }); }
+          catch (err) { this.notify('تعذر إرسال الرسالة الصوتية', 'bad'); }
+        };
+        r.start(); this._rec = r; this.rec = { on: true, secs: 0 }; this._recT = setInterval(() => this.rec.secs++, 1000);
+      } catch (e) { this.notify('اسمح بالوصول إلى الميكروفون', 'bad'); }
+    },
+    stopRec(send) { this._send = send; try { this._rec.stop(); } catch (e) {} },
+    toggleVoice(m) {
+      if (this._au && this.audio.id === m.id) { this._au.paused ? this._au.play() : this._au.pause(); return; }
+      if (this._au) this._au.pause();
+      const a = new Audio(m.media); this._au = a; this.audio = { id: m.id, playing: false, pct: 0, cur: 0 };
+      a.onplay = () => this.audio.playing = true; a.onpause = () => this.audio.playing = false;
+      a.ontimeupdate = () => { const d = m.duration || a.duration || 1; this.audio.pct = Math.min(100, (a.currentTime / d) * 100); this.audio.cur = a.currentTime; };
+      a.onended = () => { this.audio = { id: null, playing: false, pct: 0, cur: 0 }; this._au = null; };
+      a.play().catch(() => this.notify('تعذر تشغيل الصوت', 'bad'));
+    },
+    /* ===== صندوق الرسائل ===== */
+    async loadInbox() {
+      if (!this.me) return;
+      this.loadingInbox = this.convos.length === 0;
+      await this.loadGroups();
+      const gkeys = this.groups.map(g => 'g_' + g.id);
+      const q1 = this.supabase.from('alba_messages').select('*').like('channel_key', 'dm\\_%').like('channel_key', '%' + this.me.id + '%').order('created_at', { ascending: false }).limit(500);
+      const q2 = gkeys.length ? this.supabase.from('alba_messages').select('*').in('channel_key', gkeys).order('created_at', { ascending: false }).limit(300) : Promise.resolve({ data: [] });
+      const [{ data: dms }, { data: gms }] = await Promise.all([q1, q2]);
+      const items = {}; let unread = 0;
+      (dms || []).forEach(m => {
+        const it = items[m.channel_key] || (items[m.channel_key] = { type: 'dm', key: m.channel_key, other: m.channel_key.slice(3).split('_').find(x => x !== this.me.id), last: m, unread: 0 });
+        if (m.userId !== this.me.id && !m.read_at) { it.unread++; unread++; }
+      });
+      this.groups.forEach(g => { const k = 'g_' + g.id; items[k] = { type: 'group', key: k, group: g, last: (gms || []).find(m => m.channel_key === k) || null, unread: 0 }; });
+      const list = Object.values(items).filter(c => c.type === 'group' || c.other);
+      await this.ensureProfiles(list.filter(c => c.type === 'dm').map(c => c.other));
+      list.sort((a, b) => new Date(b.last?.created_at || b.group?.created_at || 0) - new Date(a.last?.created_at || a.group?.created_at || 0));
+      this.convos = list; this.unreadTotal = unread; this.loadingInbox = false;
+    },
+    inboxList() { return this.convos.filter(c => this.inboxTab === 'all' || c.type === this.inboxTab); },
+    convoSub(c) { if (!c.last) return 'لا توجد رسائل'; return (c.last.userId === this.me.id ? 'أنت: ' : '') + ((c.last.kind === 'text' || !c.last.kind) ? c.last.text : (KIND_LABEL[c.last.kind] || '')); },
+    async searchUsers() {
+      const q = this.userQuery.trim().replace(/^@/, '').replace(/[^\p{L}\p{N}_. ]/gu, '');
+      if (!q) { this.userResults = []; return; }
+      this.searching = true;
+      const { data } = await this.supabase.from('alba_profiles').select('*').or(`username.ilike.%${q}%,name.ilike.%${q}%`).neq('id', this.me.id).limit(20);
+      this.userResults = data || []; (data || []).forEach(p => this.profiles[p.id] = p); this.searching = false;
+    },
+    /* ===== المجموعات ===== */
+    async loadGroups() {
+      const { data } = await this.supabase.from('alba_group_members').select('group_id, alba_groups(*)').eq('user_id', this.me.id);
+      this.groups = (data || []).map(r => r.alba_groups).filter(Boolean);
+    },
+    async loadGroupMembers(gid) {
+      const { data } = await this.supabase.from('alba_group_members').select('*').eq('group_id', gid);
+      this.groupMembers = data || []; await this.ensureProfiles(this.groupMembers.map(m => m.user_id));
+    },
+    newGroup() { this.gform = { name: '', avatar: null, selected: [] }; this.memberQuery = ''; this.memberResults = []; this.go('group-new'); },
+    async pickGroupAvatar(e) { const f = e.target.files[0]; if (f) this.gform.avatar = await this.compressData(f, 320, 0.8); e.target.value = ''; },
+    async searchMembers() {
+      const q = this.memberQuery.trim().replace(/^@/, '').replace(/[^\p{L}\p{N}_. ]/gu, '');
+      if (!q) { this.memberResults = []; return; }
+      const { data } = await this.supabase.from('alba_profiles').select('*').or(`username.ilike.%${q}%,name.ilike.%${q}%`).neq('id', this.me.id).limit(12);
+      this.memberResults = data || []; (data || []).forEach(p => this.profiles[p.id] = p);
+    },
+    toggleSelect(u) { this.gform.selected = this.gform.selected.some(x => x.id === u.id) ? this.gform.selected.filter(x => x.id !== u.id) : [...this.gform.selected, u]; },
+    async createGroup() {
+      const name = this.gform.name.trim(); if (!name) return; this.busy = true;
+      const { data: g, error } = await this.supabase.from('alba_groups').insert([{ name, avatar: this.gform.avatar, created_by: this.me.id }]).select().single();
+      if (error) { this.busy = false; return this.notify('تعذر إنشاء المجموعة', 'bad'); }
+      const rows = [{ group_id: g.id, user_id: this.me.id }, ...this.gform.selected.map(p => ({ group_id: g.id, user_id: p.id }))];
+      const { error: e2 } = await this.supabase.from('alba_group_members').insert(rows);
+      this.busy = false; if (e2) return this.notify('تعذرت إضافة الأعضاء', 'bad');
+      await this.loadGroups(); this.goBack(); this.openGroup(g);
+    },
+    async changeGroupAvatar(e) {
+      const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+      const avatar = await this.compressData(f, 320, 0.8);
+      const { error } = await this.supabase.from('alba_groups').update({ avatar }).eq('id', this.chan.group.id);
+      if (error) return this.notify('تعذر التغيير', 'bad'); this.chan.group.avatar = avatar; this.loadGroups();
+    },
+    async addMember(u) {
+      const { error } = await this.supabase.from('alba_group_members').insert([{ group_id: this.chan.group.id, user_id: u.id }]);
+      if (error) return this.notify('تعذرت الإضافة', 'bad'); await this.loadGroupMembers(this.chan.group.id); this.notify('تمت إضافة ' + u.name);
+    },
+    removeMember(uid) { this.ask('إزالة هذا العضو من المجموعة؟', async () => { await this.supabase.from('alba_group_members').delete().eq('group_id', this.chan.group.id).eq('user_id', uid); this.loadGroupMembers(this.chan.group.id); }); },
+    leaveGroup() { this.ask('مغادرة المجموعة؟', async () => { await this.supabase.from('alba_group_members').delete().eq('group_id', this.chan.group.id).eq('user_id', this.me.id); await this.loadGroups(); this.tab('inbox'); }); },
+    deleteGroup() { this.ask('حذف المجموعة نهائياً لكل الأعضاء؟', async () => { await this.supabase.from('alba_groups').delete().eq('id', this.chan.group.id); await this.loadGroups(); this.tab('inbox'); }); },
+    /* ===== البلاغات ===== */
+    openReport(target, ctx = '') { this.reportModal = { open: true, target: target || null, text: '', ctx: ctx || '', q: '', results: [] }; },
+    async searchReportUsers() {
+      const q = this.reportModal.q.trim().replace(/^@/, '').replace(/[^\p{L}\p{N}_. ]/gu, ''); if (!q) { this.reportModal.results = []; return; }
+      const { data } = await this.supabase.from('alba_profiles').select('*').or(`username.ilike.%${q}%,name.ilike.%${q}%`).neq('id', this.me.id).limit(8);
+      this.reportModal.results = data || []; (data || []).forEach(p => this.profiles[p.id] = p);
+    },
+    async submitReport() {
+      const r = this.reportModal; if (!r.target || !r.text.trim()) return; this.busy = true;
+      const { error } = await this.supabase.from('alba_reports').insert([{ reporter: this.me.id, reported: r.target.id, text: r.text.trim(), context: r.ctx || null }]);
+      this.busy = false; if (error) return this.notify('تعذر إرسال البلاغ', 'bad');
+      r.open = false; this.notify('تم إرسال البلاغ إلى المدرسين');
+    },
+    async loadReportsCount() { const { count } = await this.supabase.from('alba_reports').select('id', { count: 'exact', head: true }).eq('status', 'new'); this.reportsNew = count || 0; },
+    async openReports() {
+      this.go('reports');
+      const { data } = await this.supabase.from('alba_reports').select('*').eq('status', 'new').order('created_at', { ascending: false });
+      this.reports = data || []; await this.ensureProfiles(this.reports.flatMap(r => [r.reporter, r.reported])); this.reportsNew = this.reports.length;
+    },
+    async resolveReport(id) { await this.supabase.from('alba_reports').update({ status: 'done' }).eq('id', id); this.reports = this.reports.filter(r => r.id !== id); this.reportsNew = this.reports.length; this.notify('تمت المعالجة'); },
+    /* ===== بحث الطلاب ===== */
+    async searchStudents() {
+      const q = this.stQuery.trim().replace(/^@/, '').replace(/[^\p{L}\p{N}_. ]/gu, ''); if (!q) { this.stResults = []; return; }
+      const { data } = await this.supabase.from('alba_profiles').select('*').or(`username.ilike.%${q}%,name.ilike.%${q}%`).limit(20);
+      this.stResults = data || []; (data || []).forEach(p => this.profiles[p.id] = p);
+    },
+    async openStudent(uid) {
+      if (!this.isTeacher()) return;
+      await this.ensureProfiles([uid]); const p = this.profiles[uid]; if (!p) return;
+      this.st = { p, info: null, grades: [], against: [], by: [], msgs: [], groups: [] };
+      if (this.subStep !== 'student-detail') this.go('student-detail');
+      const norm = s => (s || '').toString().toLowerCase().replace(/\s+/g, ' ').trim();
+      const [info, tbl, ag, by, msgs, gm] = await Promise.all([
+        this.supabase.rpc('alba_student_info', { uid }),
+        this.supabase.from('alba_tables').select('*'),
+        this.supabase.from('alba_reports').select('*').eq('reported', uid).order('created_at', { ascending: false }),
+        this.supabase.from('alba_reports').select('*').eq('reporter', uid).order('created_at', { ascending: false }),
+        this.supabase.from('alba_messages').select('*').eq('userId', uid).not('channel_key', 'like', 'dm\\_%').not('channel_key', 'like', 'g\\_%').order('created_at', { ascending: false }).limit(10),
+        this.supabase.from('alba_group_members').select('alba_groups(name)').eq('user_id', uid)
+      ]);
+      const me = norm(p.name), grades = [];
+      (tbl.data || []).forEach(t => (t.data || []).forEach((r, i) => {
+        const n = norm(r.name); if (!n || me.length < 3 || !(n === me || n.includes(me))) return;
+        const [type, cls, sec, sub] = t.table_id.split('_');
+        const label = type === 'grades' ? `درجات ${sub} - ${cls} شعبة ${sec}` : type === 'students' ? `قائمة طلاب ${cls} شعبة ${sec}` : 'قائمة المدرسين';
+        grades.push({ id: t.table_id + i, label, value: type === 'grades' ? (r.mark ?? '—') : type === 'teachers' ? (r.subject || 'مدرس') : 'مسجّل' });
+      }));
+      this.st = { p, info: info.data || null, grades, against: ag.data || [], by: by.data || [], msgs: msgs.data || [], groups: (gm.data || []).map(x => x.alba_groups?.name).filter(Boolean) };
+      await this.ensureProfiles([...this.st.against.map(r => r.reporter), ...this.st.by.map(r => r.reported)]);
+    },
+    /* ===== المساعد الذكي ===== */
+    aiKey() { return 'alba_ai_' + this.me.id; },
+    aiLoad() {
+      let l = []; try { l = JSON.parse(localStorage.getItem(this.aiKey()) || '[]'); } catch (e) {}
+      if (!l.length) l = [{ id: 'ai_w', userId: 'ai', userName: 'مساعد Alba', text: 'مرحباً! أنا مساعد Alba. اسألني عن دروسك أو أي موضوع دراسي وسأساعدك.', kind: 'text', created_at: new Date().toISOString() }];
+      this.currentChannelMsgs = l; this.$nextTick(() => { const b = document.getElementById('chat-box'); if (b) b.scrollTop = b.scrollHeight; });
+    },
+    aiSave() { try { localStorage.setItem(this.aiKey(), JSON.stringify(this.currentChannelMsgs.slice(-60))); } catch (e) {} },
+    aiPush(userId, text) { this.currentChannelMsgs = [...this.currentChannelMsgs, { id: 'ai_' + Date.now() + Math.random().toString(36).slice(2, 5), userId, userName: userId === 'ai' ? 'مساعد Alba' : this.me.name, text, kind: 'text', created_at: new Date().toISOString() }]; this.aiSave(); this.$nextTick(() => { const b = document.getElementById('chat-box'); if (b) b.scrollTop = b.scrollHeight; }); },
+    async sendAI(text) {
+      if (!text || this.aiBusy) return;
+      this.postText = ''; this.aiPush(this.me.id, text); this.aiBusy = true;
+      try {
+        const hist = this.currentChannelMsgs.slice(-16).map(m => ({ role: m.userId === 'ai' ? 'assistant' : 'user', content: m.text }));
+        const { data, error } = await this.supabase.functions.invoke('alba-ai', { body: { messages: hist } });
+        if (error || !data?.reply) throw error || new Error('empty');
+        this.aiPush('ai', data.reply);
+      } catch (e) { this.aiPush('ai', 'تعذر الاتصال بالمساعد حالياً، حاول بعد قليل.'); }
+      this.aiBusy = false;
+    },
+    clearAI() { this.ask('مسح محادثة المساعد؟', () => { try { localStorage.removeItem(this.aiKey()); } catch (e) {} this.aiLoad(); }); },
+
+    /* ===== المكالمات (WebRTC + Supabase Realtime) ===== */
+    _pcs: {}, _streams: {},
+    sendTo(uid, event, payload) {
+      return new Promise(res => {
+        const ch = this.supabase.channel('alba-user-' + uid); let done = false;
+        ch.subscribe(st => {
+          if (done) return;
+          if (st === 'SUBSCRIBED') { done = true; ch.send({ type: 'broadcast', event, payload }).finally(() => { setTimeout(() => this.supabase.removeChannel(ch), 800); res(true); }); }
+          else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT') { done = true; this.supabase.removeChannel(ch); res(false); }
+        });
+      });
+    },
+    ring(on) {
+      clearInterval(this._ringT); if (!on) return;
+      const beep = () => {
+        try { const c = this._ac || (this._ac = new (window.AudioContext || window.webkitAudioContext)()); const o = c.createOscillator(), g = c.createGain(); o.frequency.value = 480; g.gain.value = 0.08; o.connect(g); g.connect(c.destination); o.start(); setTimeout(() => o.stop(), 400); } catch (e) {}
+        try { navigator.vibrate && navigator.vibrate([300, 150, 300]); } catch (e) {}
+      };
+      beep(); this._ringT = setInterval(beep, 2000);
+    },
+    idleCall() { return { state: 'idle', kind: 'audio', room: '', title: '', target: null, peers: [], muted: false, camOff: false, secs: 0, incoming: null, isGroup: false }; },
+    callStatus() {
+      const s = this.call.state;
+      if (s === 'ringing-in') return 'مكالمة ' + (this.call.kind === 'video' ? 'فيديو' : 'صوتية') + ' واردة...';
+      if (s === 'ringing-out') return 'جارٍ الرنين...';
+      return this.call.peers.length ? this.fmtDur(this.call.secs) : 'جارٍ الاتصال...';
+    },
+    async getLocal(kind) {
+      try { this._local = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true }, video: kind === 'video' ? { facingMode: 'user' } : false }); return true; }
+      catch (e) { this.notify(kind === 'video' ? 'اسمح بالكاميرا والميكروفون' : 'اسمح بالوصول إلى الميكروفون', 'bad'); return false; }
+    },
+    attachLocal() { const v = document.getElementById('lv'); if (v && this._local) v.srcObject = this._local; },
+    attachStream(uid, el) { const s = this._streams[uid]; if (s && el.srcObject !== s) el.srcObject = s; },
+    async startCall(kind) {
+      if (this.call.state !== 'idle') return this.notify('أنت في مكالمة حالياً', 'bad');
+      if (!navigator.mediaDevices?.getUserMedia) return this.notify('المتصفح لا يدعم المكالمات', 'bad');
+      const isGroup = this.chan.type === 'group';
+      const targets = isGroup ? this.groupMembers.map(m => m.user_id).filter(i => i !== this.me.id) : [this.chan.dm];
+      if (!targets.length || !targets[0]) return this.notify('لا يوجد من تتصل به', 'bad');
+      if (!(await this.getLocal(kind))) return;
+      const room = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      const title = isGroup ? this.chan.title : (this.profiles[this.chan.dm]?.name || '');
+      this.call = { ...this.idleCall(), state: isGroup ? 'active' : 'ringing-out', kind, room, title, target: isGroup ? null : this.chan.dm, isGroup };
+      this.$nextTick(() => this.attachLocal());
+      await this.joinRoom(room);
+      this._inviteTargets = targets;
+      const payload = { room, kind, from: this.me.id, name: this.me.name, group: isGroup ? { id: this.chan.group.id, name: this.chan.title } : null };
+      targets.forEach(t => this.sendTo(t, 'invite', payload));
+      await this.supabase.from('alba_messages').insert([{ channel_key: this.chan.key, userId: this.me.id, userName: this.me.name, text: kind, kind: 'call', media: room, time: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) }]);
+      this._noAns = setTimeout(() => { if (this.call.state !== 'idle' && this.call.peers.length === 0) { this.notify('لم يتم الرد', 'info'); this.endCall(true); } }, 45000);
+    },
+    onInvite(p) {
+      if (!p || !this.me) return;
+      if (this.call.state !== 'idle') { this.sendTo(p.from, 'decline', { room: p.room, from: this.me.id, busy: true }); return; }
+      this.ensureProfiles([p.from]);
+      this.call = { ...this.idleCall(), state: 'ringing-in', kind: p.kind, room: p.room, title: p.group ? p.group.name : (p.name || ''), target: p.from, incoming: p, isGroup: !!p.group };
+      this.ring(true);
+      this._ringTO = setTimeout(() => { if (this.call.state === 'ringing-in') this.declineCall(); }, 45000);
+    },
+    async acceptCall() {
+      const inc = this.call.incoming; if (!inc) return;
+      this.ring(false); clearTimeout(this._ringTO);
+      if (!(await this.getLocal(inc.kind))) { this.declineCall(); return; }
+      this.call = { ...this.call, state: 'active', incoming: null };
+      this.$nextTick(() => this.attachLocal());
+      await this.joinRoom(inc.room);
+    },
+    declineCall() {
+      this.ring(false); clearTimeout(this._ringTO);
+      const inc = this.call.incoming; if (inc) this.sendTo(inc.from, 'decline', { room: inc.room, from: this.me.id });
+      this.call = this.idleCall();
+    },
+    onDecline(p) { if (this.call.room === p.room && this.call.state === 'ringing-out' && !this.call.isGroup) { this.notify(p.busy ? 'المستخدم مشغول' : 'تم رفض المكالمة', 'info'); this.endCall(false); } },
+    onCancel(p) { if (this.call.state === 'ringing-in' && this.call.incoming?.room === p.room) { this.ring(false); clearTimeout(this._ringTO); this.call = this.idleCall(); this.notify('فاتتك مكالمة', 'info'); } },
+    callJoinable(m) { return !!m.media && this.call.state === 'idle' && Date.now() - new Date(m.created_at) < 30 * 60 * 1000; },
+    async joinCallFromMsg(m) {
+      if (!this.callJoinable(m)) return; const kind = m.text === 'video' ? 'video' : 'audio';
+      if (!(await this.getLocal(kind))) return;
+      this.call = { ...this.idleCall(), state: 'active', kind, room: m.media, title: this.chan.title, isGroup: true };
+      this.$nextTick(() => this.attachLocal()); await this.joinRoom(m.media);
+    },
+    joinRoom(room) {
+      return new Promise(res => {
+        const ch = this.supabase.channel('callroom_' + room, { config: { broadcast: { self: false } } });
+        ch.on('broadcast', { event: 'sig' }, ({ payload }) => this.onSig(payload));
+        this._roomCh = ch;
+        ch.subscribe(st => { if (st === 'SUBSCRIBED') { this._sig({ t: 'hello', from: this.me.id }); res(); } });
+      });
+    },
+    _sig(p) { if (this._roomCh) this._roomCh.send({ type: 'broadcast', event: 'sig', payload: p }); },
+    async onSig(p) {
+      if (!p || p.from === this.me.id || (p.to && p.to !== this.me.id)) return;
+      const from = p.from;
+      try {
+        if (p.t === 'hello') {
+          const ex = this._pcs[from];
+          if (ex && ['connected', 'connecting'].includes(ex.pc.connectionState)) return;
+          if (this.me.id < from) await this.makePeer(from, true);
+          else if (!p.reply) this._sig({ t: 'hello', from: this.me.id, to: from, reply: true });
+        } else if (p.t === 'offer') {
+          const pc = await this.makePeer(from, false);
+          await pc.setRemoteDescription(p.sdp); await this.flushIce(from);
+          const a = await pc.createAnswer(); await pc.setLocalDescription(a);
+          this._sig({ t: 'answer', from: this.me.id, to: from, sdp: pc.localDescription });
+        } else if (p.t === 'answer') {
+          const x = this._pcs[from]; if (x) { await x.pc.setRemoteDescription(p.sdp); await this.flushIce(from); }
+        } else if (p.t === 'ice') {
+          const x = this._pcs[from]; if (!x) return;
+          if (x.pc.remoteDescription) await x.pc.addIceCandidate(p.cand); else x.queue.push(p.cand);
+        } else if (p.t === 'bye') this.removePeer(from);
+      } catch (e) { console.warn('signal', e); }
+    },
+    async flushIce(uid) { const x = this._pcs[uid]; if (!x) return; while (x.queue.length) { try { await x.pc.addIceCandidate(x.queue.shift()); } catch (e) {} } },
+    async makePeer(uid, initiator) {
+      const old = this._pcs[uid]; if (old) { try { old.pc.close(); } catch (e) {} }
+      const pc = new RTCPeerConnection({ iceServers: ICE }); const x = { pc, queue: [] }; this._pcs[uid] = x;
+      (this._local ? this._local.getTracks() : []).forEach(t => pc.addTrack(t, this._local));
+      pc.onicecandidate = e => { if (e.candidate) this._sig({ t: 'ice', from: this.me.id, to: uid, cand: e.candidate }); };
+      pc.ontrack = e => {
+        this._streams[uid] = e.streams[0]; this.ensurePeerUI(uid);
+        this.$nextTick(() => { const el = document.getElementById('rv_' + uid); if (el) this.attachStream(uid, el); });
+      };
+      pc.onconnectionstatechange = () => {
+        const s = pc.connectionState;
+        if (s === 'connected') { this.ensurePeerUI(uid); this.markActive(); }
+        else if (s === 'failed' || s === 'closed') { if (this._pcs[uid] === x) this.removePeer(uid); }
+      };
+      if (initiator) { const o = await pc.createOffer(); await pc.setLocalDescription(o); this._sig({ t: 'offer', from: this.me.id, to: uid, sdp: pc.localDescription }); }
+      return pc;
+    },
+    ensurePeerUI(uid) { if (!this.call.peers.some(p => p.id === uid)) { this.call.peers = [...this.call.peers, { id: uid }]; this.ensureProfiles([uid]); } },
+    markActive() {
+      clearTimeout(this._noAns); if (this.call.state === 'ringing-out') this.call.state = 'active';
+      if (!this._callT) this._callT = setInterval(() => this.call.secs++, 1000);
+    },
+    removePeer(uid) {
+      const x = this._pcs[uid]; if (x) { try { x.pc.close(); } catch (e) {} delete this._pcs[uid]; }
+      delete this._streams[uid]; this.call.peers = this.call.peers.filter(p => p.id !== uid);
+      if (!this.call.isGroup && this.call.peers.length === 0 && this.call.state === 'active') { this.notify('انتهت المكالمة', 'info'); this.endCall(false); }
+    },
+    endCall(send = true) {
+      clearTimeout(this._noAns); clearTimeout(this._ringTO); this.ring(false); clearInterval(this._callT); this._callT = null;
+      if (send && this._roomCh) this._sig({ t: 'bye', from: this.me.id });
+      if ((this.call.state === 'ringing-out' || this.call.peers.length === 0) && this._inviteTargets && send) this._inviteTargets.forEach(t => this.sendTo(t, 'cancel', { room: this.call.room }));
+      this._inviteTargets = null;
+      Object.values(this._pcs).forEach(x => { try { x.pc.close(); } catch (e) {} }); this._pcs = {}; this._streams = {};
+      if (this._local) { this._local.getTracks().forEach(t => t.stop()); this._local = null; }
+      if (this._roomCh) { this.supabase.removeChannel(this._roomCh); this._roomCh = null; }
+      this.call = this.idleCall();
+    },
+    toggleMute() { const t = this._local?.getAudioTracks()[0]; if (t) { t.enabled = !t.enabled; this.call.muted = !t.enabled; } },
+    toggleCam() { const t = this._local?.getVideoTracks()[0]; if (t) { t.enabled = !t.enabled; this.call.camOff = !t.enabled; } },
+    async flipCam() {
+      try {
+        this._face = this._face === 'environment' ? 'user' : 'environment';
+        const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: this._face } });
+        const nt = s.getVideoTracks()[0], old = this._local.getVideoTracks()[0];
+        Object.values(this._pcs).forEach(x => { const sn = x.pc.getSenders().find(z => z.track && z.track.kind === 'video'); if (sn) sn.replaceTrack(nt); });
+        if (old) { this._local.removeTrack(old); old.stop(); } this._local.addTrack(nt); this.attachLocal();
+      } catch (e) { this.notify('تعذر تبديل الكاميرا', 'bad'); }
+    }
   }
 }
 </script>
