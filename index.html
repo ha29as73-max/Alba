@@ -804,7 +804,7 @@ function app() {
       if (this.cooldown > 0) return;
       if (!/^\S+@\S+\.\S+$/.test(this.email)) { this.authErr = 'أدخل بريداً إلكترونياً صحيحاً'; this.shake = true; setTimeout(() => this.shake = false, 450); return; }
       this.authErr = ''; this.busy = true;
-      const { error } = await this.supabase.auth.signInWithOtp({ email: this.email, options: { shouldCreateUser: true } });
+      const { error } = await this.supabase.auth.signInWithOtp({ email: this.email, options: { shouldCreateUser: true, emailRedirectTo: location.origin + location.pathname } });
       this.busy = false;
       if (error) { this.authErr = this.arErr(error); return; }
       this.authStep = 'otp'; this.otp = ''; this.startCooldown(60);
