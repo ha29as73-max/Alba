@@ -685,8 +685,8 @@ const ICONS = {
 function app() {
   return {
     /* ===== الإعدادات ===== */
-    supaUrl: 'https://gyrwpkenpziwteihiphg.supabase.co',
-    supaKey: 'sb_publishable_EQjV03RchtEaFJs9Q393-w_xW1m6xj4',
+    supaUrl: 'https://bxztqgnjffnhlabdwjro.supabase.co',
+    supaKey: 'sb_publishable_m8CfMRG3NOB9OPc9TPH-uQ_8xwhGTGx',
 
     supabase: null, booted: false, session: null, me: null, busy: false,
     darkMode: document.documentElement.dataset.theme === 'dark',
@@ -781,7 +781,7 @@ function app() {
       await Promise.all([this.loadAdmins(), this.loadSliderFromCloud()]);
       if (!this.realtimeOn) {
         this.realtimeOn = true;
-        this.supabase.channel('messages').on('postgres_changes', { event: '*', schema: 'public', table: 'messages' }, () => {
+        this.supabase.channel('messages').on('postgres_changes', { event: '*', schema: 'public', table: 'alba_messages' }, () => {
           if (this.subStep === 'channel') this.loadMessages(); else if (this.subStep === 'inbox') this.loadInbox();
         }).subscribe();
       }
@@ -853,7 +853,7 @@ function app() {
 
     /* ===== الأدوار ===== */
     async loadAdmins() {
-      const { data } = await this.supabase.from('admins').select('*');
+      const { data } = await this.supabase.from('alba_admins').select('*');
       this.allAdmins = data || [];
       await this.ensureProfiles(this.allAdmins.map(a => String(a.user_id)));
     },
@@ -871,15 +871,15 @@ function app() {
       const { data: p } = await this.supabase.from('alba_profiles').select('*').eq('username', u).maybeSingle();
       if (!p) return this.notify('لا يوجد مستخدم بهذا اليوزر', 'bad');
       this.profiles[p.id] = p;
-      await this.supabase.from('admins').delete().eq('user_id', p.id);
-      let { error } = await this.supabase.from('admins').insert([{ user_id: p.id, role: this.targetRole, name: p.name }]);
-      if (error) ({ error } = await this.supabase.from('admins').insert([{ user_id: p.id, role: this.targetRole }]));
+      await this.supabase.from('alba_admins').delete().eq('user_id', p.id);
+      let { error } = await this.supabase.from('alba_admins').insert([{ user_id: p.id, role: this.targetRole, name: p.name }]);
+      if (error) ({ error } = await this.supabase.from('alba_admins').insert([{ user_id: p.id, role: this.targetRole }]));
       if (error) return this.notify('تعذرت الترقية', 'bad');
       this.targetUser = ''; await this.loadAdmins(); this.notify('تمت الترقية بنجاح');
     },
     removeAdmin(id) {
       this.ask('سحب الصلاحية من هذا العضو؟', async () => {
-        await this.supabase.from('admins').delete().eq('user_id', id); await this.loadAdmins(); this.notify('تم سحب الصلاحية');
+        await this.supabase.from('alba_admins').delete().eq('user_id', id); await this.loadAdmins(); this.notify('تم سحب الصلاحية');
       });
     },
 
@@ -943,7 +943,7 @@ function app() {
     },
     async loadInbox() {
       this.loadingInbox = true;
-      const { data } = await this.supabase.from('messages').select('*').like('channel_key', 'dm\\_%').like('channel_key', '%' + this.me.id + '%').order('created_at', { ascending: false }).limit(400);
+      const { data } = await this.supabase.from('alba_messages').select('*').like('channel_key', 'dm\\_%').like('channel_key', '%' + this.me.id + '%').order('created_at', { ascending: false }).limit(400);
       const seen = {}, list = [];
       (data || []).forEach(m => {
         if (seen[m.channel_key]) return; seen[m.channel_key] = 1;
@@ -971,13 +971,13 @@ function app() {
     openTable(type) { this.search = ''; this.go(type); this.loadTableFromCloud(); },
     async loadTableFromCloud() {
       this.loadingTable = true; this.tableData = [];
-      const { data } = await this.supabase.from('cloud_tables').select('*').eq('table_id', this.tableKey()).maybeSingle();
+      const { data } = await this.supabase.from('alba_tables').select('*').eq('table_id', this.tableKey()).maybeSingle();
       this.tableTitle = data ? data.title : 'قائمة جديدة';
       this.tableData = data ? (data.data || []) : [];
       this.loadingTable = false;
     },
     async saveTableToCloud() {
-      const { error } = await this.supabase.from('cloud_tables').upsert([{ table_id: this.tableKey(), title: this.tableTitle, data: this.tableData }]);
+      const { error } = await this.supabase.from('alba_tables').upsert([{ table_id: this.tableKey(), title: this.tableTitle, data: this.tableData }]);
       error ? this.notify('تعذر الحفظ', 'bad') : this.notify('تم الحفظ في السحابة');
     },
     addRow() { this.tableData.push(this.subStep === 'teachers' ? { name: '', subject: '' } : { name: '', mark: '0' }); },
@@ -991,12 +991,12 @@ function app() {
     async uploadSliderImg(e) {
       const f = e.target.files[0]; if (!f) return;
       const data = await this.compress(f, 1100, 0.75);
-      const { error } = await this.supabase.from('app_settings').upsert([{ id: 'global_slider', slider_url: data }]);
+      const { error } = await this.supabase.from('alba_settings').upsert([{ id: 'global_slider', slider_url: data }]);
       if (error) return this.notify('تعذر تحديث الصورة', 'bad');
       this.sliderImg = data; this.notify('تم تحديث الصورة للجميع');
     },
     async loadSliderFromCloud() {
-      const { data } = await this.supabase.from('app_settings').select('slider_url').eq('id', 'global_slider').maybeSingle();
+      const { data } = await this.supabase.from('alba_settings').select('slider_url').eq('id', 'global_slider').maybeSingle();
       if (data) this.sliderImg = data.slider_url;
     },
 
@@ -1009,7 +1009,7 @@ function app() {
     },
     async loadMessages() {
       const key = this.chan.key; if (!key) return;
-      const { data } = await this.supabase.from('messages').select('*').eq('channel_key', key).order('created_at', { ascending: true });
+      const { data } = await this.supabase.from('alba_messages').select('*').eq('channel_key', key).order('created_at', { ascending: true });
       if (key !== this.chan.key) return;
       await this.ensureProfiles((data || []).map(m => m.userId));
       this.currentChannelMsgs = data || [];
@@ -1017,7 +1017,7 @@ function app() {
     },
     async sendToChannel() {
       if (!this.postText.trim() && !this.tempImg) return;
-      const { error } = await this.supabase.from('messages').insert([{
+      const { error } = await this.supabase.from('alba_messages').insert([{
         channel_key: this.chan.key, userId: this.me.id, userName: this.me.name, userPic: this.me.avatar || null,
         text: this.postText.trim(), image: this.tempImg, time: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
       }]);
@@ -1026,7 +1026,7 @@ function app() {
     },
     async handleMsgImage(e) { const f = e.target.files[0]; if (f) this.tempImg = await this.compress(f, 1000, 0.7); e.target.value = ''; },
     canDelete(msg) { return this.isTeacher() || msg.userId === this.me.id; },
-    deleteMsg(id) { this.ask('حذف هذه الرسالة؟', async () => { await this.supabase.from('messages').delete().eq('id', id); this.loadMessages(); }); }
+    deleteMsg(id) { this.ask('حذف هذه الرسالة؟', async () => { await this.supabase.from('alba_messages').delete().eq('id', id); this.loadMessages(); }); }
   }
 }
 </script>
