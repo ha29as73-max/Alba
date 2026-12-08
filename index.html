@@ -1547,13 +1547,28 @@ function app() {
     async sendAI(text) {
       if (!text || this.aiBusy) return;
       this.postText = ''; this.aiPush(this.me.id, text); this.aiBusy = true;
+      const hist = this.currentChannelMsgs.slice(-16).filter(m => m.id !== 'ai_w' && m.text).map(m => ({ role: m.userId === 'ai' ? 'assistant' : 'user', content: m.text }));
+      while (hist.length && hist[0].role === 'assistant') hist.shift();
+      this.aiPush('ai', '');
+      const idx = this.currentChannelMsgs.length - 1; let acc = '';
+      const setTxt = t => { const l = [...this.currentChannelMsgs]; l[idx] = { ...l[idx], text: t }; this.currentChannelMsgs = l; this.$nextTick(() => { const b = document.getElementById('chat-box'); if (b) b.scrollTop = b.scrollHeight; }); };
       try {
-        const hist = this.currentChannelMsgs.slice(-16).map(m => ({ role: m.userId === 'ai' ? 'assistant' : 'user', content: m.text }));
-        const { data, error } = await this.supabase.functions.invoke('alba-ai', { body: { messages: hist } });
-        if (error || !data?.reply) throw error || new Error('empty');
-        this.aiPush('ai', data.reply);
-      } catch (e) { this.aiPush('ai', 'تعذر الاتصال بالمساعد حالياً، حاول بعد قليل.'); }
-      this.aiBusy = false;
+        const { data: { session } } = await this.supabase.auth.getSession();
+        const r = await fetch(this.supaUrl + '/functions/v1/ai-chat', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: this.supaKey, Authorization: 'Bearer ' + session.access_token }, body: JSON.stringify({ messages: hist }) });
+        if (!r.ok) throw new Error(r.status === 429 ? 'rate' : 'http' + r.status);
+        const rd = r.body.getReader(), dec = new TextDecoder(); let buf = '';
+        for (;;) {
+          const { done, value } = await rd.read(); if (done) break;
+          buf += dec.decode(value, { stream: true }); let i;
+          while ((i = buf.indexOf('\n')) >= 0) {
+            const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
+            if (!line.startsWith('data:')) continue; const d = line.slice(5).trim(); if (!d || d === '[DONE]') continue;
+            try { const t = JSON.parse(d).choices?.[0]?.delta?.content; if (t) { acc += t; setTxt(acc); } } catch (e) {}
+          }
+        }
+        if (!acc) throw new Error('empty');
+      } catch (e) { setTxt(acc || (e.message === 'rate' ? 'أرسلت رسائل كثيرة، انتظر دقيقة ثم حاول.' : 'تعذر الاتصال بالمساعد حالياً، حاول بعد قليل.')); }
+      this.aiSave(); this.aiBusy = false;
     },
     clearAI() { this.ask('مسح محادثة المساعد؟', () => { try { localStorage.removeItem(this.aiKey()); } catch (e) {} this.aiLoad(); }); },
 
