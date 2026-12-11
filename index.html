@@ -397,6 +397,68 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
 .ytr{display:flex;align-items:center;gap:10px;width:100%;padding:8px 12px;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;font:inherit;text-align:start;cursor:pointer}
 .ytr img{width:84px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;flex:none}
 .ytr span{min-width:0}.ytr b{display:block;font-size:12.5px;line-height:1.4;max-height:3.6em;overflow:hidden}.ytr small{color:var(--muted);font-size:11px}
+
+/* ===== واجهة الدخول الجديدة ===== */
+.full.lg{background:radial-gradient(120% 80% at 80% -10%,rgba(99,102,241,.35),transparent 60%),radial-gradient(100% 70% at 0% 110%,rgba(6,182,212,.28),transparent 60%),var(--bg);align-items:flex-start;padding:0}
+.lg-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.lg-bg i{position:absolute;border-radius:50%;filter:blur(60px);animation:orb 14s ease-in-out infinite alternate,pulse 5s ease-in-out infinite}
+.lg-bg i:nth-child(1){width:260px;height:260px;background:#6366f1;top:6%;right:-60px;opacity:.35}
+.lg-bg i:nth-child(2){width:220px;height:220px;background:#06b6d4;top:46%;left:-70px;opacity:.28;animation-duration:18s,6s}
+.lg-bg i:nth-child(3){width:200px;height:200px;background:#ec4899;bottom:-50px;right:20%;opacity:.2;animation-duration:22s,7s}
+.lg-bg b{position:absolute;font-size:30px;color:var(--p1);opacity:.22;animation:fl 7s ease-in-out infinite}
+.lg-bg b.f1{top:9%;left:9%}.lg-bg b.f2{top:20%;right:11%;animation-delay:-2s;font-size:38px}.lg-bg b.f3{top:52%;left:6%;animation-delay:-4s}
+.lg-bg b.f4{top:63%;right:8%;animation-delay:-1s;font-size:26px}.lg-bg b.f5{bottom:11%;left:16%;animation-delay:-3s;font-size:24px}.lg-bg b.f6{bottom:20%;right:22%;animation-delay:-5s}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-18px) rotate(8deg)}}
+.lg-wrap{position:relative;z-index:2;width:100%;max-width:420px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 34px) 20px 30px}
+.lg-hero{text-align:center;margin-bottom:22px;animation:rise .6s ease both}
+.lg-logo{position:relative;width:96px;height:96px;margin:0 auto 14px;cursor:pointer}
+.lg-logo img{position:relative;width:100%;height:100%;border-radius:28px;box-shadow:0 18px 44px -10px rgba(99,102,241,.8);animation:floaty 3.4s ease-in-out infinite}
+.lg-logo .rg{position:absolute;inset:-10px;border-radius:36px;border:2px solid var(--p1);opacity:0;animation:ring 3s ease-out infinite}
+.lg-logo .rg.r2{animation-delay:1.5s}
+@keyframes ring{0%{transform:scale(.85);opacity:.55}100%{transform:scale(1.5);opacity:0}}
+.lg-title{font-size:44px;font-weight:900;font-style:italic;line-height:1.1;background:linear-gradient(100deg,#6366f1,#8b5cf6,#06b6d4,#6366f1);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.lg-sub{font-size:14px;font-weight:800;color:var(--muted);margin:2px 0 14px}
+.lg-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.lg-chips>span{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;font-size:12px;font-weight:800;background:rgba(127,127,127,.12);border:1px solid rgba(127,127,127,.2);backdrop-filter:blur(8px)}
+.lg-chips .ic{color:var(--p1);font-size:15px}
+.lg-card{position:relative;padding:22px 18px 18px;border-radius:30px;background:var(--glass);backdrop-filter:blur(22px);border:1px solid rgba(127,127,127,.22);box-shadow:var(--shadow),0 0 0 1px rgba(255,255,255,.04) inset;animation:rise .7s .1s ease both}
+.lg-card::before{content:'';position:absolute;inset:0 18% auto;height:2px;border-radius:2px;background:var(--grad);opacity:.9}
+.lg-steps{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:14px;font-size:12px;font-weight:800;color:var(--muted)}
+.lg-steps>span{display:inline-flex;align-items:center;gap:6px;opacity:.55;transition:.3s}.lg-steps>span.on{opacity:1;color:var(--text)}
+.lg-steps i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;background:rgba(127,127,127,.2);color:var(--text)}
+.lg-steps>span.on i{background:var(--grad);color:#fff;box-shadow:0 4px 12px -2px rgba(99,102,241,.7)}
+.lg-steps u{width:34px;height:3px;border-radius:3px;background:rgba(127,127,127,.25);transition:.4s}.lg-steps u.on{background:var(--grad)}
+.lg-h{font-size:17px;font-weight:900;text-align:center;margin-bottom:16px}
+.lg-in{position:relative;display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;border-radius:18px;background:rgba(127,127,127,.12);border:1.5px solid rgba(127,127,127,.28);transition:.2s;margin-bottom:12px}
+.lg-in:focus-within{border-color:var(--p1);box-shadow:0 0 0 4px rgba(99,102,241,.2);background:rgba(127,127,127,.16)}
+.lg-in .lead{font-size:20px;color:var(--p1);flex:none}
+.lg-in input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font:700 15px 'Cairo',sans-serif;padding:11px 4px;text-align:left}
+.lg-in input::placeholder{color:var(--muted);font-weight:600;text-align:right}
+.lg-in .go{flex:none;padding:10px 14px;border-radius:13px;background:var(--grad);color:#fff;font:900 12px 'Cairo',sans-serif;border:0;cursor:pointer;white-space:nowrap;box-shadow:0 8px 16px -8px rgba(99,102,241,.9);transition:transform .15s}
+.lg-in .go:active{transform:scale(.94)}.lg-in .go:disabled{opacity:.5;box-shadow:none}
+.lg-otp{position:relative;display:flex;justify-content:center;gap:8px;margin:2px 0 14px;direction:ltr;transition:opacity .3s}
+.lg-otp.dim{opacity:.45}
+.lg-otp .ob{width:44px;height:54px;border-radius:15px;display:grid;place-items:center;font:900 22px 'Cairo',sans-serif;background:rgba(127,127,127,.12);border:1.5px solid rgba(127,127,127,.28);transition:.2s}
+.lg-otp .ob.f{border-color:var(--p1);background:rgba(99,102,241,.14);transform:translateY(-2px)}
+.lg-otp .ob.cur{border-color:var(--p1);box-shadow:0 0 0 4px rgba(99,102,241,.22);animation:blink2 1s infinite}
+@keyframes blink2{50%{border-color:var(--p3)}}
+.lg-otp .otp-in{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0;background:none}
+.lg-btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px;border-radius:18px;border:0;font:900 15px 'Cairo',sans-serif;color:#fff;background:var(--grad);box-shadow:0 14px 26px -10px rgba(99,102,241,.85);cursor:pointer;transition:transform .15s,opacity .2s}
+.lg-btn::after{content:'';position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:sheen 3.2s ease-in-out infinite}
+@keyframes sheen{0%,60%{left:-80px}100%{left:120%}}
+.lg-btn:active{transform:scale(.97)}.lg-btn:disabled{opacity:.45;box-shadow:none}.lg-btn:disabled::after{display:none}
+.lg-google{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px;border-radius:18px;background:#fff;color:#1f2937;border:1px solid #e5e7eb;font:800 14px 'Cairo',sans-serif;cursor:pointer;box-shadow:0 8px 20px -10px rgba(0,0,0,.45);transition:transform .15s}
+.lg-google:active{transform:scale(.97)}.lg-google svg{width:20px;height:20px}
+.lg-note{margin-top:14px;font-size:11px;color:var(--muted);text-align:center;line-height:1.7}
+
+.lg-feats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px;animation:rise .8s .2s ease both}
+.lg-f{padding:14px 12px;border-radius:22px;background:var(--glass);border:1px solid rgba(127,127,127,.2);backdrop-filter:blur(14px);position:relative;overflow:hidden}
+.lg-f::after{content:'';position:absolute;width:90px;height:90px;border-radius:50%;background:var(--c);opacity:.16;filter:blur(24px);top:-30px;inset-inline-end:-24px}
+.lg-f .fi{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;font-size:20px;color:#fff;background:var(--c);box-shadow:0 8px 18px -8px var(--c);margin-bottom:8px}
+.lg-f b{display:block;font-size:13px;margin-bottom:3px}.lg-f small{display:block;color:var(--muted);font-size:11px;line-height:1.6}
+.lg-foot{display:flex;justify-content:space-between;gap:8px;margin-top:18px;color:var(--muted);font-size:11px;font-weight:700}
+.full.lg{align-items:flex-start}
 </style>
 <style>
 /* المراسلة */
@@ -552,25 +614,47 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
 <div class="full" x-show="!booted"><div class="logo-orb pulse">A</div></div>
 
 <!-- تسجيل الدخول: إيميل ثم OTP ثم متابعة ثم Google -->
-<div class="full" x-show="booted && !session" x-transition.opacity>
-  <div class="card login-card" :class="shake && 'shake'">
-    <div class="logo-orb float" @click="codeTap()">A</div>
-    <div class="brand-t">Alba</div>
-    <div class="school">ثانوية ألباب العقول</div>
-    <div class="steps"><i :class="!codeSent && 'on'"></i><i :class="codeSent && 'on'"></i></div>
+<div class="full lg" x-show="booted && !session" x-transition.opacity>
+  <div class="lg-bg" aria-hidden="true"><i></i><i></i><i></i>
+    <b class="f1"><span class="ic" x-html="ic('book-open')"></span></b><b class="f2"><span class="ic" x-html="ic('graduation')"></span></b><b class="f3"><span class="ic" x-html="ic('bot')"></span></b>
+    <b class="f4"><span class="ic" x-html="ic('message')"></span></b><b class="f5"><span class="ic" x-html="ic('star')"></span></b><b class="f6"><span class="ic" x-html="ic('sparkles')"></span></b></div>
+  <div class="lg-wrap" :class="shake && 'shake'">
+    <div class="lg-hero">
+      <div class="lg-logo" @click="codeTap()"><span class="rg r1"></span><span class="rg r2"></span><img src="/icon-192.png" alt="Alba"></div>
+      <h1 class="lg-title">Alba</h1>
+      <p class="lg-sub">ثانوية ألباب العقول</p>
+      <div class="lg-chips"><span><span class="ic" x-html="ic('message')"></span>محادثات</span><span><span class="ic" x-html="ic('phone')"></span>مكالمات</span><span><span class="ic" x-html="ic('bot')"></span>مساعد ذكي</span><span><span class="ic" x-html="ic('book-open')"></span>واجبات</span></div>
+    </div>
 
-    <div class="fld has-send">
-      <input type="email" class="inp ltr" x-model.trim="email" @keydown.enter="codeSent ? verifyCode() : sendCode()" placeholder="البريد الإلكتروني" autocomplete="email" inputmode="email">
-      <button class="sendbtn" @click="sendCode()" :disabled="busy || cooldown > 0" x-text="cooldown > 0 ? cooldown + ' ث' : (codeSent ? 'إعادة' : 'إرسال الرمز')"></button>
+    <div class="lg-card">
+      <div class="lg-steps"><span :class="'on'"><i>1</i>البريد</span><u :class="codeSent && 'on'"></u><span :class="codeSent && 'on'"><i>2</i>الرمز</span></div>
+      <h2 class="lg-h" x-text="codeSent ? 'أدخل الرمز المرسل إلى بريدك' : 'سجّل دخولك أو أنشئ حسابك'"></h2>
+
+      <label class="lg-in">
+        <span class="ic lead" x-html="ic('mail')"></span>
+        <input type="email" class="ltr" x-model.trim="email" @keydown.enter="codeSent ? verifyCode() : sendCode()" placeholder="البريد الإلكتروني" autocomplete="email" inputmode="email" autocapitalize="none">
+        <button class="go" @click.prevent="sendCode()" :disabled="busy || cooldown > 0" x-text="cooldown > 0 ? cooldown + ' ث' : (codeSent ? 'إعادة' : 'إرسال الرمز')"></button>
+      </label>
+
+      <div class="lg-otp" :class="!codeSent && 'dim'" @click="$refs.otp.focus()" x-effect="codeSent && $nextTick(() => $refs.otp && $refs.otp.focus())">
+        <template x-for="i in (otp.length > 6 ? 8 : 6)" :key="i"><span class="ob" :class="[codeSent && otp.length === i - 1 && 'cur', otp[i-1] && 'f']" x-text="otp[i-1] || ''"></span></template>
+        <input x-ref="otp" class="otp-in" x-model="otp" @input="otp = otp.replace(/\D/g, '')" maxlength="8" inputmode="numeric" autocomplete="one-time-code" :disabled="!codeSent" @keydown.enter="verifyCode()" aria-label="رمز التحقق">
+      </div>
+
+      <button class="lg-btn" @click="verifyCode()" :disabled="busy || !codeSent || otp.length < 6"><span class="ic" x-html="ic('check')"></span> متابعة</button>
+      <div class="err" x-text="authErr"></div>
+      <div class="divider">أو</div>
+      <button class="lg-google" @click="googleLogin()" :disabled="busy"><span x-html="googleLogo()"></span> التسجيل بحساب Google</button>
+      <p class="lg-note">بمتابعتك فإنك توافق على سياسة الخصوصية الموجودة داخل التطبيق</p>
     </div>
-    <div class="fld has-lk">
-      <span class="lk ic" x-html="ic('lock')"></span>
-      <input type="text" class="inp ltr" x-model.trim="otp" maxlength="8" inputmode="numeric" autocomplete="one-time-code" :disabled="!codeSent" :placeholder="codeSent ? 'أدخل رمز التحقق' : 'رمز التحقق OTP'" @keydown.enter="verifyCode()">
+
+    <div class="lg-feats">
+      <div class="lg-f" style="--c:#6366f1"><span class="fi"><span class="ic" x-html="ic('message')"></span></span><b>محادثات فورية</b><small>رسائل وصور وصوتيات وردود وتفاعلات مثل تطبيقات المراسلة</small></div>
+      <div class="lg-f" style="--c:#06b6d4"><span class="fi"><span class="ic" x-html="ic('phone')"></span></span><b>مكالمات صوت وفيديو</b><small>فردية وجماعية داخل مجموعات صفك</small></div>
+      <div class="lg-f" style="--c:#ec4899"><span class="fi"><span class="ic" x-html="ic('bot')"></span></span><b>مساعد ذكي</b><small>اسأل في دروسك واحصل على شرح مبسّط</small></div>
+      <div class="lg-f" style="--c:#f59e0b"><span class="fi"><span class="ic" x-html="ic('book-open')"></span></span><b>واجبات ودرجات</b><small>الواجبات والمحاضرات ونتائجك في مكان واحد</small></div>
     </div>
-    <button class="btn" @click="verifyCode()" :disabled="busy || !codeSent || otp.length < 6"><span class="ic" x-html="ic('check')"></span> متابعة</button>
-    <div class="err" x-text="authErr"></div>
-    <div class="divider">أو</div>
-    <button class="btn btn-google" @click="googleLogin()" :disabled="busy"><span x-html="googleLogo()"></span> التسجيل بحساب Google</button>
+    <div class="lg-foot"><span>مشروع مدرسي • المطوّر علي حسين علوان</span><span dir="ltr">v1.52</span></div>
   </div>
 </div>
 
@@ -659,7 +743,7 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
       <span><b>صفوفي</b><small x-text="myScopeClasses().length + ' صف • المحاضرات والواجبات والدرجات'"></small></span>
       <span class="ic go" x-html="ic('chevron-left')"></span>
     </button>
-    <button class="myclass" x-show="me.class && !isTeacherRole() && !isOwner() && !isAssistant()" @click="openMyClass(false)">
+    <button class="myclass" x-show="me.class && !isTeacherRole()" @click="openMyClass(false)">
       <span class="mi"><span class="ic" x-html="ic('graduation')"></span></span>
       <span><b x-text="me.class"></b><small x-text="'شعبة ' + me.section + ' • الواجبات والدرجات والمناقشة'"></small></span>
       <span class="ic go" x-html="ic('chevron-left')"></span>
@@ -854,7 +938,7 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
     <div class="composer" x-show="!postState()">
       <div class="ytpop" x-show="yt.open" x-transition>
         <div class="ythd" x-text="yt.kind==='song' ? 'اقتراحات أغاني' : 'اقتراحات فيديو'"></div>
-        <div class="ytl" x-show="yt.loading">جارٍ البحث...</div><div class="ytl" x-show="yt.err">تعذر البحث الآن</div>
+        <div class="ytl" x-show="yt.loading">جارٍ البحث...</div><div class="ytl" x-show="yt.err && !yt.loading" x-text="yt.err"></div>
         <template x-for="it in yt.items" :key="it.id"><button class="ytr" @click="pickYT(it)"><img :src="it.thumb" alt=""><span><b x-text="it.title"></b><small x-text="(it.by || '') + (it.dur ? ' • ' + it.dur : '')"></small></span></button></template>
       </div>
       <div class="mpop" x-show="mention.open"><template x-for="p in mention.list" :key="p.id">
@@ -1003,6 +1087,7 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
       <button class="srow" x-show="isOwner()" @click="openStaff()"><span class="si"><span class="ic" x-html="ic('crown')"></span></span><span class="tx"><b>إدارة الكادر</b><small x-text="pendingCount() ? pendingCount() + ' بانتظار التفعيل' : 'المدرسون والمعاونون والطلاب الأدمن'"></small></span><span class="cnt" x-show="pendingCount()" x-text="pendingCount()"></span><span class="ic chev" x-html="ic('chevron-left')"></span></button>
       <div class="srow"><span class="si"><span class="ic" x-html="ic('globe')"></span></span><span class="tx"><b>اللغة</b></span>
         <select class="lang-sel" x-model="prefs.lang" @change="setLang(prefs.lang)"><option value="ar">العربية</option><option value="en">English</option><option value="ku">کوردی</option></select></div>
+      <button class="srow" @click="diagPush()"><span class="si"><span class="ic" x-html="ic('refresh')"></span></span><span class="tx"><b>فحص الإشعارات</b><small>يختبر الإذن والاشتراك والخادم ويرسل إشعاراً تجريبياً</small></span><span class="ic chev" x-html="ic('chevron-left')"></span></button>
       <button class="srow" x-show="installEvt" @click="installApp()"><span class="si"><span class="ic" x-html="ic('download')"></span></span><span class="tx"><b>تثبيت التطبيق على الهاتف</b></span><span class="ic chev" x-html="ic('chevron-left')"></span></button>
     </div>
 
@@ -1277,8 +1362,8 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
 
   <nav class="nav" x-show="subStep !== 'channel'">
     <button :class="subStep === 'main' && 'on'" @click="tab('main')"><span class="ic" x-html="ic('home')"></span><span>الرئيسية</span></button>
-    <button x-show="!isOwner() && !isAssistant()" :class="['options','lectures-subjects','grades-subjects','grades','students','my-classes'].includes(subStep) && 'on'" @click="isTeacherRole() ? tab('my-classes') : openMyClass(true)"><span class="ic" x-html="ic('graduation')"></span><span x-text="isTeacherRole() ? 'صفوفي' : 'صفي'"></span></button>
-    <button x-show="isOwner() || isAssistant()" :class="['classes','sections','options','lectures-subjects','grades-subjects','grades','students'].includes(subStep) && 'on'" @click="tab('classes')"><span class="ic" x-html="ic('graduation')"></span><span>الصفوف</span></button>
+    <button x-show="isTeacherRole() || !!me.class" :class="['options','lectures-subjects','grades-subjects','grades','students','my-classes'].includes(subStep) && 'on'" @click="isTeacherRole() ? tab('my-classes') : openMyClass(true)"><span class="ic" x-html="ic('graduation')"></span><span x-text="isTeacherRole() ? 'صفوفي' : 'صفي'"></span></button>
+    <button x-show="(isOwner() || isAssistant()) && !me.class" :class="['classes','sections','options','lectures-subjects','grades-subjects','grades','students'].includes(subStep) && 'on'" @click="tab('classes')"><span class="ic" x-html="ic('graduation')"></span><span>الصفوف</span></button>
     <button :class="subStep === 'inbox' && 'on'" @click="tab('inbox')"><span class="ic" x-html="ic('message')"></span><span>الرسائل</span><span class="badge-n" x-show="unreadTotal" x-text="unreadTotal"></span></button>
     <button :class="subStep === 'settings' && 'on'" @click="tab('settings')"><span class="ic" x-html="ic('user')"></span><span>ملفي</span></button>
   </nav>
@@ -1357,6 +1442,13 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
     </div>
     <div class="two" style="margin-top:16px"><button class="btn sm" style="flex:1" @click="saveStaff()" :disabled="busy">حفظ</button><button class="btn danger sm" style="flex:1" @click="removeStaff()">حذف من القائمة</button></div>
   </div>
+</div>
+
+<!-- فحص الإشعارات -->
+<div class="modal-bg" x-show="diag.open" x-transition.opacity @click.self="diag.open=false">
+  <div class="modal" style="text-align:start"><h3 style="text-align:center">فحص الإشعارات</h3>
+    <template x-for="l in diag.lines" :key="l"><p style="margin:6px 0;font-size:13px;direction:rtl" x-text="l"></p></template>
+    <button class="btn ghost sm" style="margin-top:12px" @click="diag.open=false">إغلاق</button></div>
 </div>
 
 <!-- تأكيد الخروج -->
@@ -1612,7 +1704,7 @@ function app() {
     theme: document.documentElement.dataset.theme || 'dark',
     themeList: [{ id: 'light', n: 'فاتح', c: 'linear-gradient(135deg,#fff,#c7d2fe)' }, { id: 'dark', n: 'داكن', c: 'linear-gradient(135deg,#1e293b,#6366f1)' }, { id: 'ocean', n: 'محيط', c: 'linear-gradient(135deg,#0284c7,#22d3ee)' }, { id: 'forest', n: 'غابة', c: 'linear-gradient(135deg,#059669,#84cc16)' }, { id: 'sunset', n: 'غروب', c: 'linear-gradient(135deg,#f97316,#ec4899)' }, { id: 'royal', n: 'ملكي', c: 'linear-gradient(135deg,#7c3aed,#f472b6)' }, { id: 'rose', n: 'وردي', c: 'linear-gradient(135deg,#fff,#f472b6)' }, { id: 'amoled', n: 'أسود', c: 'linear-gradient(135deg,#000,#404040)' }],
     wall: (() => { try { return localStorage.getItem('alba_wall') || ''; } catch (e) { return ''; } })(),
-    exitBox: false, ytPlay: '', yt: { open: false, items: [], loading: false, kind: 'video' },
+    diag: { open: false, lines: [] }, exitBox: false, ytPlay: '', yt: { open: false, items: [], loading: false, kind: 'video' },
     ready: false, mutes: [], muteSheet: false,
     imp: { open: false, type: 'students', cls: '', sec: '', sub: '', file: null, prev: '', rows: [], busy: false },
     reports: [], reportsNew: 0, reportModal: { open: false, target: null, text: '', ctx: '', q: '', results: [] },
@@ -1709,7 +1801,7 @@ function app() {
         window.scrollTo({ top: 0 });
         if (old === 'channel' && v !== 'channel') this.leaveChat();
         if (v === 'channel' && old !== 'channel') this.joinChat();
-        this.saveNav();
+        this.saveNav(); this.syncHistory && this.syncHistory();
       });
       this.$watch('chan.key', () => this.saveNav());
       window.addEventListener('popstate', () => this.onPop());
@@ -1873,6 +1965,18 @@ function app() {
       const r = await Notification.requestPermission(); this.notifState = r;
       if (r === 'granted') { const ok = await this.subscribePush(); this.notify(ok ? 'تم تفعيل الإشعارات' : 'تم التفعيل (الإشعارات الخارجية تحتاج إعداد الخادم)'); this.testNotif(); } else { this.prefs.notif = false; this.savePrefs(); this.notify('لم يتم السماح بالإشعارات', 'bad'); }
     },
+    async diagPush() {
+      const L = [];
+      L.push('الإذن: ' + (('Notification' in window) ? Notification.permission : 'غير مدعوم'));
+      L.push('Service Worker: ' + ((await navigator.serviceWorker?.getRegistration()) ? 'مسجّل' : 'غير مسجّل'));
+      let sub = null; try { const reg = await navigator.serviceWorker.ready; sub = await reg.pushManager.getSubscription(); } catch (e) {}
+      L.push('اشتراك الجهاز: ' + (sub ? 'موجود' : 'غير موجود (فعّل الإشعارات من جديد)'));
+      if (sub) { const { data } = await this.supabase.from('alba_push_subs').select('id').eq('endpoint', sub.endpoint); L.push('محفوظ في القاعدة: ' + (data?.length ? 'نعم' : 'لا (شغّل ملف SQL)')); }
+      try { const { data, error } = await this.supabase.functions.invoke('alba-push', { body: { type: 'test' } });
+        if (error) L.push('دالة alba-push: ' + (error.context?.status === 404 ? 'غير منشورة' : 'خطأ ' + (error.context?.status || ''))); else L.push('الخادم: أُرسل ' + (data?.sent ?? 0) + (data?.errors?.length ? ' • أخطاء: ' + data.errors.join(' | ') : '') + (data?.error ? ' • ' + data.error : '')); }
+      catch (e) { L.push('دالة alba-push: تعذر الاتصال'); }
+      this.diag = { open: true, lines: L };
+    },
     testNotif() { this.pushLocal({ title: 'Alba', body: 'الإشعارات تعمل بنجاح ✅', tag: 'test', force: true }); },
     // إشعار نظام (يظهر عندما يكون التطبيق في الخلفية)
     async pushLocal(o) {
@@ -1970,14 +2074,19 @@ function app() {
       } catch (e) {}
     },
     /* ===== زر الرجوع وتأكيد الخروج ===== */
-    initBackTrap() { if (this._trap) return; this._trap = true; try { history.replaceState({ a: 1 }, ''); history.pushState({ a: 2 }, ''); } catch (e) {} },
+    // ملاحظة: كروم يتجاهل إدخالات السجل التي تُضاف بدون لمسة من المستخدم، لذلك نضيفها أثناء اللمس والتنقل
+    initBackTrap() {
+      if (this._trap) return; this._trap = true; this._hp = 0;
+      const arm = () => this.syncHistory();
+      document.addEventListener('pointerup', arm, true); document.addEventListener('keydown', arm, true);
+    },
+    syncHistory() { const need = this.stack.length + 1; try { while (this._hp < need) { history.pushState({ a: 1 }, ''); this._hp++; } } catch (e) {} },
     onPop() {
       if (!this.me || !this._trap) return;
-      try { history.pushState({ a: 2 }, ''); } catch (e) {}
+      this._hp = Math.max(0, this._hp - 1);
       if (this.lockMode === 'unlock') return;
       if (this.exitBox) { this.exitBox = false; return; }
       if (this.call.state !== 'idle') return;
-      const open = ['menu', 'qr', 'muteSheet', 'slideModal', 'se', 'delAcc'];
       if (this.lightbox) { this.lightbox = null; return; }
       if (this.menu.open) { this.menu.open = false; return; } if (this.qr.open) { this.closeQR(); return; }
       if (this.muteSheet) { this.muteSheet = false; return; } if (this.slideModal) { this.slideModal = false; return; }
@@ -1987,7 +2096,7 @@ function app() {
       if (this.subStep !== 'main') { this.subStep = 'main'; return; }
       this.exitBox = true;
     },
-    exitApp() { this._trap = false; this.exitBox = false; try { history.go(-2); } catch (e) {} setTimeout(() => { try { window.close(); } catch (e) {} }, 150); },
+    exitApp() { this._trap = false; this.exitBox = false; try { history.go(-(this._hp + 1)); } catch (e) {} setTimeout(() => { try { window.close(); } catch (e) {} }, 200); },
     go(step) { this.stack.push({ step: this.subStep, chan: { ...this.chan } }); this.subStep = step; },
     tab(step) {
       this.stack = []; this.subStep = step;
@@ -2543,8 +2652,8 @@ function app() {
       this._ytT = setTimeout(async () => {
         this.yt = { open: true, items: [], loading: true, kind };
         try { const { data, error } = await this.supabase.functions.invoke('alba-media', { body: { q: kind === 'song' ? q + ' audio' : q } }); if (error) throw error;
-          if (this.postText.trim().endsWith(q)) this.yt = { open: true, items: (data?.items || []).slice(0, 6), loading: false, kind }; }
-        catch (e) { this.yt = { open: true, items: [], loading: false, kind, err: true }; }
+          if (this.postText.trim().endsWith(q)) this.yt = { open: true, items: (data?.items || []).slice(0, 6), loading: false, kind, err: (data?.items || []).length ? '' : (data?.note || 'لا توجد نتائج') }; }
+        catch (e) { const st = e?.context?.status; this.yt = { open: true, items: [], loading: false, kind, err: st === 404 || !st ? 'دالة alba-media غير منشورة في Supabase' : 'تعذر البحث الآن (' + st + ')' }; }
       }, 700);
     },
     async pickYT(it) {
