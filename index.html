@@ -380,6 +380,23 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
 .codebox b{display:block;font:900 26px 'Cairo',monospace;letter-spacing:3px;direction:ltr;color:var(--p1)}
 .codebox small{color:var(--muted);font-size:12px}
 .pending-ic{font-size:44px}
+
+/* ===== فيديو / أغاني ===== */
+.ytc{width:min(300px,72vw)}
+.ytc iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;display:block;background:#000}
+.ytc.song iframe{aspect-ratio:auto;height:150px}
+.ytp{display:flex;flex-direction:column;gap:8px;width:100%;background:none;border:0;color:inherit;font:inherit;text-align:start;padding:0;cursor:pointer}
+.yth{position:relative;display:block;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#000}
+.yth img{width:100%;height:100%;object-fit:cover;display:block}
+.yth .pl{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.28);color:#fff;font-size:34px}
+.ytc.song .ytp{flex-direction:row;align-items:center}.ytc.song .yth{width:64px;aspect-ratio:1;flex:none;border-radius:14px}.ytc.song .yth .pl{font-size:24px}
+.ytt{flex:1;min-width:0}.ytt b{display:block;font-size:13px;line-height:1.5}.ytt small{color:var(--muted);font-size:11px}
+.ytpop{position:absolute;bottom:100%;inset-inline:0;background:var(--surface);border:1px solid var(--line);border-radius:18px 18px 0 0;max-height:46vh;overflow-y:auto;box-shadow:0 -10px 30px rgba(0,0,0,.2);z-index:20}
+.ythd{padding:10px 14px;font-weight:800;font-size:12px;color:var(--p1);border-bottom:1px solid var(--line)}
+.ytl{padding:14px;color:var(--muted);font-size:13px;text-align:center}
+.ytr{display:flex;align-items:center;gap:10px;width:100%;padding:8px 12px;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;font:inherit;text-align:start;cursor:pointer}
+.ytr img{width:84px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;flex:none}
+.ytr span{min-width:0}.ytr b{display:block;font-size:12.5px;line-height:1.4;max-height:3.6em;overflow:hidden}.ytr small{color:var(--muted);font-size:11px}
 </style>
 <style>
 /* المراسلة */
@@ -786,7 +803,7 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
       <template x-if="chan.type==='ai'"><div class="grp">
         <button class="hb" x-show="isTeacher()" @click="openImport('students')" aria-label="استيراد قائمة بصورة"><span class="ic" x-html="ic('image')"></span></button>
         <button class="hb" @click="clearAI()" aria-label="مسح"><span class="ic" x-html="ic('trash')"></span></button></div></template>
-      <template x-if="(chan.type==='channel' || chan.type==='group') && canModerate()"><button class="hb" @click="muteSheet=true" aria-label="كتم"><span class="ic" x-html="ic('volume-x')"></span></button></template>
+      <template x-if="(chan.type==='channel' || chan.type==='group') && canMute()"><button class="hb" @click="muteSheet=true" aria-label="كتم"><span class="ic" x-html="ic('volume-x')"></span></button></template>
     </div>
 
     <button class="pinbar" x-show="pins().length" @click="gotoPin()"><span class="pbars"><template x-for="(p,i) in pins()" :key="p.id"><i :class="i===pinIdx && 'on'"></i></template></span><span class="ic" x-html="ic('pin')"></span><span class="tx"><b x-text="'رسالة مثبّتة' + (pins().length>1 ? ' ' + (pinIdx+1) + ' من ' + pins().length : '')"></b><small x-text="pins()[pinIdx] ? snippet(pins()[pinIdx]) : ''"></small></span></button>
@@ -816,7 +833,10 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
                 </template>
                 <template x-if="it.m.kind==='file'"><a class="filec" :href="it.m.media" target="_blank" rel="noopener"><span class="fi"><span class="ic" x-html="ic('file')"></span></span><span x-text="it.m.text"></span><span class="ic" x-html="ic('download')"></span></a></template>
                 <div class="tdots" x-show="it.m.userId==='ai' && !it.m.text"><i></i><i></i><i></i></div>
-                <p x-show="it.m.kind!=='file' && it.m.text" :class="it.m.userId==='ai' && aiBusy && it.m.id===currentChannelMsgs[currentChannelMsgs.length-1]?.id && 'cursor'" x-html="renderText(it.m)" @click="bubbleClick($event)"></p>
+                <template x-if="it.m.kind==='video' || it.m.kind==='song'"><div class="ytc" :class="it.m.kind">
+                  <template x-if="ytPlay!==it.m.id"><button class="ytp" @click="ytPlay=it.m.id"><span class="yth"><img :src="'https://i.ytimg.com/vi/' + it.m.media + '/mqdefault.jpg'" loading="lazy" alt=""><span class="pl"><span class="ic" x-html="ic('play')"></span></span></span><span class="ytt"><b x-text="it.m.text"></b><small x-text="it.m.kind==='song' ? 'أغنية • اضغط للتشغيل' : 'فيديو • اضغط للتشغيل'"></small></span></button></template>
+                  <template x-if="ytPlay===it.m.id"><iframe :src="ytSrc(it.m)" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></template></div></template>
+                <p x-show="it.m.kind!=='file' && it.m.kind!=='video' && it.m.kind!=='song' && it.m.text" :class="it.m.userId==='ai' && aiBusy && it.m.id===currentChannelMsgs[currentChannelMsgs.length-1]?.id && 'cursor'" x-html="renderText(it.m)" @click="bubbleClick($event)"></p>
                 <div class="reacts" x-show="reactList(it.m).length">
                   <template x-for="r in reactList(it.m)" :key="r.k"><button :class="r.mine && 'me'" @click="react(it.m, r.k)"><span class="ic" x-html="ic(r.k)"></span><span x-text="r.n"></span></button></template></div>
                 <div class="meta"><span class="ic" x-show="it.m.pinned_at" x-html="ic('pin')" style="font-size:12px"></span><span x-show="it.m.edited">معدّلة</span><span x-text="fmtTime(it.m.created_at)"></span>
@@ -832,6 +852,11 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
 
     <div class="nopost" x-show="postState()"><span class="ic" x-html="ic('lock')"></span><span x-text="postState()"></span></div>
     <div class="composer" x-show="!postState()">
+      <div class="ytpop" x-show="yt.open" x-transition>
+        <div class="ythd" x-text="yt.kind==='song' ? 'اقتراحات أغاني' : 'اقتراحات فيديو'"></div>
+        <div class="ytl" x-show="yt.loading">جارٍ البحث...</div><div class="ytl" x-show="yt.err">تعذر البحث الآن</div>
+        <template x-for="it in yt.items" :key="it.id"><button class="ytr" @click="pickYT(it)"><img :src="it.thumb" alt=""><span><b x-text="it.title"></b><small x-text="(it.by || '') + (it.dur ? ' • ' + it.dur : '')"></small></span></button></template>
+      </div>
       <div class="mpop" x-show="mention.open"><template x-for="p in mention.list" :key="p.id">
         <button @click="pickMention(p)"><img :src="avatarOf(p,p.name)" alt=""><span><b x-text="p.name"></b><small x-text="'@'+p.username"></small></span></button></template></div>
       <div class="cbar" x-show="replyTo"><span class="ic" x-html="ic('reply')"></span><span x-text="'رد على ' + (profiles[replyTo?.userId]?.name || replyTo?.userName || '') + ': ' + snippet(replyTo)"></span><button @click="replyTo=null"><span class="ic" x-html="ic('x')"></span></button></div>
@@ -1112,7 +1137,7 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
         <label x-show="canSetChanAvatar()"><span class="ic" x-html="ic('camera')"></span><input type="file" accept="image/*" hidden @change="changeChanAvatar($event)"></label></div>
       <div class="pf-name" x-text="chan.title"></div>
       <p class="pf-bio" x-text="'قناة عامة'"></p>
-      <div class="pf-actions"><button class="btn ghost" x-show="canModerate()" @click="muteSheet=true"><span class="ic" x-html="ic('volume-x')"></span>كتم</button></div>
+      <div class="pf-actions"><button class="btn ghost" x-show="canMute()" @click="muteSheet=true"><span class="ic" x-html="ic('volume-x')"></span>كتم</button></div>
     </div></div>
     <div class="tabs" style="margin-top:14px"><button :class="infoTab==='media' && 'on'" @click="infoTab='media'">الوسائط</button><button :class="infoTab==='voice' && 'on'" @click="infoTab='voice'">الصوتيات</button><button :class="infoTab==='links' && 'on'" @click="infoTab='links'">الروابط</button></div>
         <div x-show="infoTab==='media'">
@@ -1193,7 +1218,7 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
       <div class="rl" x-show="r.context"><span>الرسالة:</span><b x-text="r.context"></b></div>
       <div class="rl"><span>الوقت:</span><b x-text="fmtFull(r.created_at)"></b></div>
       <div class="rl" style="margin-top:6px"><span>إجراء:</span><b x-text="sanctionText(profiles[r.reported])"></b></div>
-      <div class="sanc">
+      <div class="sanc" x-show="canActOn(r.reported)">
         <button class="btn ghost" @click="sanction(r.reported,'mute',1)">كتم يوم</button>
         <button class="btn ghost" @click="sanction(r.reported,'mute',3)">كتم 3 أيام</button>
         <button class="btn ghost" @click="sanction(r.reported,'mute',7)">كتم أسبوع</button>
@@ -1221,7 +1246,7 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
           <div x-show="st.p.class" style="margin-top:8px"><span class="pill" x-text="st.p.class + ' • شعبة ' + st.p.section"></span><span class="pill red" x-show="st.p.banned">محظور</span><span class="pill red" x-show="isMutedP(st.p)">مكتوم</span></div>
           <p class="pf-bio" x-show="st.p.bio" x-text="st.p.bio"></p>
           <div class="pf-actions"><button class="btn" @click="openDM(st.p.id)"><span class="ic" x-html="ic('message')"></span>مراسلة</button></div></div></div>
-        <div class="box" style="margin-top:14px"><h4><span class="ic" x-html="ic('shield')"></span>الإدارة</h4>
+        <div class="box" style="margin-top:14px" x-show="canActOn(st.p.id)"><h4><span class="ic" x-html="ic('shield')"></span>الإدارة</h4>
           <div class="kv"><span>الحالة</span><span style="direction:rtl" x-text="sanctionText(st.p)"></span></div>
           <div class="sanc"><button class="btn ghost" @click="sanction(st.p.id,'mute',1)">كتم يوم</button><button class="btn ghost" @click="sanction(st.p.id,'mute',3)">كتم 3 أيام</button>
             <button class="btn ghost" @click="sanction(st.p.id,'mute',7)">كتم أسبوع</button><button class="btn danger" @click="sanction(st.p.id,'ban',0)">حظر دائم</button>
@@ -1252,7 +1277,8 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
 
   <nav class="nav" x-show="subStep !== 'channel'">
     <button :class="subStep === 'main' && 'on'" @click="tab('main')"><span class="ic" x-html="ic('home')"></span><span>الرئيسية</span></button>
-    <button :class="['options','lectures-subjects','grades-subjects','grades','students'].includes(subStep) && 'on'" @click="openMyClass(true)"><span class="ic" x-html="ic('graduation')"></span><span>صفي</span></button>
+    <button x-show="!isOwner() && !isAssistant()" :class="['options','lectures-subjects','grades-subjects','grades','students','my-classes'].includes(subStep) && 'on'" @click="isTeacherRole() ? tab('my-classes') : openMyClass(true)"><span class="ic" x-html="ic('graduation')"></span><span x-text="isTeacherRole() ? 'صفوفي' : 'صفي'"></span></button>
+    <button x-show="isOwner() || isAssistant()" :class="['classes','sections','options','lectures-subjects','grades-subjects','grades','students'].includes(subStep) && 'on'" @click="tab('classes')"><span class="ic" x-html="ic('graduation')"></span><span>الصفوف</span></button>
     <button :class="subStep === 'inbox' && 'on'" @click="tab('inbox')"><span class="ic" x-html="ic('message')"></span><span>الرسائل</span><span class="badge-n" x-show="unreadTotal" x-text="unreadTotal"></span></button>
     <button :class="subStep === 'settings' && 'on'" @click="tab('settings')"><span class="ic" x-html="ic('user')"></span><span>ملفي</span></button>
   </nav>
@@ -1298,7 +1324,7 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
     <button class="it" x-show="menu.msg?.userId===me.id && menu.msg?.kind==='text'" @click="startEdit(menu.msg)"><span class="ic" x-html="ic('pen')"></span>تعديل</button>
     <button class="it" x-show="canPin(menu.msg)" @click="togglePin(menu.msg); menu.open=false"><span class="ic" x-html="ic('pin')"></span><span x-text="menu.msg?.pinned_at ? 'إلغاء التثبيت' : 'تثبيت الرسالة'"></span></button>
     <button class="it" x-show="menu.msg?.userId!==me.id" @click="openReport(profiles[menu.msg.userId] || {id:menu.msg.userId,name:menu.msg.userName,username:''}, snippet(menu.msg)); menu.open=false"><span class="ic" x-html="ic('flag')"></span>إبلاغ عن المرسل</button>
-    <button class="it" x-show="canModerate() && menu.msg?.userId!==me.id && chan.type!=='dm'" @click="mutePerson(menu.msg.userId); menu.open=false"><span class="ic" x-html="ic('volume-x')"></span>كتم هذا الشخص</button>
+    <button class="it" x-show="canMute() && menu.msg?.userId!==me.id && chan.type!=='dm' && canActOn(menu.msg?.userId)" @click="mutePerson(menu.msg.userId); menu.open=false"><span class="ic" x-html="ic('volume-x')"></span>كتم هذا الشخص</button>
     <button class="it red" x-show="canDelete(menu.msg)" @click="deleteMsg(menu.msg.id); menu.open=false"><span class="ic" x-html="ic('trash')"></span>حذف</button>
   </div>
 </div>
@@ -1331,6 +1357,12 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
     </div>
     <div class="two" style="margin-top:16px"><button class="btn sm" style="flex:1" @click="saveStaff()" :disabled="busy">حفظ</button><button class="btn danger sm" style="flex:1" @click="removeStaff()">حذف من القائمة</button></div>
   </div>
+</div>
+
+<!-- تأكيد الخروج -->
+<div class="modal-bg" x-show="exitBox" x-transition.opacity @click.self="exitBox=false" style="z-index:7000">
+  <div class="modal"><h3>الخروج من Alba</h3><p>هل تريد الخروج من التطبيق؟</p>
+    <div class="two"><button class="btn danger sm" style="flex:1" @click="exitApp()">نعم، خروج</button><button class="btn ghost sm" style="flex:1" @click="exitBox=false">البقاء</button></div></div>
 </div>
 
 <!-- حذف الحساب -->
@@ -1543,7 +1575,7 @@ const ICONS = {
 };
 const AI_AVATAR = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs><rect width="100" height="100" fill="url(#g)"/><text x="50" y="64" font-size="42" font-family="Arial" font-weight="700" text-anchor="middle" fill="#fff">AI</text></svg>');
 const ICE = [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }];
-const KIND_LABEL = { voice: 'رسالة صوتية', image: 'صورة', file: 'ملف', call: 'مكالمة' };
+const KIND_LABEL = { voice: 'رسالة صوتية', image: 'صورة', file: 'ملف', call: 'مكالمة', video: 'فيديو', song: 'أغنية' };
 
 function app() {
   return {
@@ -1580,6 +1612,7 @@ function app() {
     theme: document.documentElement.dataset.theme || 'dark',
     themeList: [{ id: 'light', n: 'فاتح', c: 'linear-gradient(135deg,#fff,#c7d2fe)' }, { id: 'dark', n: 'داكن', c: 'linear-gradient(135deg,#1e293b,#6366f1)' }, { id: 'ocean', n: 'محيط', c: 'linear-gradient(135deg,#0284c7,#22d3ee)' }, { id: 'forest', n: 'غابة', c: 'linear-gradient(135deg,#059669,#84cc16)' }, { id: 'sunset', n: 'غروب', c: 'linear-gradient(135deg,#f97316,#ec4899)' }, { id: 'royal', n: 'ملكي', c: 'linear-gradient(135deg,#7c3aed,#f472b6)' }, { id: 'rose', n: 'وردي', c: 'linear-gradient(135deg,#fff,#f472b6)' }, { id: 'amoled', n: 'أسود', c: 'linear-gradient(135deg,#000,#404040)' }],
     wall: (() => { try { return localStorage.getItem('alba_wall') || ''; } catch (e) { return ''; } })(),
+    exitBox: false, ytPlay: '', yt: { open: false, items: [], loading: false, kind: 'video' },
     ready: false, mutes: [], muteSheet: false,
     imp: { open: false, type: 'students', cls: '', sec: '', sub: '', file: null, prev: '', rows: [], busy: false },
     reports: [], reportsNew: 0, reportModal: { open: false, target: null, text: '', ctx: '', q: '', results: [] },
@@ -1676,7 +1709,10 @@ function app() {
         window.scrollTo({ top: 0 });
         if (old === 'channel' && v !== 'channel') this.leaveChat();
         if (v === 'channel' && old !== 'channel') this.joinChat();
+        this.saveNav();
       });
+      this.$watch('chan.key', () => this.saveNav());
+      window.addEventListener('popstate', () => this.onPop());
       window.addEventListener('beforeunload', () => { if (this.call.state !== 'idle') this.endCall(true); });
       setInterval(() => { if (this.slides.length > 1 && this.subStep === 'main') this.slideIdx = (this.slideIdx + 1) % this.slides.length; }, 4500);
     },
@@ -1697,6 +1733,7 @@ function app() {
     async startApp() {
       await Promise.all([this.loadAdmins(), this.loadSlides()]);
       this.ready = true;
+      this.initBackTrap(); await this.restoreNav();
       this.loadNotices(); this.initPWA(); this.handleDeepLink(); this.loadBlocks(); this.loadMyRating(); this.syncPush(); this.applyLang();
       if (this.isTeacher()) this.loadReportsCount();
       this.loadInbox();
@@ -1897,7 +1934,60 @@ function app() {
     },
 
     /* ===== التنقل ===== */
-    resetNav() { this.stack = []; this.subStep = 'main'; },
+    resetNav() { this.stack = []; this.subStep = 'main'; try { sessionStorage.removeItem('alba_nav'); } catch (e) {} },
+    /* ===== حفظ الصفحة الحالية عند التحديث ===== */
+    chanLite(c) { c = c || {}; return { type: c.type, key: c.key, title: c.title, icon: c.icon, dm: c.dm || null, gid: c.group?.id || null }; },
+    saveNav() {
+      if (!this.me || !this.ready) return;
+      try { sessionStorage.setItem('alba_nav', JSON.stringify({ uid: this.me.id, sub: this.subStep, stack: this.stack.map(s => ({ step: s.step, chan: this.chanLite(s.chan) })), cls: this.selectedClass?.name || '', sec: this.selectedSection || '', subj: this.selectedSubject || '', chan: this.chanLite(this.chan) })); } catch (e) {}
+    },
+    async hydrateChan(l) {
+      if (!l || !l.type) return { type: 'channel', key: '', title: '', icon: '', dm: null, group: null };
+      let group = null;
+      if (l.type === 'group' && l.gid) { const { data } = await this.supabase.from('alba_groups').select('*').eq('id', l.gid).maybeSingle(); group = data; }
+      if (l.type === 'dm' && l.dm) await this.ensureProfiles([l.dm]);
+      return { type: l.type, key: l.key, title: l.title || '', icon: l.icon || '', dm: l.dm, group };
+    },
+    async restoreNav() {
+      let n = null; try { n = JSON.parse(sessionStorage.getItem('alba_nav') || 'null'); } catch (e) {}
+      if (!n || n.uid !== this.me.id || !n.sub || n.sub === 'main') return;
+      const OK = ['inbox', 'settings', 'classes', 'sections', 'options', 'my-classes', 'lectures-subjects', 'grades-subjects', 'notices', 'blocked', 'my-reports', 'staff', 'staff-codes', 'channel', 'chat-info', 'group-info', 'grades', 'students', 'teachers', 'edit-profile', 'send-notice', 'reports'];
+      if (!OK.includes(n.sub)) return;
+      try {
+        this.selectedClass = this.classes.find(c => c.name === n.cls) || this.selectedClass; this.selectedSection = n.sec || this.selectedSection; this.selectedSubject = n.subj || this.selectedSubject;
+        if (['sections', 'options', 'lectures-subjects', 'grades-subjects', 'grades', 'students'].includes(n.sub) && !this.selectedClass?.name) return;
+        const st = []; for (const s of n.stack || []) st.push({ step: s.step, chan: await this.hydrateChan(s.chan) });
+        const ch = await this.hydrateChan(n.chan);
+        if (n.sub === 'group-info' && ch.group) await this.loadGroupMembers(ch.group.id);
+        this.stack = st; this.chan = ch; this.currentChannelMsgs = [];
+        if (n.sub === 'channel' && !ch.key) return;
+        this.subStep = n.sub;
+        if (n.sub === 'inbox') this.loadInbox(); if (n.sub === 'settings' || n.sub === 'edit-profile') this.fillForm();
+        if (n.sub === 'staff') this.loadAdmins(); if (n.sub === 'staff-codes') this.loadCodes(); if (n.sub === 'notices') this.loadNotices();
+        if (n.sub === 'my-reports') this.loadMyReports();
+        if (n.sub === 'reports') this.openReports();
+        if (['grades', 'students', 'teachers'].includes(n.sub)) this.loadTableFromCloud();
+      } catch (e) {}
+    },
+    /* ===== زر الرجوع وتأكيد الخروج ===== */
+    initBackTrap() { if (this._trap) return; this._trap = true; try { history.replaceState({ a: 1 }, ''); history.pushState({ a: 2 }, ''); } catch (e) {} },
+    onPop() {
+      if (!this.me || !this._trap) return;
+      try { history.pushState({ a: 2 }, ''); } catch (e) {}
+      if (this.lockMode === 'unlock') return;
+      if (this.exitBox) { this.exitBox = false; return; }
+      if (this.call.state !== 'idle') return;
+      const open = ['menu', 'qr', 'muteSheet', 'slideModal', 'se', 'delAcc'];
+      if (this.lightbox) { this.lightbox = null; return; }
+      if (this.menu.open) { this.menu.open = false; return; } if (this.qr.open) { this.closeQR(); return; }
+      if (this.muteSheet) { this.muteSheet = false; return; } if (this.slideModal) { this.slideModal = false; return; }
+      if (this.se.open) { this.se.open = false; return; } if (this.delAcc.open) { this.delAcc.open = false; return; }
+      if (this.reportModal.open) { this.reportModal.open = false; return; } if (this.imp.open) { this.imp.open = false; return; }
+      if (this.stack.length) { this.goBack(); return; }
+      if (this.subStep !== 'main') { this.subStep = 'main'; return; }
+      this.exitBox = true;
+    },
+    exitApp() { this._trap = false; this.exitBox = false; try { history.go(-2); } catch (e) {} setTimeout(() => { try { window.close(); } catch (e) {} }, 150); },
     go(step) { this.stack.push({ step: this.subStep, chan: { ...this.chan } }); this.subStep = step; },
     tab(step) {
       this.stack = []; this.subStep = step;
@@ -1989,7 +2079,7 @@ function app() {
       if (this.delAcc.text.trim().toLowerCase() !== this.me.username) return this.notify('اكتب يوزرك بشكل صحيح للتأكيد', 'bad');
       this.busy = true; const { error } = await this.supabase.rpc('alba_delete_account'); this.busy = false;
       if (error) return this.notify('تعذر حذف الحساب', 'bad');
-      this.delAcc.open = false; try { localStorage.removeItem('alba_prefs'); localStorage.removeItem('alba_wall'); } catch (e) {}
+      this.delAcc.open = false; try { localStorage.removeItem('alba_prefs'); localStorage.removeItem('alba_wall'); localStorage.removeItem('alba_ai_' + this.me.id); sessionStorage.removeItem('alba_nav'); } catch (e) {}
       await this.supabase.auth.signOut(); location.reload();
     },
     async promoteUser() {
@@ -2102,6 +2192,9 @@ function app() {
     /* ===== الصلاحيات ===== */
     isMuted() { return !!this.me?.muted_until && new Date(this.me.muted_until) > new Date(); },
     isMutedP(p) { return !!p?.muted_until && new Date(p.muted_until) > new Date(); },
+    // المالك وحده يتحكم بالمالك وبحسابات الكادر
+    canActOn(uid) { if (this.isOwner()) return true; const p = this.profiles[uid]; if (p?.role === 'owner') return false; return !['teacher', 'assistant'].includes(this.roleKey(uid)); },
+    canMute() { return this.canModerate() && this.chan.key !== 'ch_global_irshad'; },
     canModerate() {
       const c = this.chan || {}; if (!c.key || c.type === 'ai' || c.type === 'dm') return false;
       if (this.isTeacher()) return true;
@@ -2113,10 +2206,12 @@ function app() {
       if (this.me?.banned) return 'حسابك محظور';
       if (this.isMuted()) return 'أنت مكتوم مؤقتاً';
       if (c.type === 'dm') return '';
+      if (c.key === 'ch_global_irshad') return (this.isOwner() || this.isAssistant()) ? '' : 'الكتابة في الواحة للمالك والمعاون فقط';
       if (!this.canModerate()) {
         if (this.mutes.some(m => !m.user_id)) return 'تم كتم هذه المحادثة من قبل المشرفين';
         if (this.mutes.some(m => m.user_id === this.me.id)) return 'تم كتمك في هذه المحادثة';
       }
+      if (c.key === 'ch_global_irshad') return (this.isOwner() || this.isAssistant()) ? '' : 'الكتابة في الواحة للمالك والمعاون فقط';
       if (c.type === 'group' || this.isTeacher()) return '';
       const k = c.key, own = `ch_${this.me.class}_`;
       if (k.endsWith('_homework')) return this.isStudentAdmin() && k === `ch_${this.me.class}_${this.me.section}_homework` ? '' : 'الكتابة هنا للطالب الأدمن فقط';
@@ -2296,6 +2391,7 @@ function app() {
     },
     canSetChanAvatar() {
       const c = this.chan || {}; if (c.type !== 'channel' || !c.key) return false;
+      if (c.key === 'ch_global_irshad') return this.isOwner() || this.isAssistant();
       if (this.isOwner()) return true;
       return this.isStudentAdmin() && !!this.me.class && /_(homework|discussion)$/.test(c.key) && c.key.startsWith(`ch_${this.me.class}_${this.me.section}_`);
     },
@@ -2305,8 +2401,8 @@ function app() {
         const { error } = await this.supabase.from('alba_channel_meta').upsert([{ channel_key: k, avatar: url, updated_by: this.me.id }], { onConflict: 'channel_key' }); if (error) throw error;
         this.chanMeta = { ...this.chanMeta, [k]: { channel_key: k, avatar: url } }; this.notify('تم تغيير صورة القناة'); } catch (x) { this.notify('تعذر تغيير الصورة', 'bad'); }
     },
-    async openMyReports() {
-      this.go('my-reports');
+    async openMyReports() { this.go('my-reports'); this.loadMyReports(); },
+    async loadMyReports() {
       const { data } = await this.supabase.from('alba_reports').select('*').eq('reporter', this.me.id).order('created_at', { ascending: false });
       this.myReports = data || []; await this.ensureProfiles(this.myReports.map(r => r.reported));
     },
@@ -2398,7 +2494,7 @@ function app() {
         const { error } = await this.supabase.from('alba_messages').update({ text, edited: true, mentions: this.extractMentions(text) }).eq('id', this.editing.id);
         this.editing = null; this.postText = ''; error ? this.notify('تعذر التعديل', 'bad') : this.loadMessages(); return;
       }
-      this.postText = ''; this.mention.open = false;
+      this.postText = ''; this.mention.open = false; this.yt = { ...this.yt, open: false };
       await this.postMessage({ text, kind: 'text' });
     },
     async sendImage(e) {
@@ -2415,7 +2511,7 @@ function app() {
       catch (err) { this.notify('تعذر رفع الملف', 'bad'); }
     },
     async onType() {
-      this.sendTyping();
+      this.sendTyping(); this.ytSuggest();
       const m = this.postText.match(/(?:^|\s)@([a-z0-9_.]*)$/i);
       if (!m || this.chan.type === 'ai') { this.mention.open = false; return; }
       const q = m[1].toLowerCase(); let pool = [];
@@ -2439,6 +2535,23 @@ function app() {
     },
     bubbleClick(e) { const el = e.target.closest('.mention'); if (el) this.viewProfile(el.dataset.uid); },
     replyOf(m) { return this.currentChannelMsgs.find(x => x.id === m.reply_to); },
+    ytSuggest() {
+      clearTimeout(this._ytT);
+      const m = this.postText.match(/^(فيد|فيديو|يوت)\s+(.{2,80})$/);
+      if (!m || this.chan.type === 'ai' || this.postState() || this.editing) { this.yt = { ...this.yt, open: false }; return; }
+      const kind = m[1] === 'يوت' ? 'song' : 'video', q = m[2].trim();
+      this._ytT = setTimeout(async () => {
+        this.yt = { open: true, items: [], loading: true, kind };
+        try { const { data, error } = await this.supabase.functions.invoke('alba-media', { body: { q: kind === 'song' ? q + ' audio' : q } }); if (error) throw error;
+          if (this.postText.trim().endsWith(q)) this.yt = { open: true, items: (data?.items || []).slice(0, 6), loading: false, kind }; }
+        catch (e) { this.yt = { open: true, items: [], loading: false, kind, err: true }; }
+      }, 700);
+    },
+    async pickYT(it) {
+      const kind = this.yt.kind; this.yt = { ...this.yt, open: false }; this.postText = '';
+      await this.postMessage({ text: it.title, kind, media: it.id });
+    },
+    ytSrc(m) { return 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(m.media) + '?autoplay=1&playsinline=1&rel=0'; },
     snippet(m) { if (!m) return ''; return (m.kind === 'text' || !m.kind) ? (m.text || '').slice(0, 60) : (KIND_LABEL[m.kind] || ''); },
     jumpTo(id) { const el = document.getElementById('m_' + id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); },
     reactList(m) { const r = m.reactions || {}; return ['heart', 'thumb', 'star', 'flame'].filter(k => (r[k] || []).length).map(k => ({ k, n: r[k].length, mine: r[k].includes(this.me.id) })); },
