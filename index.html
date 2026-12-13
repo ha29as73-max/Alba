@@ -622,7 +622,6 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
     <div class="lg-hero">
       <div class="lg-logo" @click="codeTap()"><span class="rg r1"></span><span class="rg r2"></span><img src="/icon-192.png" alt="Alba"></div>
       <h1 class="lg-title">Alba</h1>
-      <p class="lg-sub">ثانوية ألباب العقول</p>
       <div class="lg-chips"><span><span class="ic" x-html="ic('message')"></span>محادثات</span><span><span class="ic" x-html="ic('phone')"></span>مكالمات</span><span><span class="ic" x-html="ic('bot')"></span>مساعد ذكي</span><span><span class="ic" x-html="ic('book-open')"></span>واجبات</span></div>
     </div>
 
@@ -735,7 +734,7 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
       <template x-for="(s,i) in slides" :key="i"><img class="slide" :class="i===slideIdx && 'on'" :src="s" alt=""></template>
       <div class="dots" x-show="slides.length > 1"><template x-for="(s,i) in slides" :key="i"><i :class="i===slideIdx && 'on'" @click="slideIdx=i"></i></template></div>
       <template x-if="canNotice()"><button class="hero-edit" @click="slideModal=true" aria-label="إدارة الصور"><span class="ic" x-html="ic('image')"></span></button></template>
-      <div class="hero-in"><span class="tag" x-text="roleName(me.id)"></span><h2>أهلاً، <span x-text="me.name.split(' ')[0]"></span></h2><p>ثانوية ألباب العقول</p></div>
+      <div class="hero-in"><span class="tag" x-text="roleName(me.id)"></span><h2>أهلاً، <span x-text="me.name.split(' ')[0]"></span></h2></div>
     </div>
 
     <button class="myclass" x-show="isTeacherRole()" @click="go('my-classes')">
@@ -763,6 +762,7 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
           <button class="q-item" @click="go('student-search'); stQuery=''; stResults=[]"><span class="qi" style="background:linear-gradient(135deg,#0ea5e9,#0369a1)"><span class="ic" x-html="ic('search')"></span></span>بحث طالب</button>
           <button class="q-item" x-show="canNotice()" @click="openSendNotice()"><span class="qi" style="background:linear-gradient(135deg,#ec4899,#be185d)"><span class="ic" x-html="ic('bell')"></span></span>إرسال تبليغات</button>
           <button class="q-item" @click="openImport('students')"><span class="qi" style="background:linear-gradient(135deg,#f59e0b,#d97706)"><span class="ic" x-html="ic('sparkles')"></span></span>استيراد بصورة</button>
+          <button class="q-item" @click="openAttendanceSend()"><span class="qi" style="background:linear-gradient(135deg,#14b8a6,#0f766e)"><span class="ic" x-html="ic('calendar')"></span></span>تسجيل الغياب</button>
         </div>
         <button class="row-card" x-show="isOwner()" @click="openStaff()">
           <span class="row-ico" style="background:linear-gradient(135deg,#f43f5e,#be123c)"><span class="ic" x-html="ic('crown')"></span></span>
@@ -1083,6 +1083,7 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
       <button class="srow" @click="go('blocked')"><span class="si"><span class="ic" x-html="ic('ban')"></span></span><span class="tx"><b>المحظورون</b><small x-text="blocks.length + ' مستخدم'"></small></span><span class="ic chev" x-html="ic('chevron-left')"></span></button>
       <button class="srow" @click="openMyReports()"><span class="si"><span class="ic" x-html="ic('flag')"></span></span><span class="tx"><b>المُبلَّغ عنهم وحالة البلاغ والعقاب</b><small x-text="sanctionText(me) === 'لا يوجد' ? 'لا توجد عقوبة عليك' : sanctionText(me)"></small></span><span class="ic chev" x-html="ic('chevron-left')"></span></button>
       <button class="srow" @click="openNotices()"><span class="si"><span class="ic" x-html="ic('bell')"></span></span><span class="tx"><b>التبليغات الحاصلة عليّ</b><small x-text="noticesUnread ? noticesUnread + ' جديد' : 'تبليغات الإدارة'"></small></span><span class="cnt" x-show="noticesUnread" x-text="noticesUnread"></span><span class="ic chev" x-html="ic('chevron-left')"></span></button>
+      <button class="srow" x-show="!isTeacher()" @click="openMyAttendance()"><span class="si"><span class="ic" x-html="ic('calendar')"></span></span><span class="tx"><b>غياباتي</b><small x-text="myAbsCount ? myAbsCount + ' غياب مسجَّل' : 'لا توجد غيابات'"></small></span><span class="cnt" x-show="myAbsCount" x-text="myAbsCount"></span><span class="ic chev" x-html="ic('chevron-left')"></span></button>
       <button class="srow" @click="openQR('profile')"><span class="si"><span class="ic" x-html="ic('qr')"></span></span><span class="tx"><b>رمز QR</b><small>رمزك الخاص ومسح رموز الآخرين</small></span><span class="ic chev" x-html="ic('chevron-left')"></span></button>
       <button class="srow" x-show="isOwner()" @click="openStaff()"><span class="si"><span class="ic" x-html="ic('crown')"></span></span><span class="tx"><b>إدارة الكادر</b><small x-text="pendingCount() ? pendingCount() + ' بانتظار التفعيل' : 'المدرسون والمعاونون والطلاب الأدمن'"></small></span><span class="cnt" x-show="pendingCount()" x-text="pendingCount()"></span><span class="ic chev" x-html="ic('chevron-left')"></span></button>
       <div class="srow"><span class="si"><span class="ic" x-html="ic('globe')"></span></span><span class="tx"><b>اللغة</b></span>
@@ -1311,6 +1312,37 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
       </div>
       <div class="rb" style="margin-top:8px"><button class="btn ghost" @click="openStudent(r.reported)">ملف المبلَّغ عليه</button><button class="btn ghost" @click="resolveReport(r.id)">تمت المعالجة</button></div></div></template>
     <div class="empty" x-show="reports.length === 0"><span class="ic" x-html="ic('check')"></span>لا توجد بلاغات</div>
+  </section>
+
+  <!-- تسجيل الغياب (للكادر) -->
+  <section class="page" x-show="subStep === 'send-attendance'">
+    <div class="banner" style="background:linear-gradient(135deg,#14b8a6,#0f766e)"><h2>تسجيل الغياب</h2><p x-text="'تاريخ اليوم: ' + attToday()"></p></div>
+    <div class="list-box">
+      <div class="sel2">
+        <label class="field" style="margin-top:0"><span>الصف</span><select class="inp center" x-model="att.cls" @change="att.sec=''; searchAbsent()"><option value="">اختر</option><template x-for="c in attClasses()" :key="c"><option :value="c" x-text="c"></option></template></select></label>
+        <label class="field"><span>الشعبة</span><select class="inp center" x-model="att.sec" @change="searchAbsent()" :disabled="!att.cls"><option value="">اختر</option><template x-for="s in attSections()" :key="s"><option :value="s" x-text="s"></option></template></select></label>
+      </div>
+      <div class="search" style="margin-top:10px"><span class="ic" x-html="ic('search')"></span><input type="text" x-model="att.q" @input.debounce.300ms="searchAbsent()" placeholder="اسم الطالب (اختياري)" :disabled="!att.cls || !att.sec"></div>
+    </div>
+    <template x-for="u in att.results" :key="u.id">
+      <div class="user-row" style="cursor:default">
+        <img :src="avatarOf(u,u.name)" alt="">
+        <span class="tx"><b x-text="u.name"></b><small class="uname" x-text="'@'+u.username"></small></span>
+        <button class="btn ghost sm" x-show="!attMarked(u.id)" @click="markAbsent(u)" :disabled="att.sending===u.id"><span class="ic" x-html="ic('calendar')"></span>تسجيل غياب</button>
+        <span class="pill red" x-show="attMarked(u.id)">غائب اليوم</span>
+      </div>
+    </template>
+    <div class="empty" x-show="att.cls && att.sec && att.results.length===0"><span class="ic" x-html="ic('search')"></span>لا توجد نتائج</div>
+    <div class="empty" x-show="!att.cls || !att.sec"><span class="ic" x-html="ic('graduation')"></span>اختر الصف والشعبة أولاً</div>
+  </section>
+
+  <!-- غياباتي (للطالب) -->
+  <section class="page" x-show="subStep === 'my-attendance'">
+    <div class="banner" style="background:linear-gradient(135deg,#14b8a6,#0f766e)"><h2>غياباتي</h2><p x-text="'إجمالي الغيابات المسجَّلة: ' + myAbsences.length"></p></div>
+    <template x-for="a in myAbsences" :key="a.id">
+      <div class="notice"><div class="nh"><span><b x-text="'غياب بتاريخ ' + fmtDateAr(a.date)"></b><small x-text="a.class + ' • شعبة ' + a.section"></small></span></div></div>
+    </template>
+    <div class="empty" x-show="!myAbsences.length"><span class="ic" x-html="ic('calendar')"></span>لا توجد غيابات مسجَّلة عليك</div>
   </section>
 
   <!-- بحث طالب -->
@@ -1568,7 +1600,7 @@ en: {
 'البلاغات والعقوبات':'Reports & penalties','حالة حسابك':'Your account status','بلاغاتي (المُبلَّغ عنهم)':'My reports','حالة البلاغ:':'Report status:','لم ترسل أي بلاغ':'You have not sent any report','لم تحظر أحداً':'You have not blocked anyone',
 'اكتب رسالة... (@ للمنشن)':'Write a message... (@ to mention)','اسأل المساعد...':'Ask the assistant...','معدّلة':'edited','انضمام':'Join','رفض':'Decline','إنهاء':'End',
 'اختر الصف':'Choose class','اختر الشعبة للمتابعة':'Choose a section to continue','كل الصفوف':'All classes','قائمة طلاب الشعبة':'Section student list','قائمة المدرسين':'Teachers list','مكتبة المحاضرات':'Lecture library','نتائج المواد الدراسية':'Subject results',
-'صلاحيات':'Permissions','الصلاحيات والرتب':'Roles & permissions','رفع الصلاحيات':'Promote members','ترقية':'Promote','مدرس':'Teacher','معاون':'Assistant','طالب':'Student','المالك':'Owner','طالب أدمن':'Student admin','ثانوية ألباب العقول':'Alalbab Secondary School',
+'صلاحيات':'Permissions','الصلاحيات والرتب':'Roles & permissions','رفع الصلاحيات':'Promote members','ترقية':'Promote','مدرس':'Teacher','معاون':'Assistant','طالب':'Student','المالك':'Owner','طالب أدمن':'Student admin',
 'أكمل ملفك الشخصي':'Complete your profile','اسمك الكامل':'Your full name','اسمك':'Your name','تحدث عن نفسك...':'Tell us about yourself...','لا توجد بيانات بعد':'No data yet','سطر':'Row','من صورة':'From photo','قراءة الصورة':'Read image','إضافة للقائمة':'Add to list',
 'تم حظر حسابك':'Your account is banned','محظور':'Banned','مكتوم':'Muted','اللوحة':'Board','أهلاً،':'Hello,','ابدأ الآن':'Get started','الأعلى':'Top','المعدل':'Average','الحالة':'Status','الوضع':'Mode',
 'قنوات المواد الدراسية':'Subject channels','اختر المادة':'Choose subject','المادة':'Subject','معلومات الحساب':'Account info','آخر دخول':'Last seen','تاريخ التسجيل':'Registered','كل المعلومات':'All info','شعبة':'Section',
@@ -1592,7 +1624,7 @@ ku: {
 'رمزي':'کۆدی من','مسح رمز':'سکانکردنی کۆد','مشاركة الرابط':'هاوبەشکردنی بەستەر','قسم البلاغات':'بەشی ڕاپۆرتەکان','لا توجد بلاغات':'ڕاپۆرت نییە','تمت المعالجة':'چارەسەرکرا','إرسال البلاغ':'ناردنی ڕاپۆرت','اكتب سبب الإبلاغ...':'هۆکار بنووسە...','إرفاق صورة (اختياري)':'هاوپێچکردنی وێنە (ئارەزوومەندانە)',
 'الاسم الثلاثي للطالب':'ناوی سیانی خوێندکار','نص التبليغ':'دەقی ئاگادارکردنەوە','إرسال التبليغ':'ناردنی ئاگادارکردنەوە','آخر ما أرسلته':'دوایین ناردراو','لا توجد تبليغات':'ئاگادارکردنەوە نییە',
 'البلاغات والعقوبات':'ڕاپۆرت و سزاکان','حالة حسابك':'دۆخی هەژمارەکەت','حالة البلاغ:':'دۆخی ڕاپۆرت:','لم تحظر أحداً':'کەست بلۆک نەکردووە','معدّلة':'دەستکاریکراو','انضمام':'بەشداربوون','رفض':'ڕەتکردنەوە','إنهاء':'کۆتایی',
-'اختر الصف':'پۆل هەڵبژێرە','كل الصفوف':'هەموو پۆلەکان','قائمة طلاب الشعبة':'لیستی خوێندکارانی لق','قائمة المدرسين':'لیستی مامۆستایان','مدرس':'مامۆستا','معاون':'یاریدەدەر','طالب':'خوێندکار','المالك':'خاوەن','طالب أدمن':'خوێندکاری ئەدمین','ثانوية ألباب العقول':'ئامادەیی ألباب العقول',
+'اختر الصف':'پۆل هەڵبژێرە','كل الصفوف':'هەموو پۆلەکان','قائمة طلاب الشعبة':'لیستی خوێندکارانی لق','قائمة المدرسين':'لیستی مامۆستایان','مدرس':'مامۆستا','معاون':'یاریدەدەر','طالب':'خوێندکار','المالك':'خاوەن','طالب أدمن':'خوێندکاری ئەدمین',
 'أكمل ملفك الشخصي':'پرۆفایلەکەت تەواو بکە','اسمك الكامل':'ناوی تەواوت','اسمك':'ناوت','لا توجد بيانات بعد':'هێشتا داتا نییە','من صورة':'لە وێنەوە','إضافة للقائمة':'زیادکردن بۆ لیست','تم حظر حسابك':'هەژمارەکەت بلۆککراوە','محظور':'بلۆککراو','مكتوم':'بێدەنگکراو','أهلاً،':'سڵاو،',
 'ابدأ الآن':'دەستپێبکە','المادة':'بابەت','اختر المادة':'بابەت هەڵبژێرە','كل المعلومات':'هەموو زانیارییەکان','شعبة':'لق','عرض ملفي كما يراه الآخرون':'پرۆفایلەکەم وەک چۆن بینراوە','تعديل ملفي':'دەستکاری پرۆفایلەکەم','تثبيت التطبيق على الهاتف':'دامەزراندنی ئەپ لەسەر مۆبایل','العربية':'العربية','البريد':'ئیمێڵ','الإدارة':'بەڕێوەبەرایەتی',
 'الصلاحيات والرتب':'دەسەڵات و پلەکان','رفع الصلاحيات':'بەرزکردنەوەی دەسەڵات','ترقية':'پلەبەرزکردنەوە'
@@ -1663,7 +1695,8 @@ const ICONS = {
   'link':'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
   'lock':'<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
   'volume-x':'<path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6M16 9l6 6"/>',
-  'ban':'<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>'
+  'ban':'<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>',
+  'calendar':'<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/>'
 };
 const AI_AVATAR = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs><rect width="100" height="100" fill="url(#g)"/><text x="50" y="64" font-size="42" font-family="Arial" font-weight="700" text-anchor="middle" fill="#fff">AI</text></svg>');
 const ICE = [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }];
@@ -1709,6 +1742,7 @@ function app() {
     imp: { open: false, type: 'students', cls: '', sec: '', sub: '', file: null, prev: '', rows: [], busy: false },
     reports: [], reportsNew: 0, reportModal: { open: false, target: null, text: '', ctx: '', q: '', results: [] },
     stQuery: '', stResults: [], st: { p: null, info: null, grades: [], against: [], by: [], msgs: [], groups: [] },
+    att: { q: '', cls: '', sec: '', results: [], todaySet: {}, sending: '' }, myAbsences: [], myAbsCount: 0,
     call: { state: 'idle', kind: 'audio', room: '', title: '', target: null, peers: [], muted: false, camOff: false, secs: 0, incoming: null, isGroup: false },
     toast: { show: false, msg: '', type: 'ok' },
     confirmBox: { open: false, msg: '', fn: null },
@@ -1828,6 +1862,7 @@ function app() {
       this.initBackTrap(); await this.restoreNav();
       this.loadNotices(); this.initPWA(); this.handleDeepLink(); this.loadBlocks(); this.loadMyRating(); this.syncPush(); this.applyLang();
       if (this.isTeacher()) this.loadReportsCount();
+      else this.loadMyAbsCount();
       this.loadInbox();
       if (this.realtimeOn) return;
       this.realtimeOn = true;
@@ -2055,7 +2090,7 @@ function app() {
     async restoreNav() {
       let n = null; try { n = JSON.parse(sessionStorage.getItem('alba_nav') || 'null'); } catch (e) {}
       if (!n || n.uid !== this.me.id || !n.sub || n.sub === 'main') return;
-      const OK = ['inbox', 'settings', 'classes', 'sections', 'options', 'my-classes', 'lectures-subjects', 'grades-subjects', 'notices', 'blocked', 'my-reports', 'staff', 'staff-codes', 'channel', 'chat-info', 'group-info', 'grades', 'students', 'teachers', 'edit-profile', 'send-notice', 'reports'];
+      const OK = ['inbox', 'settings', 'classes', 'sections', 'options', 'my-classes', 'lectures-subjects', 'grades-subjects', 'notices', 'blocked', 'my-reports', 'staff', 'staff-codes', 'channel', 'chat-info', 'group-info', 'grades', 'students', 'teachers', 'edit-profile', 'send-notice', 'reports', 'send-attendance', 'my-attendance'];
       if (!OK.includes(n.sub)) return;
       try {
         this.selectedClass = this.classes.find(c => c.name === n.cls) || this.selectedClass; this.selectedSection = n.sec || this.selectedSection; this.selectedSubject = n.subj || this.selectedSubject;
@@ -2070,6 +2105,8 @@ function app() {
         if (n.sub === 'staff') this.loadAdmins(); if (n.sub === 'staff-codes') this.loadCodes(); if (n.sub === 'notices') this.loadNotices();
         if (n.sub === 'my-reports') this.loadMyReports();
         if (n.sub === 'reports') this.openReports();
+        if (n.sub === 'my-attendance') this.openMyAttendance();
+        if (n.sub === 'send-attendance') this.searchAbsent();
         if (['grades', 'students', 'teachers'].includes(n.sub)) this.loadTableFromCloud();
       } catch (e) {}
     },
@@ -2792,6 +2829,49 @@ function app() {
     },
     async resolveReport(id) { await this.supabase.from('alba_reports').update({ status: 'done' }).eq('id', id); this.reports = this.reports.filter(r => r.id !== id); this.reportsNew = this.reports.length; this.notify('تمت المعالجة'); },
     /* ===== بحث الطلاب ===== */
+    /* ===== الغياب ===== */
+    attClasses() {
+      if (this.isOwner() || this.isAssistant()) return this.classes.map(c => c.name);
+      return Object.keys(this.adminRow(this.me?.id)?.scope || {});
+    },
+    attSections() {
+      if (!this.att.cls) return [];
+      if (this.isOwner() || this.isAssistant()) return ['أ', 'ب', 'ج'];
+      return (this.adminRow(this.me?.id)?.scope || {})[this.att.cls] || [];
+    },
+    openAttendanceSend() { this.att = { q: '', cls: '', sec: '', results: [], todaySet: {}, sending: '' }; this.go('send-attendance'); },
+    attToday() { try { return new Date().toLocaleDateString('ar-IQ', { year: 'numeric', month: 'long', day: 'numeric' }); } catch (e) { return new Date().toISOString().slice(0, 10); } },
+    async searchAbsent() {
+      if (!this.att.cls || !this.att.sec) { this.att.results = []; return; }
+      let q = this.supabase.from('alba_profiles').select('*').eq('class', this.att.cls).eq('section', this.att.sec);
+      const nm = this.att.q.trim(); if (nm) q = q.ilike('name', '%' + nm + '%');
+      const { data } = await q.order('name').limit(60);
+      this.att.results = (data || []).filter(p => p.id !== this.me.id && !['teacher', 'assistant', 'owner'].includes(this.roleKey(p.id)));
+      (data || []).forEach(p => this.profiles[p.id] = p);
+      await this.loadTodayAbsences();
+    },
+    async loadTodayAbsences() {
+      const ids = this.att.results.map(u => u.id); if (!ids.length) { this.att.todaySet = {}; return; }
+      const today = new Date().toISOString().slice(0, 10);
+      const { data } = await this.supabase.from('alba_attendance').select('student_id').eq('date', today).in('student_id', ids);
+      const set = {}; (data || []).forEach(r => set[r.student_id] = true); this.att.todaySet = set;
+    },
+    attMarked(id) { return !!this.att.todaySet[id]; },
+    async markAbsent(u) {
+      this.att.sending = u.id;
+      const today = new Date().toISOString().slice(0, 10);
+      const { error } = await this.supabase.from('alba_attendance').insert([{ student_id: u.id, class: this.att.cls, section: this.att.sec, date: today }]);
+      this.att.sending = '';
+      if (error) { this.att.todaySet = { ...this.att.todaySet, [u.id]: true }; return this.notify(error.code === '23505' ? 'مسجَّل غياب اليوم مسبقاً' : 'تعذر تسجيل الغياب', 'bad'); }
+      this.att.todaySet = { ...this.att.todaySet, [u.id]: true }; this.notify('تم تسجيل الغياب');
+    },
+    fmtDateAr(d) { try { return new Date(d + 'T00:00:00').toLocaleDateString('ar-IQ', { year: 'numeric', month: 'long', day: 'numeric' }); } catch (e) { return d; } },
+    async loadMyAbsCount() { const { count } = await this.supabase.from('alba_attendance').select('id', { count: 'exact', head: true }).eq('student_id', this.me.id); this.myAbsCount = count || 0; },
+    async openMyAttendance() {
+      this.go('my-attendance');
+      const { data } = await this.supabase.from('alba_attendance').select('*').eq('student_id', this.me.id).order('date', { ascending: false }).limit(200);
+      this.myAbsences = data || []; this.myAbsCount = this.myAbsences.length;
+    },
     async searchStudents() {
       const q = this.stQuery.trim().replace(/^@/, '').replace(/[^\p{L}\p{N}_. ]/gu, ''); if (!q) { this.stResults = []; return; }
       const { data } = await this.supabase.from('alba_profiles').select('*').or(`username.ilike.%${q}%,name.ilike.%${q}%`).limit(20);
@@ -2830,7 +2910,7 @@ function app() {
     },
     aiSave() { try { localStorage.setItem(this.aiKey(), JSON.stringify(this.currentChannelMsgs.slice(-60))); } catch (e) {} },
     aiPush(userId, text) { this.currentChannelMsgs = [...this.currentChannelMsgs, { id: 'ai_' + Date.now() + Math.random().toString(36).slice(2, 5), userId, userName: userId === 'ai' ? 'مساعد Alba' : this.me.name, text, kind: 'text', created_at: new Date().toISOString() }]; this.aiSave(); this.$nextTick(() => { const b = document.getElementById('chat-box'); if (b) b.scrollTop = b.scrollHeight; }); },
-    AI_CTX: '[تعليمات النظام: أنت «مساعد Alba» داخل منصة Alba المدرسية (ثانوية ألباب العقول) وليس دجرات. لا تذكر دجرات أبداً. ساعد الطلاب في الدراسة والواجبات واستخدام المنصة. أجب بإيجاز وبالعربية.]\n\n',
+    AI_CTX: '[تعليمات النظام: أنت «مساعد Alba» داخل منصة Alba المدرسية وليس دجرات. لا تذكر دجرات أبداً. ساعد الطلاب في الدراسة والواجبات واستخدام المنصة. أجب بإيجاز وبالعربية.]\n\n',
     async streamAI(messages, onDelta) {
       const { data: { session } } = await this.supabase.auth.getSession();
       const msgs = messages.map(m => ({ ...m }));
