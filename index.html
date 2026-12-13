@@ -203,6 +203,19 @@ select.inp{appearance:none}
 .modal h3{font-size:18px;font-weight:900;text-align:center;margin-bottom:6px}
 .modal p{font-size:13px;color:var(--muted);text-align:center;margin-bottom:18px;font-weight:600}
 .modal .two{display:flex;gap:10px;margin-top:14px}
+.pk-btn{display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;color:inherit;font-family:inherit;position:relative}
+.pk-btn .pk-chev{font-size:13px;color:var(--muted);flex-shrink:0}
+.pk-btn .pk-ph{color:var(--muted);font-weight:600}
+.pk-btn:disabled{opacity:.55}
+.lang-sel.pk-btn{width:auto;padding:8px 14px}
+.pk-sheet{max-height:72vh;display:flex;flex-direction:column}
+.pk-head{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 12px;font-size:15px;font-weight:900}
+.pk-head button{width:32px;height:32px;border-radius:11px;background:var(--surface2);color:var(--muted);display:grid;place-items:center;flex-shrink:0}
+.pk-list{overflow-y:auto}
+.sheet .it.on{background:var(--surface2);color:var(--p1)}
+.sheet .it.on .ic{color:var(--p1)}
+.sheet .it .ic{width:18px;text-align:center;flex-shrink:0}
+
 .admin-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:var(--surface2);margin-bottom:8px}
 .admin-item img{width:40px;height:40px;border-radius:50%;object-fit:cover}
 .admin-item b{font-size:13px;font-weight:800;display:block}
@@ -669,8 +682,8 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
       <div class="with-ic"><span class="ic" x-html="ic('at')"></span><input class="inp ltr" x-model="form.username" @input="onUname()" placeholder="username" maxlength="20" autocapitalize="none" autocomplete="off"></div>
       <div class="hint" :class="unameState==='ok' ? 'ok-t' : ''" :style="['taken','invalid'].includes(unameState) ? 'color:var(--bad)' : ''" x-text="unameMsg()"></div></label>
     <div class="sel2">
-      <label class="field" style="margin-top:0"><span>الصف</span><select class="inp center" x-model="form.class"><option value="">اختر الصف</option><template x-for="c in classes" :key="c.name"><option :value="c.name" x-text="c.name"></option></template></select></label>
-      <label class="field" style="margin-top:0"><span>الشعبة</span><select class="inp center" x-model="form.section"><option value="">اختر</option><template x-for="s in ['أ','ب','ج']" :key="s"><option :value="s" x-text="s"></option></template></select></label>
+      <label class="field" style="margin-top:0"><span>الصف</span><button type="button" class="inp center pk-btn" @click="openPicker('اختر الصف', classes.map(c=>c.name), form.class, v=>form.class=v)"><span :class="!form.class && 'pk-ph'" x-text="form.class || 'اختر الصف'"></span><span class="ic pk-chev" x-html="ic('chevron-down')"></span></button></label>
+      <label class="field" style="margin-top:0"><span>الشعبة</span><button type="button" class="inp center pk-btn" @click="openPicker('اختر الشعبة', ['أ','ب','ج'], form.section, v=>form.section=v)"><span :class="!form.section && 'pk-ph'" x-text="form.section || 'اختر'"></span><span class="ic pk-chev" x-html="ic('chevron-down')"></span></button></label>
     </div>
     <label class="field"><span>نبذة (اختياري)</span><textarea class="inp" x-model="form.bio" maxlength="160" placeholder="تحدث عن نفسك..."></textarea></label>
     <label class="field" x-show="showCode" x-transition><span>رمز خاص</span><input class="inp ltr" x-model="staffCode" maxlength="16" autocapitalize="characters" autocomplete="off" placeholder="XXXX-XXXX-XX"></label>
@@ -684,8 +697,8 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
   <div class="full"><div class="card">
     <h1 style="font-size:24px" @click="codeTap()">اختر صفك وشعبتك</h1><p class="lead">مطلوب مرة واحدة، وتظهر لزملائك</p>
     <div class="sel2">
-      <label class="field" style="margin-top:0"><span>الصف</span><select class="inp center" x-model="form.class"><option value="">اختر الصف</option><template x-for="c in classes" :key="c.name"><option :value="c.name" x-text="c.name"></option></template></select></label>
-      <label class="field" style="margin-top:0"><span>الشعبة</span><select class="inp center" x-model="form.section"><option value="">اختر</option><template x-for="s in ['أ','ب','ج']" :key="s"><option :value="s" x-text="s"></option></template></select></label>
+      <label class="field" style="margin-top:0"><span>الصف</span><button type="button" class="inp center pk-btn" @click="openPicker('اختر الصف', classes.map(c=>c.name), form.class, v=>form.class=v)"><span :class="!form.class && 'pk-ph'" x-text="form.class || 'اختر الصف'"></span><span class="ic pk-chev" x-html="ic('chevron-down')"></span></button></label>
+      <label class="field" style="margin-top:0"><span>الشعبة</span><button type="button" class="inp center pk-btn" @click="openPicker('اختر الشعبة', ['أ','ب','ج'], form.section, v=>form.section=v)"><span :class="!form.section && 'pk-ph'" x-text="form.section || 'اختر'"></span><span class="ic pk-chev" x-html="ic('chevron-down')"></span></button></label>
     </div>
     <button class="btn" style="margin-top:18px" @click="saveClass()" :disabled="busy || !form.class || !form.section">حفظ</button>
     <div x-show="showCode" x-transition style="margin-top:16px"><label class="field"><span>رمز خاص</span><input class="inp ltr" x-model="staffCode" maxlength="16" autocapitalize="characters" autocomplete="off" placeholder="XXXX-XXXX-XX"></label>
@@ -763,6 +776,7 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
           <button class="q-item" x-show="canNotice()" @click="openSendNotice()"><span class="qi" style="background:linear-gradient(135deg,#ec4899,#be185d)"><span class="ic" x-html="ic('bell')"></span></span>إرسال تبليغات</button>
           <button class="q-item" @click="openImport('students')"><span class="qi" style="background:linear-gradient(135deg,#f59e0b,#d97706)"><span class="ic" x-html="ic('sparkles')"></span></span>استيراد بصورة</button>
           <button class="q-item" @click="openAttendanceSend()"><span class="qi" style="background:linear-gradient(135deg,#14b8a6,#0f766e)"><span class="ic" x-html="ic('calendar')"></span></span>تسجيل الغياب</button>
+          <button class="q-item" x-show="isOwner() || isAssistant()" @click="openActivityLog()"><span class="qi" style="background:linear-gradient(135deg,#64748b,#334155)"><span class="ic" x-html="ic('list')"></span></span>سجل النشاطات</button>
         </div>
         <button class="row-card" x-show="isOwner()" @click="openStaff()">
           <span class="row-ico" style="background:linear-gradient(135deg,#f43f5e,#be123c)"><span class="ic" x-html="ic('crown')"></span></span>
@@ -1087,7 +1101,7 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
       <button class="srow" @click="openQR('profile')"><span class="si"><span class="ic" x-html="ic('qr')"></span></span><span class="tx"><b>رمز QR</b><small>رمزك الخاص ومسح رموز الآخرين</small></span><span class="ic chev" x-html="ic('chevron-left')"></span></button>
       <button class="srow" x-show="isOwner()" @click="openStaff()"><span class="si"><span class="ic" x-html="ic('crown')"></span></span><span class="tx"><b>إدارة الكادر</b><small x-text="pendingCount() ? pendingCount() + ' بانتظار التفعيل' : 'المدرسون والمعاونون والطلاب الأدمن'"></small></span><span class="cnt" x-show="pendingCount()" x-text="pendingCount()"></span><span class="ic chev" x-html="ic('chevron-left')"></span></button>
       <div class="srow"><span class="si"><span class="ic" x-html="ic('globe')"></span></span><span class="tx"><b>اللغة</b></span>
-        <select class="lang-sel" x-model="prefs.lang" @change="setLang(prefs.lang)"><option value="ar">العربية</option><option value="en">English</option><option value="ku">کوردی</option></select></div>
+        <span x-data="{opts:[{value:'ar',label:'العربية'},{value:'en',label:'English'},{value:'ku',label:'کوردی'}]}" style="display:inline-block"><button type="button" class="lang-sel pk-btn" @click="openPicker('اللغة', opts, prefs.lang, v=>setLang(v))"><span x-text="pkLabel(opts,prefs.lang)"></span><span class="ic pk-chev" x-html="ic('chevron-down')"></span></button></span></div>
       <button class="srow" @click="diagPush()"><span class="si"><span class="ic" x-html="ic('refresh')"></span></span><span class="tx"><b>فحص الإشعارات</b><small>يختبر الإذن والاشتراك والخادم ويرسل إشعاراً تجريبياً</small></span><span class="ic chev" x-html="ic('chevron-left')"></span></button>
       <button class="srow" x-show="installEvt" @click="installApp()"><span class="si"><span class="ic" x-html="ic('download')"></span></span><span class="tx"><b>تثبيت التطبيق على الهاتف</b></span><span class="ic chev" x-html="ic('chevron-left')"></span></button>
     </div>
@@ -1161,11 +1175,11 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
   <section class="page" x-show="subStep === 'staff-codes'">
     <div class="banner" style="background:linear-gradient(135deg,#6366f1,#4338ca)"><h2>رموز الكادر</h2><p>رمز لمرة واحدة ينتهي بعد 48 ساعة</p></div>
     <div class="list-box">
-      <label class="field" style="margin-top:0"><span>الرتبة</span><select class="inp center" x-model="nc.role"><option value="teacher">مدرس</option><option value="assistant">معاون</option><option value="admin">طالب أدمن</option></select></label>
+      <label class="field" style="margin-top:0"><span>الرتبة</span><span x-data="{opts:[{value:'teacher',label:'مدرس'},{value:'assistant',label:'معاون'},{value:'admin',label:'طالب أدمن'}]}" style="display:block"><button type="button" class="inp center pk-btn" @click="openPicker('الرتبة', opts, nc.role, v=>nc.role=v)"><span x-text="pkLabel(opts,nc.role)"></span><span class="ic pk-chev" x-html="ic('chevron-down')"></span></button></span></label>
       <div x-show="nc.role==='teacher'"><div class="hint">حدد الصفوف والشعب التي سيدرّسها:</div><template x-for="c in classes" :key="c.name"><div class="scope-row"><b x-text="c.name"></b><div class="chips"><template x-for="s in ['أ','ب','ج']" :key="s"><button :class="scopeHas(nc.scope,c.name,s) && 'on'" @click="toggleScope(nc.scope,c.name,s)" x-text="'شعبة ' + s"></button></template></div></div></template></div>
       <div class="sel2" x-show="nc.role==='admin'">
-        <label class="field"><span>الصف</span><select class="inp center" x-model="nc.cls"><option value="">اختر</option><template x-for="c in classes" :key="c.name"><option :value="c.name" x-text="c.name"></option></template></select></label>
-        <label class="field"><span>الشعبة</span><select class="inp center" x-model="nc.sec"><option value="">اختر</option><template x-for="s in ['أ','ب','ج']" :key="s"><option :value="s" x-text="s"></option></template></select></label>
+        <label class="field"><span>الصف</span><button type="button" class="inp center pk-btn" @click="openPicker('اختر الصف', classes.map(c=>c.name), nc.cls, v=>nc.cls=v)"><span :class="!nc.cls && 'pk-ph'" x-text="nc.cls || 'اختر'"></span><span class="ic pk-chev" x-html="ic('chevron-down')"></span></button></label>
+        <label class="field"><span>الشعبة</span><button type="button" class="inp center pk-btn" @click="openPicker('اختر الشعبة', ['أ','ب','ج'], nc.sec, v=>nc.sec=v)"><span :class="!nc.sec && 'pk-ph'" x-text="nc.sec || 'اختر'"></span><span class="ic pk-chev" x-html="ic('chevron-down')"></span></button></label>
       </div>
       <button class="btn" style="margin-top:16px" @click="makeCode()" :disabled="busy"><span class="ic" x-html="ic('sparkles')"></span>إنشاء رمز</button>
       <div class="codebox" x-show="lastCode"><small>انسخ الرمز الآن وأعطه للشخص، لن يظهر مرة أخرى</small><b x-text="lastCode"></b>
@@ -1186,8 +1200,8 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
       <label class="field"><span>اليوزر</span><div class="with-ic"><span class="ic" x-html="ic('at')"></span><input class="inp ltr" x-model="form.username" @input="onUname()" maxlength="20" autocapitalize="none" autocomplete="off"></div>
         <div class="hint" :class="unameState==='ok' ? 'ok-t' : ''" :style="['taken','invalid'].includes(unameState) ? 'color:var(--bad)' : ''" x-text="unameMsg()"></div></label>
       <div class="sel2">
-        <label class="field"><span>الصف</span><select class="inp center" x-model="form.class" :disabled="!isTeacher() && !!me.class"><option value="">اختر</option><template x-for="c in classes" :key="c.name"><option :value="c.name" x-text="c.name"></option></template></select></label>
-        <label class="field"><span>الشعبة</span><select class="inp center" x-model="form.section" :disabled="!isTeacher() && !!me.class"><option value="">اختر</option><template x-for="s in ['أ','ب','ج']" :key="s"><option :value="s" x-text="s"></option></template></select></label>
+        <label class="field"><span>الصف</span><button type="button" class="inp center pk-btn" :disabled="!isTeacher() && !!me.class" @click="openPicker('اختر الصف', classes.map(c=>c.name), form.class, v=>form.class=v)"><span :class="!form.class && 'pk-ph'" x-text="form.class || 'اختر'"></span><span class="ic pk-chev" x-html="ic('chevron-down')"></span></button></label>
+        <label class="field"><span>الشعبة</span><button type="button" class="inp center pk-btn" :disabled="!isTeacher() && !!me.class" @click="openPicker('اختر الشعبة', ['أ','ب','ج'], form.section, v=>form.section=v)"><span :class="!form.section && 'pk-ph'" x-text="form.section || 'اختر'"></span><span class="ic pk-chev" x-html="ic('chevron-down')"></span></button></label>
       </div>
       <label class="field"><span>نبذة عنك (البايو)</span><textarea class="inp" x-model="form.bio" maxlength="160" placeholder="تحدث عن نفسك..."></textarea></label>
       <button class="btn" style="margin-top:20px" @click="saveProfile(false)" :disabled="busy || unameState === 'taken' || unameState === 'invalid'"><span class="ic" x-html="ic('check')"></span>حفظ التغييرات</button>
@@ -1253,7 +1267,7 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
     <div class="banner" style="background:linear-gradient(135deg,#f43f5e,#be123c)"><h2>رفع الصلاحيات</h2><p>ترقية الأعضاء إلى أدمن أو معلم باليوزر</p></div>
     <div class="list-box">
       <label class="field" style="margin-top:0"><span>يوزر العضو</span><div class="with-ic"><span class="ic" x-html="ic('at')"></span><input class="inp ltr" x-model="targetUser" placeholder="username" autocapitalize="none"></div></label>
-      <label class="field"><span>الرتبة</span><select class="inp center" x-model="targetRole"><option value="teacher">مدرس</option><option value="assistant">معاون</option><option value="admin">طالب أدمن (للشعبة)</option></select></label>
+      <label class="field"><span>الرتبة</span><span x-data="{opts:[{value:'teacher',label:'مدرس'},{value:'assistant',label:'معاون'},{value:'admin',label:'طالب أدمن (للشعبة)'}]}" style="display:block"><button type="button" class="inp center pk-btn" @click="openPicker('الرتبة', opts, targetRole, v=>targetRole=v)"><span x-text="pkLabel(opts,targetRole)"></span><span class="ic pk-chev" x-html="ic('chevron-down')"></span></button></span></label>
       <button class="btn danger" style="margin-top:18px" @click="promoteUser()"><span class="ic" x-html="ic('check')"></span>ترقية</button>
     </div>
     <div class="sec-title" style="margin-top:22px"><span class="ic" x-html="ic('users')"></span>أصحاب الصلاحيات</div>
@@ -1278,8 +1292,8 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
     <div class="list-box">
       <label class="field" style="margin-top:0"><span>الاسم الثلاثي للطالب</span><input class="inp" x-model="nt.name" placeholder="مثال: أحمد علي حسين" maxlength="60"></label>
       <div class="sel2">
-        <label class="field"><span>الصف</span><select class="inp center" x-model="nt.cls"><option value="">اختر</option><template x-for="c in classes" :key="c.name"><option :value="c.name" x-text="c.name"></option></template></select></label>
-        <label class="field"><span>الشعبة</span><select class="inp center" x-model="nt.sec"><option value="">اختر</option><template x-for="s in ['أ','ب','ج']" :key="s"><option :value="s" x-text="s"></option></template></select></label>
+        <label class="field"><span>الصف</span><button type="button" class="inp center pk-btn" @click="openPicker('اختر الصف', classes.map(c=>c.name), nt.cls, v=>nt.cls=v)"><span :class="!nt.cls && 'pk-ph'" x-text="nt.cls || 'اختر'"></span><span class="ic pk-chev" x-html="ic('chevron-down')"></span></button></label>
+        <label class="field"><span>الشعبة</span><button type="button" class="inp center pk-btn" @click="openPicker('اختر الشعبة', ['أ','ب','ج'], nt.sec, v=>nt.sec=v)"><span :class="!nt.sec && 'pk-ph'" x-text="nt.sec || 'اختر'"></span><span class="ic pk-chev" x-html="ic('chevron-down')"></span></button></label>
       </div>
       <label class="field"><span>نص التبليغ</span><textarea class="inp" x-model="nt.text" maxlength="1500" placeholder="اكتب التبليغ..."></textarea></label>
       <div class="attach-prev" x-show="nt.prev"><img :src="nt.prev" alt=""><button class="x-btn" @click="nt.file=null; nt.prev=''"><span class="ic" x-html="ic('x')"></span></button></div>
@@ -1316,33 +1330,96 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
 
   <!-- تسجيل الغياب (للكادر) -->
   <section class="page" x-show="subStep === 'send-attendance'">
-    <div class="banner" style="background:linear-gradient(135deg,#14b8a6,#0f766e)"><h2>تسجيل الغياب</h2><p x-text="'تاريخ اليوم: ' + attToday()"></p></div>
-    <div class="list-box">
-      <div class="sel2">
-        <label class="field" style="margin-top:0"><span>الصف</span><select class="inp center" x-model="att.cls" @change="att.sec=''; searchAbsent()"><option value="">اختر</option><template x-for="c in attClasses()" :key="c"><option :value="c" x-text="c"></option></template></select></label>
-        <label class="field"><span>الشعبة</span><select class="inp center" x-model="att.sec" @change="searchAbsent()" :disabled="!att.cls"><option value="">اختر</option><template x-for="s in attSections()" :key="s"><option :value="s" x-text="s"></option></template></select></label>
-      </div>
-      <div class="search" style="margin-top:10px"><span class="ic" x-html="ic('search')"></span><input type="text" x-model="att.q" @input.debounce.300ms="searchAbsent()" placeholder="اسم الطالب (اختياري)" :disabled="!att.cls || !att.sec"></div>
+    <div class="banner" style="background:linear-gradient(135deg,#14b8a6,#0f766e)"><h2>الغياب</h2><p x-text="'تاريخ اليوم: ' + attToday()"></p></div>
+    <div class="tabs" x-show="isOwner() || isAssistant()">
+      <button :class="attTab==='send' && 'on'" @click="attTab='send'">تسجيل الغياب</button>
+      <button :class="attTab==='disputes' && 'on'" @click="openDisputes()">الاعتراضات<span class="badge-n" x-show="disputesNew" x-text="disputesNew"></span></button>
     </div>
-    <template x-for="u in att.results" :key="u.id">
-      <div class="user-row" style="cursor:default">
-        <img :src="avatarOf(u,u.name)" alt="">
-        <span class="tx"><b x-text="u.name"></b><small class="uname" x-text="'@'+u.username"></small></span>
-        <button class="btn ghost sm" x-show="!attMarked(u.id)" @click="markAbsent(u)" :disabled="att.sending===u.id"><span class="ic" x-html="ic('calendar')"></span>تسجيل غياب</button>
-        <span class="pill red" x-show="attMarked(u.id)">غائب اليوم</span>
+
+    <template x-if="attTab==='send'">
+      <div>
+        <div class="list-box">
+          <div class="sel2">
+            <label class="field" style="margin-top:0"><span>الصف</span>
+              <button type="button" class="inp center pk-btn" @click="openPicker('اختر الصف', attClasses(), att.cls, v=>{att.cls=v; att.sec=''; searchAbsent()})"><span :class="!att.cls && 'pk-ph'" x-text="att.cls || 'اختر'"></span><span class="ic pk-chev" x-html="ic('chevron-down')"></span></button>
+            </label>
+            <label class="field"><span>الشعبة</span>
+              <button type="button" class="inp center pk-btn" :disabled="!att.cls" @click="openPicker('اختر الشعبة', attSections(), att.sec, v=>{att.sec=v; searchAbsent()})"><span :class="!att.sec && 'pk-ph'" x-text="att.sec || 'اختر'"></span><span class="ic pk-chev" x-html="ic('chevron-down')"></span></button>
+            </label>
+          </div>
+          <div class="search" style="margin-top:10px"><span class="ic" x-html="ic('search')"></span><input type="text" x-model="att.q" @input.debounce.300ms="searchAbsent()" placeholder="اسم الطالب (اختياري)" :disabled="!att.cls || !att.sec"></div>
+          <button class="btn ghost sm" style="margin-top:10px;width:100%" @click="openImport('attendance')"><span class="ic" x-html="ic('sparkles')"></span>تسجيل الغياب بصورة (ذكاء اصطناعي)</button>
+        </div>
+
+        <template x-if="att.todayList.length">
+          <div style="margin:14px 0">
+            <div class="sec-title"><span class="ic" x-html="ic('calendar')"></span>الغائبون اليوم (<span x-text="att.todayList.length"></span>)</div>
+            <template x-for="a in att.todayList" :key="a.id">
+              <div class="user-row" style="cursor:default">
+                <img :src="avatarOf(profiles[a.student_id],profiles[a.student_id]?.name)" alt="">
+                <span class="tx"><b x-text="profiles[a.student_id]?.name || '—'"></b><small class="uname" x-text="'@'+(profiles[a.student_id]?.username||'')"></small></span>
+                <button class="x-btn" @click="deleteAbsence(a)"><span class="ic" x-html="ic('x')"></span></button>
+              </div>
+            </template>
+          </div>
+        </template>
+
+        <div class="sec-title" x-show="att.cls && att.sec"><span class="ic" x-html="ic('users')"></span>كل طلاب الشعبة</div>
+        <template x-for="u in att.results" :key="u.id">
+          <div class="user-row" style="cursor:default">
+            <img :src="avatarOf(u,u.name)" alt="">
+            <span class="tx"><b x-text="u.name"></b><small class="uname" x-text="'@'+u.username"></small></span>
+            <button class="btn ghost sm" x-show="!attMarked(u.id)" @click="markAbsent(u)" :disabled="att.sending===u.id"><span class="ic" x-html="ic('calendar')"></span>تسجيل غياب</button>
+            <span class="pill red" x-show="attMarked(u.id)">غائب اليوم</span>
+          </div>
+        </template>
+        <div class="empty" x-show="att.cls && att.sec && att.results.length===0"><span class="ic" x-html="ic('search')"></span>لا توجد نتائج</div>
+        <div class="empty" x-show="!att.cls || !att.sec"><span class="ic" x-html="ic('graduation')"></span>اختر الصف والشعبة أولاً</div>
       </div>
     </template>
-    <div class="empty" x-show="att.cls && att.sec && att.results.length===0"><span class="ic" x-html="ic('search')"></span>لا توجد نتائج</div>
-    <div class="empty" x-show="!att.cls || !att.sec"><span class="ic" x-html="ic('graduation')"></span>اختر الصف والشعبة أولاً</div>
+
+    <template x-if="attTab==='disputes'">
+      <div>
+        <template x-for="d in disputes" :key="d.id">
+          <div class="box" style="margin-bottom:10px">
+            <div class="user-row" style="cursor:default;padding:0 0 8px">
+              <img :src="avatarOf(profiles[d.student_id],profiles[d.student_id]?.name)" alt="">
+              <span class="tx"><b x-text="profiles[d.student_id]?.name || '—'"></b><small class="uname" x-text="'@'+(profiles[d.student_id]?.username||'')"></small></span>
+            </div>
+            <div class="kv"><span>تاريخ الغياب</span><span x-text="d.alba_attendance ? fmtDateAr(d.alba_attendance.date) : '—'"></span></div>
+            <div class="kv"><span>الصف</span><span x-text="d.alba_attendance ? (d.alba_attendance.class + ' • ' + d.alba_attendance.section) : '—'"></span></div>
+            <p class="pf-bio" x-show="d.note" x-text="d.note"></p>
+            <div class="two" style="margin-top:8px"><button class="btn sm" style="flex:1" @click="acceptDispute(d)"><span class="ic" x-html="ic('check')"></span>قبول وحذف الغياب</button><button class="btn ghost sm" style="flex:1" @click="rejectDispute(d)"><span class="ic" x-html="ic('x')"></span>رفض</button></div>
+          </div>
+        </template>
+        <div class="empty" x-show="!disputes.length"><span class="ic" x-html="ic('check')"></span>لا توجد اعتراضات حالياً</div>
+      </div>
+    </template>
   </section>
 
   <!-- غياباتي (للطالب) -->
   <section class="page" x-show="subStep === 'my-attendance'">
     <div class="banner" style="background:linear-gradient(135deg,#14b8a6,#0f766e)"><h2>غياباتي</h2><p x-text="'إجمالي الغيابات المسجَّلة: ' + myAbsences.length"></p></div>
     <template x-for="a in myAbsences" :key="a.id">
-      <div class="notice"><div class="nh"><span><b x-text="'غياب بتاريخ ' + fmtDateAr(a.date)"></b><small x-text="a.class + ' • شعبة ' + a.section"></small></span></div></div>
+      <div class="notice"><div class="nh"><span><b x-text="'غياب بتاريخ ' + fmtDateAr(a.date)"></b><small x-text="a.class + ' • شعبة ' + a.section"></small></span></div>
+        <div style="margin-top:8px" x-show="!a.dispute"><button class="btn ghost sm" @click="openDispute(a)"><span class="ic" x-html="ic('alert')"></span>لست غائباً اليوم</button></div>
+        <div class="hint" style="margin-top:6px" x-show="a.dispute" x-text="disputeText(a.dispute)"></div>
+      </div>
     </template>
     <div class="empty" x-show="!myAbsences.length"><span class="ic" x-html="ic('calendar')"></span>لا توجد غيابات مسجَّلة عليك</div>
+  </section>
+
+  <!-- سجل النشاطات (للمالك والمعاون) -->
+  <section class="page" x-show="subStep === 'activity-log'">
+    <div class="banner" style="background:linear-gradient(135deg,#475569,#1e293b)"><h2>سجل النشاطات</h2><p>كل ما يفعله المدرسون والمعاونون، عدا المراسلة</p></div>
+    <div class="hint" x-show="actLogLoading">جارٍ التحميل...</div>
+    <template x-for="a in actLog" :key="a.id">
+      <div class="notice">
+        <div class="nh"><span><b x-text="a.actor_name + ' ' + actionLabel(a)"></b><small x-text="'@'+a.actor_username + ' • ' + fmtFull(a.created_at)"></small></span></div>
+        <p class="pf-bio" x-show="actionDetail(a)" x-text="actionDetail(a)"></p>
+      </div>
+    </template>
+    <div class="empty" x-show="!actLogLoading && !actLog.length"><span class="ic" x-html="ic('list')"></span>لا توجد نشاطات مسجَّلة بعد</div>
   </section>
 
   <!-- بحث طالب -->
@@ -1368,8 +1445,8 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
           <div class="sanc"><button class="btn ghost" @click="sanction(st.p.id,'mute',1)">كتم يوم</button><button class="btn ghost" @click="sanction(st.p.id,'mute',3)">كتم 3 أيام</button>
             <button class="btn ghost" @click="sanction(st.p.id,'mute',7)">كتم أسبوع</button><button class="btn danger" @click="sanction(st.p.id,'ban',0)">حظر دائم</button>
             <button class="btn ghost" style="grid-column:span 2" @click="sanction(st.p.id,'clear',0)">إلغاء الكتم والحظر</button></div>
-          <div class="sel2" style="margin-top:12px"><select class="inp center" x-model="st.cls"><option value="">الصف</option><template x-for="c in classes" :key="c.name"><option :value="c.name" x-text="c.name"></option></template></select>
-            <select class="inp center" x-model="st.sec"><option value="">الشعبة</option><template x-for="s in ['أ','ب','ج']" :key="s"><option :value="s" x-text="s"></option></template></select></div>
+          <div class="sel2" style="margin-top:12px"><button type="button" class="inp center pk-btn" @click="openPicker('اختر الصف', classes.map(c=>c.name), st.cls, v=>st.cls=v)"><span :class="!st.cls && 'pk-ph'" x-text="st.cls || 'الصف'"></span><span class="ic pk-chev" x-html="ic('chevron-down')"></span></button>
+            <button type="button" class="inp center pk-btn" @click="openPicker('اختر الشعبة', ['أ','ب','ج'], st.sec, v=>st.sec=v)"><span :class="!st.sec && 'pk-ph'" x-text="st.sec || 'الشعبة'"></span><span class="ic pk-chev" x-html="ic('chevron-down')"></span></button></div>
           <button class="btn ghost" style="margin-top:8px" @click="saveStudentClass()">حفظ الصف والشعبة</button></div>
         <div class="box"><h4><span class="ic" x-html="ic('info')"></span>معلومات الحساب</h4>
           <div class="kv"><span>البريد</span><span x-text="st.info?.email || '—'"></span></div>
@@ -1401,6 +1478,31 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
   </nav>
 </div>
 </template>
+
+<!-- قائمة اختيار عامة -->
+<div class="modal-bg" x-show="pk.open" x-transition.opacity @click.self="pk.open=false">
+  <div class="sheet pk-sheet">
+    <div class="pk-head"><b x-text="pk.title"></b><button @click="pk.open=false"><span class="ic" x-html="ic('x')"></span></button></div>
+    <div class="pk-list">
+      <template x-for="(o,i) in pk.opts" :key="i">
+        <button class="it" :class="(o && typeof o==='object' ? o.value : o)===pk.val && 'on'" @click="choosePicker(o)">
+          <span class="ic" x-html="ic('check')" x-show="(o && typeof o==='object' ? o.value : o)===pk.val"></span>
+          <span x-text="o && typeof o==='object' ? o.label : o" style="flex:1"></span>
+        </button>
+      </template>
+      <div class="empty" x-show="!pk.opts.length" style="padding:20px 0"><span class="ic" x-html="ic('search')"></span>لا توجد خيارات</div>
+    </div>
+  </div>
+</div>
+
+<!-- اعتراض على الغياب -->
+<div class="modal-bg" x-show="disputeM.open" x-transition.opacity @click.self="disputeM.open=false">
+  <div class="modal">
+    <h3>اعتراض على الغياب</h3><p>سيصل اعتراضك إلى المعاون والإدارة لمراجعته</p>
+    <textarea class="inp" x-model="disputeM.text" maxlength="300" placeholder="اكتب سبب اعتراضك (اختياري)..."></textarea>
+    <div class="two" style="margin-top:10px"><button class="btn sm" style="flex:1" @click="submitDispute()" :disabled="busy"><span class="ic" x-html="ic('send')"></span>إرسال الاعتراض</button><button class="btn ghost sm" style="flex:1" @click="disputeM.open=false">إلغاء</button></div>
+  </div>
+</div>
 
 <!-- إدارة صور الواجهة -->
 <div class="modal-bg" x-show="slideModal" x-transition.opacity @click.self="slideModal=false">
@@ -1466,11 +1568,11 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
   <div class="sheet" style="max-height:88vh;overflow-y:auto">
     <h3 style="text-align:center;font-size:16px;font-weight:900;margin-bottom:10px" x-text="se.name"></h3>
     <div class="srow" style="border:0"><span class="tx"><b>الحساب مفعّل</b><small>غير المفعّل لا يملك أي صلاحية</small></span><button class="tgl" :class="se.active && 'on'" @click="se.active=!se.active"><i></i></button></div>
-    <label class="field"><span>الرتبة</span><select class="inp center" x-model="se.role"><option value="teacher">مدرس</option><option value="assistant">معاون</option><option value="admin">طالب أدمن</option></select></label>
+    <label class="field"><span>الرتبة</span><span x-data="{opts:[{value:'teacher',label:'مدرس'},{value:'assistant',label:'معاون'},{value:'admin',label:'طالب أدمن'}]}" style="display:block"><button type="button" class="inp center pk-btn" @click="openPicker('الرتبة', opts, se.role, v=>se.role=v)"><span x-text="pkLabel(opts,se.role)"></span><span class="ic pk-chev" x-html="ic('chevron-down')"></span></button></span></label>
     <div x-show="se.role==='teacher'"><div class="hint" style="margin-top:10px">الصفوف والشعب التي يدرّسها:</div><template x-for="c in classes" :key="c.name"><div class="scope-row"><b x-text="c.name"></b><div class="chips"><template x-for="s in ['أ','ب','ج']" :key="s"><button :class="scopeHas(se.scope,c.name,s) && 'on'" @click="toggleScope(se.scope,c.name,s)" x-text="'شعبة ' + s"></button></template></div></div></template></div>
     <div class="sel2" x-show="se.role==='admin'">
-      <label class="field"><span>الصف</span><select class="inp center" x-model="se.cls"><option value="">اختر</option><template x-for="c in classes" :key="c.name"><option :value="c.name" x-text="c.name"></option></template></select></label>
-      <label class="field"><span>الشعبة</span><select class="inp center" x-model="se.sec"><option value="">اختر</option><template x-for="s in ['أ','ب','ج']" :key="s"><option :value="s" x-text="s"></option></template></select></label>
+      <label class="field"><span>الصف</span><button type="button" class="inp center pk-btn" @click="openPicker('اختر الصف', classes.map(c=>c.name), se.cls, v=>se.cls=v)"><span :class="!se.cls && 'pk-ph'" x-text="se.cls || 'اختر'"></span><span class="ic pk-chev" x-html="ic('chevron-down')"></span></button></label>
+      <label class="field"><span>الشعبة</span><button type="button" class="inp center pk-btn" @click="openPicker('اختر الشعبة', ['أ','ب','ج'], se.sec, v=>se.sec=v)"><span :class="!se.sec && 'pk-ph'" x-text="se.sec || 'اختر'"></span><span class="ic pk-chev" x-html="ic('chevron-down')"></span></button></label>
     </div>
     <div class="two" style="margin-top:16px"><button class="btn sm" style="flex:1" @click="saveStaff()" :disabled="busy">حفظ</button><button class="btn danger sm" style="flex:1" @click="removeStaff()">حذف من القائمة</button></div>
   </div>
@@ -1514,22 +1616,29 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
 <!-- استيراد قائمة بالصورة (ذكاء اصطناعي) -->
 <div class="modal-bg" x-show="imp.open" x-transition.opacity @click.self="imp.open=false">
   <div class="modal">
-    <h3>استيراد قائمة بالصورة</h3><p>يقرأ الذكاء الاصطناعي الصورة ويضيفها للقسم الذي تحدده</p>
-    <div class="tabs"><button :class="imp.type==='students' && 'on'" @click="imp.type='students'">الأسماء</button><button :class="imp.type==='grades' && 'on'" @click="imp.type='grades'">الدرجات</button></div>
+    <h3 x-text="imp.type==='attendance' ? 'تسجيل الغياب بصورة' : 'استيراد قائمة بالصورة'"></h3>
+    <p x-text="imp.type==='attendance' ? 'يقرأ الذكاء الاصطناعي أسماء الغائبين (والصف والشعبة إن وُجدا) ويسجّل غيابهم تلقائياً' : 'يقرأ الذكاء الاصطناعي الصورة ويضيفها للقسم الذي تحدده'"></p>
+    <div class="tabs" x-show="imp.type!=='attendance'"><button :class="imp.type==='students' && 'on'" @click="imp.type='students'">الأسماء</button><button :class="imp.type==='grades' && 'on'" @click="imp.type='grades'">الدرجات</button></div>
     <div class="sel2">
-      <select class="inp center" x-model="imp.cls"><option value="">الصف</option><template x-for="c in classes" :key="c.name"><option :value="c.name" x-text="c.name"></option></template></select>
-      <select class="inp center" x-model="imp.sec"><option value="">الشعبة</option><template x-for="s in ['أ','ب','ج']" :key="s"><option :value="s" x-text="s"></option></template></select>
+      <button type="button" class="inp center pk-btn" @click="openPicker('الصف', classes.map(c=>c.name), imp.cls, v=>imp.cls=v)"><span :class="!imp.cls && 'pk-ph'" x-text="imp.cls || 'الصف'"></span><span class="ic pk-chev" x-html="ic('chevron-down')"></span></button>
+      <button type="button" class="inp center pk-btn" @click="openPicker('الشعبة', ['أ','ب','ج'], imp.sec, v=>imp.sec=v)"><span :class="!imp.sec && 'pk-ph'" x-text="imp.sec || 'الشعبة'"></span><span class="ic pk-chev" x-html="ic('chevron-down')"></span></button>
     </div>
-    <select class="inp center" style="margin-top:10px" x-show="imp.type==='grades'" x-model="imp.sub"><option value="">المادة</option><template x-for="s in subjectsFull" :key="s"><option :value="s" x-text="s"></option></template></select>
-    <label class="btn ghost" style="margin-top:10px"><span class="ic" x-html="ic('image')"></span>اختيار صورة القائمة<input type="file" accept="image/*" hidden @change="pickImport($event)"></label>
+    <button type="button" class="inp center pk-btn" style="margin-top:10px" x-show="imp.type==='grades'" @click="openPicker('المادة', subjectsFull, imp.sub, v=>imp.sub=v)"><span :class="!imp.sub && 'pk-ph'" x-text="imp.sub || 'المادة'"></span><span class="ic pk-chev" x-html="ic('chevron-down')"></span></button>
+    <div class="hint" x-show="imp.type==='attendance'" style="margin-top:8px">يمكنك ترك الصف والشعبة فارغين ليكتشفهما الذكاء الاصطناعي من الصورة</div>
+    <label class="btn ghost" style="margin-top:10px"><span class="ic" x-html="ic('image')"></span>اختيار صورة<input type="file" accept="image/*" hidden @change="pickImport($event)"></label>
     <img class="imp-prev" x-show="imp.prev" :src="imp.prev" alt="">
     <template x-if="imp.rows.length">
-      <div style="margin-top:10px"><div class="hint" x-text="'تم استخراج ' + imp.rows.length + ' سطر. راجعها وعدّلها قبل الإضافة:'"></div>
-        <div style="max-height:34vh;overflow-y:auto"><template x-for="(r,i) in imp.rows" :key="i"><div class="imp-row"><input class="n" x-model="r.name"><input class="m" x-show="imp.type==='grades'" x-model="r.mark" inputmode="decimal"><button class="x-btn" @click="imp.rows.splice(i,1)"><span class="ic" x-html="ic('x')"></span></button></div></template></div></div>
+      <div style="margin-top:10px"><div class="hint" x-text="'تم استخراج ' + imp.rows.length + ' اسم. راجعها قبل ' + (imp.type==='attendance' ? 'التسجيل:' : 'الإضافة:')"></div>
+        <div style="max-height:34vh;overflow-y:auto"><template x-for="(r,i) in imp.rows" :key="i"><div class="imp-row">
+          <input class="n" x-model="r.name">
+          <input class="m" x-show="imp.type==='grades'" x-model="r.mark" inputmode="decimal">
+          <span class="pill" :class="r.status==='unmatched' ? 'red' : ''" x-show="imp.type==='attendance' && r.status" x-text="r.status==='ok' ? 'مطابق' : 'غير مطابق'"></span>
+          <button class="x-btn" @click="imp.rows.splice(i,1)"><span class="ic" x-html="ic('x')"></span></button></div></template></div></div>
     </template>
     <div class="two">
-      <button class="btn sm" style="flex:1" x-show="!imp.rows.length" @click="runImport()" :disabled="imp.busy || !imp.file || !imp.cls || !imp.sec || (imp.type==='grades' && !imp.sub)"><span class="ic" x-html="ic('sparkles')"></span><span x-text="imp.busy ? 'جارٍ القراءة...' : 'قراءة الصورة'"></span></button>
-      <button class="btn sm" style="flex:1" x-show="imp.rows.length" @click="applyImport()" :disabled="imp.busy"><span class="ic" x-html="ic('check')"></span>إضافة للقائمة</button>
+      <button class="btn sm" style="flex:1" x-show="!imp.rows.length" @click="runImport()" :disabled="imp.busy || !imp.file || (imp.type!=='attendance' && (!imp.cls || !imp.sec)) || (imp.type==='grades' && !imp.sub)"><span class="ic" x-html="ic('sparkles')"></span><span x-text="imp.busy ? 'جارٍ القراءة...' : 'قراءة الصورة'"></span></button>
+      <button class="btn sm" style="flex:1" x-show="imp.rows.length && imp.type==='attendance'" @click="applyAttendanceImport()" :disabled="imp.busy || !imp.cls || !imp.sec"><span class="ic" x-html="ic('check')"></span>تسجيل الغياب</button>
+      <button class="btn sm" style="flex:1" x-show="imp.rows.length && imp.type!=='attendance'" @click="applyImport()" :disabled="imp.busy"><span class="ic" x-html="ic('check')"></span>إضافة للقائمة</button>
       <button class="btn ghost sm" style="flex:1" @click="imp.open=false">إلغاء</button>
     </div>
   </div>
@@ -1696,7 +1805,10 @@ const ICONS = {
   'lock':'<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
   'volume-x':'<path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6M16 9l6 6"/>',
   'ban':'<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>',
-  'calendar':'<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/>'
+  'calendar':'<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/>',
+  'chevron-down':'<path d="m6 9 6 6 6-6"/>',
+  'alert':'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/>',
+  'list':'<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/>'
 };
 const AI_AVATAR = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs><rect width="100" height="100" fill="url(#g)"/><text x="50" y="64" font-size="42" font-family="Arial" font-weight="700" text-anchor="middle" fill="#fff">AI</text></svg>');
 const ICE = [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }];
@@ -1742,7 +1854,10 @@ function app() {
     imp: { open: false, type: 'students', cls: '', sec: '', sub: '', file: null, prev: '', rows: [], busy: false },
     reports: [], reportsNew: 0, reportModal: { open: false, target: null, text: '', ctx: '', q: '', results: [] },
     stQuery: '', stResults: [], st: { p: null, info: null, grades: [], against: [], by: [], msgs: [], groups: [] },
-    att: { q: '', cls: '', sec: '', results: [], todaySet: {}, sending: '' }, myAbsences: [], myAbsCount: 0,
+    att: { q: '', cls: '', sec: '', results: [], todaySet: {}, todayList: [], sending: '' }, myAbsences: [], myAbsCount: 0,
+    pk: { open: false, title: '', opts: [], val: null, cb: null }, disputes: [], disputesNew: 0,
+    disputeM: { open: false, row: null, text: '' },
+    attTab: 'send', actLog: [], actLogLoading: false,
     call: { state: 'idle', kind: 'audio', room: '', title: '', target: null, peers: [], muted: false, camOff: false, secs: 0, incoming: null, isGroup: false },
     toast: { show: false, msg: '', type: 'ok' },
     confirmBox: { open: false, msg: '', fn: null },
@@ -1863,6 +1978,7 @@ function app() {
       this.loadNotices(); this.initPWA(); this.handleDeepLink(); this.loadBlocks(); this.loadMyRating(); this.syncPush(); this.applyLang();
       if (this.isTeacher()) this.loadReportsCount();
       else this.loadMyAbsCount();
+      if (this.isOwner() || this.isAssistant()) this.loadDisputesCount();
       this.loadInbox();
       if (this.realtimeOn) return;
       this.realtimeOn = true;
@@ -2090,7 +2206,7 @@ function app() {
     async restoreNav() {
       let n = null; try { n = JSON.parse(sessionStorage.getItem('alba_nav') || 'null'); } catch (e) {}
       if (!n || n.uid !== this.me.id || !n.sub || n.sub === 'main') return;
-      const OK = ['inbox', 'settings', 'classes', 'sections', 'options', 'my-classes', 'lectures-subjects', 'grades-subjects', 'notices', 'blocked', 'my-reports', 'staff', 'staff-codes', 'channel', 'chat-info', 'group-info', 'grades', 'students', 'teachers', 'edit-profile', 'send-notice', 'reports', 'send-attendance', 'my-attendance'];
+      const OK = ['inbox', 'settings', 'classes', 'sections', 'options', 'my-classes', 'lectures-subjects', 'grades-subjects', 'notices', 'blocked', 'my-reports', 'staff', 'staff-codes', 'channel', 'chat-info', 'group-info', 'grades', 'students', 'teachers', 'edit-profile', 'send-notice', 'reports', 'send-attendance', 'my-attendance', 'activity-log'];
       if (!OK.includes(n.sub)) return;
       try {
         this.selectedClass = this.classes.find(c => c.name === n.cls) || this.selectedClass; this.selectedSection = n.sec || this.selectedSection; this.selectedSubject = n.subj || this.selectedSubject;
@@ -2107,6 +2223,8 @@ function app() {
         if (n.sub === 'reports') this.openReports();
         if (n.sub === 'my-attendance') this.openMyAttendance();
         if (n.sub === 'send-attendance') this.searchAbsent();
+        if (n.sub === 'send-attendance' && (this.isOwner() || this.isAssistant())) this.loadDisputesCount();
+        if (n.sub === 'activity-log') this.openActivityLog();
         if (['grades', 'students', 'teachers'].includes(n.sub)) this.loadTableFromCloud();
       } catch (e) {}
     },
@@ -2300,7 +2418,9 @@ function app() {
     },
     async saveTableToCloud() {
       const { error } = await this.supabase.from('alba_tables').upsert([{ table_id: this.tableKey(), title: this.tableTitle, data: this.tableData }]);
-      error ? this.notify('تعذر الحفظ', 'bad') : this.notify('تم الحفظ في السحابة');
+      if (error) return this.notify('تعذر الحفظ', 'bad');
+      if (this.subStep === 'grades') this.logActivity('grade_edit', { class: this.selectedClass?.name, section: this.selectedSection, subject: this.selectedSubject });
+      this.notify('تم الحفظ في السحابة');
     },
     addRow() { this.tableData.push(this.subStep === 'teachers' ? { name: '', subject: '' } : { name: '', mark: '0' }); },
     matches(row) { return !this.search || (row.name || '').includes(this.search); },
@@ -2382,6 +2502,7 @@ function app() {
       const { error } = await this.supabase.rpc('alba_sanction', { uid, kind, days: days || 0 });
       if (error) return this.notify('تعذر التنفيذ', 'bad');
       const { data } = await this.supabase.from('alba_profiles').select('*').eq('id', uid).single(); if (data) { this.profiles[uid] = data; if (this.st?.p?.id === uid) this.st.p = data; }
+      this.logActivity(kind === 'ban' ? 'sanction_ban' : kind === 'mute' ? 'sanction_mute' : 'sanction_clear', { days: days || 0 }, data || this.profiles[uid]);
       this.notify(kind === 'ban' ? 'تم الحظر' : kind === 'mute' ? `تم الكتم ${days} يوم` : 'تم رفع العقوبة');
     },
     async saveStudentClass() {
@@ -2827,8 +2948,39 @@ function app() {
       const { data } = await this.supabase.from('alba_reports').select('*').eq('status', 'new').order('created_at', { ascending: false });
       this.reports = data || []; await this.ensureProfiles(this.reports.flatMap(r => [r.reporter, r.reported])); this.reportsNew = this.reports.length;
     },
-    async resolveReport(id) { await this.supabase.from('alba_reports').update({ status: 'done' }).eq('id', id); this.reports = this.reports.filter(r => r.id !== id); this.reportsNew = this.reports.length; this.notify('تمت المعالجة'); },
+    async resolveReport(id) { const r = this.reports.find(x => x.id === id); await this.supabase.from('alba_reports').update({ status: 'done' }).eq('id', id); this.reports = this.reports.filter(r => r.id !== id); this.reportsNew = this.reports.length; if (r) this.logActivity('report_resolve', {}, this.profiles[r.reported]); this.notify('تمت المعالجة'); },
     /* ===== بحث الطلاب ===== */
+    /* ===== سجل النشاطات ===== */
+    async logActivity(action, meta, target) {
+      try {
+        const role = this.roleKey(this.me.id); if (!['teacher', 'assistant'].includes(role)) return;
+        await this.supabase.from('alba_activity_log').insert([{
+          actor_id: this.me.id, actor_name: this.me.name, actor_username: this.me.username,
+          action, target_id: target?.id || null, target_name: target?.name || null, target_username: target?.username || null,
+          meta: meta || {}
+        }]);
+      } catch (e) {}
+    },
+    actionLabel(a) { return ({ sanction_mute: 'كتم طالب', sanction_ban: 'حظر طالب', sanction_clear: 'رفع عقوبة', report_resolve: 'إنهاء بلاغ', attendance_mark: 'تسجيل غياب', attendance_delete: 'إلغاء غياب', grade_edit: 'تعديل درجات' })[a.action] || a.action; },
+    actionDetail(a) {
+      if (a.action === 'sanction_mute') return `كتم ${a.target_name || ''} لمدة ${a.meta?.days || 0} يوم`;
+      if (a.action === 'sanction_ban') return `حظر ${a.target_name || ''} بشكل دائم`;
+      if (a.action === 'sanction_clear') return `رفع العقوبة عن ${a.target_name || ''}`;
+      if (a.action === 'report_resolve') return `أنهى البلاغ المقدَّم ضد ${a.target_name || ''}`;
+      if (a.action === 'attendance_mark') return `سجَّل غياب ${a.target_name || ''} (${a.meta?.class || ''} ${a.meta?.section || ''})`;
+      if (a.action === 'attendance_delete') return `ألغى غياب ${a.target_name || ''} (${a.meta?.class || ''} ${a.meta?.section || ''})`;
+      if (a.action === 'grade_edit') return `عدّل درجات ${a.meta?.subject || ''} — ${a.meta?.class || ''} ${a.meta?.section || ''}`;
+      return '';
+    },
+    async openActivityLog() {
+      this.go('activity-log'); this.actLogLoading = true;
+      const { data } = await this.supabase.from('alba_activity_log').select('*').order('created_at', { ascending: false }).limit(300);
+      this.actLog = data || []; this.actLogLoading = false;
+    },
+    /* ===== قائمة اختيار عامة (بديل select الأصلي) ===== */
+    openPicker(title, opts, val, cb) { this.pk = { open: true, title, opts: opts || [], val, cb }; },
+    choosePicker(o) { const v = (o && typeof o === 'object') ? o.value : o; const cb = this.pk.cb; this.pk.open = false; if (cb) cb(v); },
+    pkLabel(opts, val) { const o = (opts || []).find(x => (x && typeof x === 'object' ? x.value : x) === val); if (!o) return ''; return (o && typeof o === 'object') ? o.label : o; },
     /* ===== الغياب ===== */
     attClasses() {
       if (this.isOwner() || this.isAssistant()) return this.classes.map(c => c.name);
@@ -2839,7 +2991,7 @@ function app() {
       if (this.isOwner() || this.isAssistant()) return ['أ', 'ب', 'ج'];
       return (this.adminRow(this.me?.id)?.scope || {})[this.att.cls] || [];
     },
-    openAttendanceSend() { this.att = { q: '', cls: '', sec: '', results: [], todaySet: {}, sending: '' }; this.go('send-attendance'); },
+    openAttendanceSend() { this.att = { q: '', cls: '', sec: '', results: [], todaySet: {}, todayList: [], sending: '' }; this.attTab = 'send'; this.go('send-attendance'); if (this.isOwner() || this.isAssistant()) this.loadDisputesCount(); },
     attToday() { try { return new Date().toLocaleDateString('ar-IQ', { year: 'numeric', month: 'long', day: 'numeric' }); } catch (e) { return new Date().toISOString().slice(0, 10); } },
     async searchAbsent() {
       if (!this.att.cls || !this.att.sec) { this.att.results = []; return; }
@@ -2848,7 +3000,7 @@ function app() {
       const { data } = await q.order('name').limit(60);
       this.att.results = (data || []).filter(p => p.id !== this.me.id && !['teacher', 'assistant', 'owner'].includes(this.roleKey(p.id)));
       (data || []).forEach(p => this.profiles[p.id] = p);
-      await this.loadTodayAbsences();
+      await this.loadTodayAbsences(); await this.loadTodayAllAbsences();
     },
     async loadTodayAbsences() {
       const ids = this.att.results.map(u => u.id); if (!ids.length) { this.att.todaySet = {}; return; }
@@ -2860,10 +3012,12 @@ function app() {
     async markAbsent(u) {
       this.att.sending = u.id;
       const today = new Date().toISOString().slice(0, 10);
-      const { error } = await this.supabase.from('alba_attendance').insert([{ student_id: u.id, class: this.att.cls, section: this.att.sec, date: today }]);
+      const { data, error } = await this.supabase.from('alba_attendance').insert([{ student_id: u.id, class: this.att.cls, section: this.att.sec, date: today }]).select('*').single();
       this.att.sending = '';
       if (error) { this.att.todaySet = { ...this.att.todaySet, [u.id]: true }; return this.notify(error.code === '23505' ? 'مسجَّل غياب اليوم مسبقاً' : 'تعذر تسجيل الغياب', 'bad'); }
-      this.att.todaySet = { ...this.att.todaySet, [u.id]: true }; this.notify('تم تسجيل الغياب');
+      this.att.todaySet = { ...this.att.todaySet, [u.id]: true }; if (data) this.att.todayList = [data, ...this.att.todayList];
+      this.logActivity('attendance_mark', { class: this.att.cls, section: this.att.sec }, u);
+      this.notify('تم تسجيل الغياب');
     },
     fmtDateAr(d) { try { return new Date(d + 'T00:00:00').toLocaleDateString('ar-IQ', { year: 'numeric', month: 'long', day: 'numeric' }); } catch (e) { return d; } },
     async loadMyAbsCount() { const { count } = await this.supabase.from('alba_attendance').select('id', { count: 'exact', head: true }).eq('student_id', this.me.id); this.myAbsCount = count || 0; },
@@ -2871,6 +3025,50 @@ function app() {
       this.go('my-attendance');
       const { data } = await this.supabase.from('alba_attendance').select('*').eq('student_id', this.me.id).order('date', { ascending: false }).limit(200);
       this.myAbsences = data || []; this.myAbsCount = this.myAbsences.length;
+      const ids = this.myAbsences.map(a => a.id); if (!ids.length) return;
+      const { data: ds } = await this.supabase.from('alba_attendance_disputes').select('*').eq('student_id', this.me.id).in('attendance_id', ids);
+      const map = {}; (ds || []).forEach(d => map[d.attendance_id] = d.status);
+      this.myAbsences.forEach(a => a.dispute = map[a.id] || '');
+    },
+    async loadTodayAllAbsences() {
+      if (!this.att.cls || !this.att.sec) { this.att.todayList = []; return; }
+      const today = new Date().toISOString().slice(0, 10);
+      const { data } = await this.supabase.from('alba_attendance').select('*').eq('class', this.att.cls).eq('section', this.att.sec).eq('date', today).order('created_at', { ascending: false });
+      this.att.todayList = data || []; await this.ensureProfiles(this.att.todayList.map(a => a.student_id));
+    },
+    async deleteAbsence(a) {
+      this.ask('إلغاء تسجيل هذا الغياب؟', async () => {
+        const { error } = await this.supabase.from('alba_attendance').delete().eq('id', a.id);
+        if (error) return this.notify('تعذر الحذف', 'bad');
+        this.att.todayList = this.att.todayList.filter(x => x.id !== a.id);
+        const s = { ...this.att.todaySet }; delete s[a.student_id]; this.att.todaySet = s;
+        this.logActivity('attendance_delete', { class: a.class, section: a.section }, this.profiles[a.student_id]);
+        this.notify('تم إلغاء تسجيل الغياب');
+      });
+    },
+    openDispute(a) { if (a.dispute) return; this.disputeM = { open: true, row: a, text: '' }; },
+    async submitDispute() {
+      const d = this.disputeM, a = d.row; if (!a || this.busy) return; this.busy = true;
+      const { error } = await this.supabase.from('alba_attendance_disputes').insert([{ attendance_id: a.id, student_id: this.me.id, note: d.text.trim() || null }]);
+      this.busy = false; if (error) return this.notify('تعذر إرسال الاعتراض', 'bad');
+      a.dispute = 'open'; this.disputeM.open = false; this.notify('تم إرسال اعتراضك إلى الإدارة');
+    },
+    disputeText(st) { return ({ open: 'بانتظار المراجعة', rejected: 'تم رفض اعتراضك' })[st] || ''; },
+    async loadDisputesCount() { const { count } = await this.supabase.from('alba_attendance_disputes').select('id', { count: 'exact', head: true }).eq('status', 'open'); this.disputesNew = count || 0; },
+    async openDisputes() {
+      this.attTab = 'disputes';
+      const { data } = await this.supabase.from('alba_attendance_disputes').select('*, alba_attendance(*)').eq('status', 'open').order('created_at', { ascending: false });
+      this.disputes = data || []; await this.ensureProfiles(this.disputes.map(d => d.student_id)); this.disputesNew = this.disputes.length;
+    },
+    async acceptDispute(d) {
+      this.ask('قبول الاعتراض وحذف تسجيل الغياب؟', async () => {
+        await this.supabase.from('alba_attendance').delete().eq('id', d.attendance_id);
+        this.disputes = this.disputes.filter(x => x.id !== d.id); this.disputesNew = this.disputes.length; this.notify('تم قبول الاعتراض وحذف الغياب');
+      });
+    },
+    async rejectDispute(d) {
+      await this.supabase.from('alba_attendance_disputes').update({ status: 'rejected' }).eq('id', d.id);
+      this.disputes = this.disputes.filter(x => x.id !== d.id); this.disputesNew = this.disputes.length; this.notify('تم رفض الاعتراض');
     },
     async searchStudents() {
       const q = this.stQuery.trim().replace(/^@/, '').replace(/[^\p{L}\p{N}_. ]/gu, ''); if (!q) { this.stResults = []; return; }
@@ -2943,9 +3141,10 @@ function app() {
     },
     /* ===== استيراد قوائم من صورة ===== */
     openImport(type) {
-      const t = type === 'grades' ? 'grades' : 'students';
+      const t = ['grades', 'attendance'].includes(type) ? type : 'students';
       const onTable = ['students', 'grades'].includes(this.subStep);
-      this.imp = { open: true, type: t, cls: onTable ? this.selectedClass?.name || '' : '', sec: onTable ? this.selectedSection || '' : '', sub: t === 'grades' && onTable ? this.selectedSubject || '' : '', file: null, prev: '', rows: [], busy: false };
+      const attCtx = t === 'attendance' && this.subStep === 'send-attendance';
+      this.imp = { open: true, type: t, cls: onTable ? this.selectedClass?.name || '' : (attCtx ? this.att.cls : ''), sec: onTable ? this.selectedSection || '' : (attCtx ? this.att.sec : ''), sub: t === 'grades' && onTable ? this.selectedSubject || '' : '', file: null, prev: '', rows: [], busy: false };
     },
     pickImport(e) {
       const f = e.target.files[0]; e.target.value = ''; if (!f) return;
@@ -2958,11 +3157,22 @@ function app() {
         const blob = await this.compressBlob(i.file, 1600, 0.82); const url = await this.blobToDataURL(blob);
         const prompt = i.type === 'grades'
           ? 'هذه صورة قائمة درجات طلاب. استخرج كل سطر. أعد JSON فقط بدون أي شرح بهذا الشكل: [{"name":"اسم الطالب","mark":"الدرجة"}]'
+          : i.type === 'attendance'
+          ? 'هذه صورة ورقة أو لوحة غياب مدرسية فيها أسماء طلاب غائبين (أسماء رباعية غالباً)، وقد يُذكر فيها الصف والشعبة. استخرج كل اسم موجود. أعد JSON فقط بدون أي شرح بهذا الشكل: [{"name":"الاسم الكامل","class":"الصف إن ذُكر وإلا فارغ","section":"الشعبة إن ذُكرت وإلا فارغ"}]'
           : 'هذه صورة قائمة أسماء طلاب. استخرج كل الأسماء بالترتيب. أعد JSON فقط بدون أي شرح بهذا الشكل: [{"name":"الاسم"}]';
         const out = await this.streamAI([{ role: 'user', content: [{ type: 'text', text: prompt }, { type: 'image_url', image_url: { url } }] }]);
         const a = out.indexOf('['), z = out.lastIndexOf(']'); if (a < 0 || z < a) throw new Error('parse');
         const arr = JSON.parse(out.slice(a, z + 1));
-        i.rows = arr.filter(r => r && r.name).map(r => ({ name: String(r.name).trim(), mark: r.mark != null ? String(r.mark).trim() : '' }));
+        if (i.type === 'attendance') {
+          i.rows = arr.filter(r => r && r.name).map(r => ({ name: String(r.name).trim(), cls: r.class ? String(r.class).trim() : '', sec: r.section ? String(r.section).trim() : '', status: '' }));
+          if (!i.cls || !i.sec) {
+            const counts = {}; i.rows.forEach(r => { if (r.cls && r.sec) { const k = r.cls + '|' + r.sec; counts[k] = (counts[k] || 0) + 1; } });
+            const top = Object.keys(counts).sort((x, y) => counts[y] - counts[x])[0];
+            if (top) { const [cc, ss] = top.split('|'); if (!i.cls) i.cls = cc; if (!i.sec) i.sec = ss; }
+          }
+        } else {
+          i.rows = arr.filter(r => r && r.name).map(r => ({ name: String(r.name).trim(), mark: r.mark != null ? String(r.mark).trim() : '' }));
+        }
         if (!i.rows.length) this.notify('لم أجد أسماء في الصورة', 'bad');
       } catch (e) { this.notify(e.message === 'rate' ? 'انتظر دقيقة ثم حاول' : 'تعذر قراءة الصورة، جرّب صورة أوضح', 'bad'); }
       i.busy = false;
@@ -2982,6 +3192,30 @@ function app() {
       const { error } = await this.supabase.from('alba_tables').upsert({ table_id: id, title: ex?.title || '', data }, { onConflict: 'table_id' });
       i.busy = false; if (error) return this.notify('تعذر الحفظ', 'bad');
       i.open = false; this.notify(`تمت إضافة ${added}` + (upd ? ` وتحديث ${upd}` : '')); if (['students', 'grades'].includes(this.subStep) && this.tableKey() === id) this.loadTableFromCloud && this.loadTableFromCloud();
+    },
+    async applyAttendanceImport() {
+      const i = this.imp; if (!i.rows.length || i.busy) return;
+      if (!i.cls || !i.sec) return this.notify('حدد الصف والشعبة', 'bad');
+      i.busy = true;
+      const { data: roster } = await this.supabase.from('alba_profiles').select('*').eq('class', i.cls).eq('section', i.sec);
+      const norm = s => (s || '').toString().normalize('NFKC').replace(/[\u064B-\u0652]/g, '').replace(/[إأآا]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/\s+/g, ' ').trim().toLowerCase();
+      const today = new Date().toISOString().slice(0, 10);
+      const inserts = [];
+      for (const r of i.rows) {
+        const nn = norm(r.name); const p = (roster || []).find(x => norm(x.name) === nn);
+        if (!p) { r.status = 'unmatched'; continue; }
+        r.status = 'ok'; inserts.push({ student_id: p.id, class: i.cls, section: i.sec, date: today });
+      }
+      let added = 0;
+      if (inserts.length) {
+        const { data } = await this.supabase.from('alba_attendance').upsert(inserts, { onConflict: 'student_id,date', ignoreDuplicates: true }).select('student_id');
+        added = (data || []).length;
+      }
+      i.busy = false;
+      const unmatched = i.rows.filter(r => r.status === 'unmatched').length;
+      this.notify(`تم تسجيل غياب ${added} طالباً` + (inserts.length - added ? ` (${inserts.length - added} كان مسجَّلاً مسبقاً)` : '') + (unmatched ? ` • ${unmatched} اسماً لم يُطابَق` : ''));
+      if (!unmatched) i.open = false;
+      if (this.subStep === 'send-attendance' && this.att.cls === i.cls && this.att.sec === i.sec) this.searchAbsent();
     },
     clearAI() { this.ask('مسح محادثة المساعد؟', () => { try { localStorage.removeItem(this.aiKey()); } catch (e) {} this.aiLoad(); }); },
 
