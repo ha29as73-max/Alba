@@ -160,6 +160,7 @@ select.inp{appearance:none}
 .mark{width:58px;padding:13px 4px;border-radius:16px;font-size:15px;font-weight:900;text-align:center;color:#fff}
 .mark.g{background:var(--ok)}.mark.y{background:var(--warn)}.mark.r{background:var(--bad)}.mark.n{background:var(--p1)}
 .x-btn{width:34px;height:34px;border-radius:12px;background:rgba(239,68,68,.12);color:var(--bad);font-size:18px;display:grid;place-items:center;flex-shrink:0}
+.x-btn.on{background:rgba(16,185,129,.16);color:#10b981}
 .actions{display:flex;gap:10px;margin-top:14px}
 .add-btn{flex:1;padding:14px;border:2px dashed var(--p1);border-radius:18px;font-weight:900;font-size:13px;color:var(--p1);display:flex;align-items:center;justify-content:center;gap:6px}
 .empty{text-align:center;padding:36px 10px;color:var(--muted);font-weight:700;font-size:13px}
@@ -203,12 +204,6 @@ select.inp{appearance:none}
 .bell-fab{position:fixed;top:14px;right:14px;z-index:1400;width:44px;height:44px;border-radius:50%;border:none;background:var(--surface);color:var(--text);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center}
 .bell-fab .ic{font-size:21px}
 .bell-fab .bell-n{position:absolute;top:-2px;right:-2px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#ef4444;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
-.teach-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.teach-tile{position:relative;border-radius:22px;padding:16px 12px;min-height:118px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;color:#fff;background:var(--grad);overflow:hidden;text-align:start}
-.teach-tile .ic{font-size:26px;opacity:.9}
-.teach-tile b{font-size:14px;font-weight:800}
-.teach-tile small{font-size:11.5px;opacity:.85}
-.teach-tile .tt-edit{position:absolute;top:8px;left:8px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:13px}
 .modal{width:100%;max-width:440px;max-height:88vh;overflow-y:auto;background:var(--surface);border-radius:32px;padding:26px 22px;border:1px solid var(--line);animation:rise .3s both}
 .modal h3{font-size:18px;font-weight:900;text-align:center;margin-bottom:6px}
 .modal p{font-size:13px;color:var(--muted);text-align:center;margin-bottom:18px;font-weight:600}
@@ -406,6 +401,15 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
 
 /* ===== فيديو / أغاني ===== */
 .ytc{width:min(300px,72vw)}
+.quiz-box{width:min(320px,76vw)}
+.qz-q{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.qz-q>b{display:block;font-size:13.5px;margin-bottom:8px}
+.qz-opts{display:flex;flex-direction:column;gap:7px}
+.qz-opt{padding:10px 12px;border-radius:14px;background:var(--surface2);border:1px solid var(--line);font-size:12.5px;font-weight:700;text-align:start}
+.qz-opt.ok{background:rgba(16,185,129,.16);border-color:#10b981;color:#10b981}
+.qz-opt.bad2{background:rgba(239,68,68,.14);border-color:var(--bad);color:var(--bad)}
+.qz-explain{margin-top:6px;font-size:11.5px;color:var(--muted);font-weight:600}
+.qz-score{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;font-weight:800;text-align:center}
 .ytc iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;display:block;background:#000}
 .ytc.song iframe{aspect-ratio:auto;height:150px}
 .ytp{display:flex;flex-direction:column;gap:8px;width:100%;background:none;border:0;color:inherit;font:inherit;text-align:start;padding:0;cursor:pointer}
@@ -775,7 +779,6 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
       <button class="q-item" @click="openAI()"><span class="qi" style="background:linear-gradient(135deg,#8b5cf6,#6366f1)"><span class="ic" x-html="ic('bot')"></span></span>المساعد الذكي</button>
       <button class="q-item" @click="inboxTab='all'; tab('inbox')"><span class="qi" style="background:linear-gradient(135deg,#06b6d4,#3b82f6)"><span class="ic" x-html="ic('message')"></span></span>الرسائل<span class="badge-n" x-show="unreadTotal" x-text="unreadTotal"></span></button>
       <button class="q-item" @click="inboxTab='group'; tab('inbox')"><span class="qi" style="background:linear-gradient(135deg,#10b981,#14b8a6)"><span class="ic" x-html="ic('users')"></span></span>المجموعات</button>
-      <button class="q-item" @click="openTeacherDirectory()"><span class="qi" style="background:linear-gradient(135deg,#f59e0b,#b45309)"><span class="ic" x-html="ic('graduation')"></span></span>المدرسون</button>
     </div>
 
     <template x-if="isTeacher()">
@@ -878,6 +881,8 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
             <input class="name" x-model="row.name" :disabled="!isTeacher()" :placeholder="subStep === 'teachers' ? 'اسم المدرس' : 'الاسم الكامل'">
             <template x-if="subStep === 'grades'"><input class="mark" :class="markClass(row.mark)" x-model="row.mark" :disabled="!isTeacher()" inputmode="decimal" placeholder="0"></template>
             <template x-if="subStep === 'teachers'"><input class="mid" x-model="row.subject" :disabled="!isTeacher()" placeholder="المادة"></template>
+            <template x-if="subStep === 'teachers' && canManageTeachers()"><button class="x-btn" :class="row.uid && 'on'" @click="openLinkTeacher(idx)"><span class="ic" x-html="ic('link')"></span></button></template>
+            <template x-if="subStep === 'teachers' && !canManageTeachers() && row.uid"><button class="x-btn" @click="viewProfile(row.uid)"><span class="ic" x-html="ic('link')"></span></button></template>
             <button class="x-btn" x-show="isTeacher()" @click="tableData.splice(idx,1)"><span class="ic" x-html="ic('x')"></span></button>
           </div>
         </template>
@@ -945,7 +950,25 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
                 <template x-if="it.m.kind==='video' || it.m.kind==='song'"><div class="ytc" :class="it.m.kind">
                   <template x-if="ytPlay!==it.m.id"><button class="ytp" @click="ytPlay=it.m.id"><span class="yth"><img :src="'https://i.ytimg.com/vi/' + it.m.media + '/mqdefault.jpg'" loading="lazy" alt=""><span class="pl"><span class="ic" x-html="ic('play')"></span></span></span><span class="ytt"><b x-text="it.m.text"></b><small x-text="it.m.kind==='song' ? 'أغنية • اضغط للتشغيل' : 'فيديو • اضغط للتشغيل'"></small></span></button></template>
                   <template x-if="ytPlay===it.m.id"><iframe :src="ytSrc(it.m)" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></template></div></template>
-                <p x-show="it.m.kind!=='file' && it.m.kind!=='video' && it.m.kind!=='song' && it.m.text" :class="it.m.userId==='ai' && aiBusy && it.m.id===currentChannelMsgs[currentChannelMsgs.length-1]?.id && 'cursor'" x-html="renderText(it.m)" @click="bubbleClick($event)"></p>
+                <img class="pic" x-show="it.m.imageUrl" :src="it.m.imageUrl" loading="lazy" @click="lightbox=it.m.imageUrl" alt="">
+                <p x-show="it.m.kind!=='file' && it.m.kind!=='video' && it.m.kind!=='song' && it.m.kind!=='quiz' && it.m.text" :class="it.m.userId==='ai' && aiBusy && it.m.id===currentChannelMsgs[currentChannelMsgs.length-1]?.id && 'cursor'" x-html="renderText(it.m)" @click="bubbleClick($event)"></p>
+                <template x-if="it.m.kind==='quiz'">
+                  <div class="quiz-box">
+                    <p x-show="it.m.text" x-html="renderText(it.m)"></p>
+                    <template x-for="(q,qi) in it.m.data.questions" :key="qi">
+                      <div class="qz-q">
+                        <b x-text="(qi+1) + '. ' + q.q"></b>
+                        <div class="qz-opts">
+                          <template x-for="(o,oi) in q.options" :key="oi">
+                            <button class="qz-opt" :class="it.m.answers && it.m.answers[qi]!=null && (oi===q.correct ? 'ok' : (oi===it.m.answers[qi] ? 'bad2' : ''))" :disabled="it.m.answers && it.m.answers[qi]!=null" @click="quizPick(it.m, qi, oi)" x-text="o"></button>
+                          </template>
+                        </div>
+                        <p class="qz-explain" x-show="it.m.answers && it.m.answers[qi]!=null" x-text="q.explain"></p>
+                      </div>
+                    </template>
+                    <div class="qz-score" x-show="quizAnswered(it.m)">نتيجتك: <b x-text="quizScore(it.m) + ' / ' + it.m.data.questions.length"></b></div>
+                  </div>
+                </template>
                 <div class="reacts" x-show="reactList(it.m).length">
                   <template x-for="r in reactList(it.m)" :key="r.k"><button :class="r.mine && 'me'" @click="react(it.m, r.k)"><span class="ic" x-html="ic(r.k)"></span><span x-text="r.n"></span></button></template></div>
                 <div class="meta"><span class="ic" x-show="it.m.pinned_at" x-html="ic('pin')" style="font-size:12px"></span><span x-show="it.m.edited">معدّلة</span><span x-text="fmtTime(it.m.created_at)"></span>
@@ -970,6 +993,8 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
         <button @click="pickMention(p)"><img :src="avatarOf(p,p.name)" alt=""><span><b x-text="p.name"></b><small x-text="'@'+p.username"></small></span></button></template></div>
       <div class="cbar" x-show="replyTo"><span class="ic" x-html="ic('reply')"></span><span x-text="'رد على ' + (profiles[replyTo?.userId]?.name || replyTo?.userName || '') + ': ' + snippet(replyTo)"></span><button @click="replyTo=null"><span class="ic" x-html="ic('x')"></span></button></div>
       <div class="cbar" x-show="editing"><span class="ic" x-html="ic('pen')"></span><span>تعديل الرسالة</span><button @click="editing=null; postText=''"><span class="ic" x-html="ic('x')"></span></button></div>
+      <div class="cbar" x-show="chan.type==='ai' && aiAttach.dataUrl"><img :src="aiAttach.dataUrl" style="width:30px;height:30px;border-radius:8px;object-fit:cover"><span x-text="aiAttach.name"></span><button @click="clearAIAttach()"><span class="ic" x-html="ic('x')"></span></button></div>
+      <div class="cbar" x-show="chan.type==='ai' && aiFileCtx.text"><span class="ic" x-html="ic('file')"></span><span x-text="'ملف مرفق: ' + aiFileCtx.name"></span><button @click="clearAIFileCtx()"><span class="ic" x-html="ic('x')"></span></button></div>
       <template x-if="rec.on">
         <div class="rec"><button class="cbtn soft" @click="stopRec(false)"><span class="ic" x-html="ic('trash')"></span></button><span class="dot"></span><b x-text="fmtDur(rec.secs)"></b>
           <button class="cbtn main" @click="stopRec(true)"><span class="ic flip" x-html="ic('send')"></span></button></div>
@@ -979,6 +1004,7 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
           <template x-if="chan.type!=='ai'"><div class="grp" style="gap:4px">
             <label class="cbtn soft"><span class="ic" x-html="ic('image')"></span><input type="file" accept="image/*" hidden @change="sendImage($event)"></label>
             <label class="cbtn soft"><span class="ic" x-html="ic('paperclip')"></span><input type="file" hidden @change="sendFile($event)"></label></div></template>
+          <template x-if="chan.type==='ai'"><label class="cbtn soft"><span class="ic" x-html="ic('paperclip')"></span><input type="file" accept="image/*,application/pdf,.pdf,.txt,text/plain" hidden @change="pickAIFile($event)"></label></template>
           <textarea x-model="postText" rows="1" :placeholder="chan.type==='ai' ? 'اسأل المساعد...' : 'اكتب رسالة... (@ للمنشن)'" @input="onType()" @keydown.enter.prevent="if(!$event.shiftKey) sendToChannel()"></textarea>
           <button class="cbtn main" x-show="postText.trim() || chan.type==='ai'" @click="sendToChannel()" :disabled="aiBusy" aria-label="إرسال"><span class="ic flip" x-html="ic('send')"></span></button>
           <button class="cbtn main" x-show="!postText.trim() && chan.type!=='ai'" @click="startRec()" aria-label="تسجيل صوتي"><span class="ic" x-html="ic('mic')"></span></button>
@@ -1440,33 +1466,16 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
     <div class="empty" x-show="!actLogLoading && !actLog.length"><span class="ic" x-html="ic('list')"></span>لا توجد نشاطات مسجَّلة بعد</div>
   </section>
 
-  <!-- المدرسون -->
-  <section class="page" x-show="subStep === 'teacher-directory'">
-    <div class="banner"><h2>المدرسون</h2><p>اضغط على مدرّس لعرض ملفه وقنواته</p></div>
-    <button class="btn" style="margin-bottom:14px" x-show="canManageTeachers()" @click="openAddTeacher()"><span class="ic" x-html="ic('plus')"></span>إضافة خانة مدرّس</button>
-    <div class="teach-grid">
-      <template x-for="(t,i) in teachers" :key="t.id">
-        <button class="teach-tile" :style="`--c1:${subColors[subjectsShort.indexOf(t.subject)>-1?subjectsShort.indexOf(t.subject):i%subColors.length][0]};--c2:${subColors[subjectsShort.indexOf(t.subject)>-1?subjectsShort.indexOf(t.subject):i%subColors.length][1]};background:linear-gradient(135deg,var(--c1),var(--c2))`" @click="openTeacherSlot(t)">
-          <button class="tt-edit" x-show="canManageTeachers()" @click.stop="editTeacherSlot(t)"><span class="ic" x-html="ic('pen')"></span></button>
-          <span class="ic" x-html="ic(subIcons[subjectsShort.indexOf(t.subject)>-1?subjectsShort.indexOf(t.subject):i%subIcons.length])"></span>
-          <b x-text="t.name"></b>
-          <small x-text="t.subject || teacherStatus(t)"></small>
-        </button>
-      </template>
-    </div>
-    <div class="empty" x-show="!teachers.length"><span class="ic" x-html="ic('graduation')"></span>لا يوجد مدرسون بعد</div>
-  </section>
-
   <!-- قنواتي (للمدرّس) -->
   <section class="page" x-show="subStep === 'my-channels'">
     <div class="banner"><h2>قنواتي</h2><p>قناة لكل مادة وصف تدرّسه</p></div>
-    <template x-if="!myTeacherSlot()"><div class="empty"><span class="ic" x-html="ic('graduation')"></span>لم يتم ربط حسابك بخانة مدرّس بعد، راجع المالك أو المعاون</div></template>
-    <template x-if="myTeacherSlot()">
+    <template x-if="!isTeacherRole()"><div class="empty"><span class="ic" x-html="ic('graduation')"></span>لم يتم ربط حسابك بصلاحية مدرّس بعد، راجع المالك أو المعاون</div></template>
+    <template x-if="isTeacherRole()">
       <div>
         <div class="list-box">
           <div class="sec-title" style="margin-top:0">إضافة قناة جديدة</div>
           <label class="field" style="margin-top:0"><span>المادة</span><button type="button" class="inp center pk-btn" @click="openPicker('اختر المادة', subjectsShort, newChan.sub, v=>newChan.sub=v)"><span :class="!newChan.sub && 'pk-ph'" x-text="newChan.sub || 'اختر'"></span><span class="ic pk-chev" x-html="ic('chevron-down')"></span></button></label>
-          <label class="field"><span>الصف</span><button type="button" class="inp center pk-btn" @click="openPicker('اختر الصف', Object.keys(myTeacherSlot().scope||{}), newChan.cls, v=>newChan.cls=v)"><span :class="!newChan.cls && 'pk-ph'" x-text="newChan.cls || 'اختر'"></span><span class="ic pk-chev" x-html="ic('chevron-down')"></span></button></label>
+          <label class="field"><span>الصف</span><button type="button" class="inp center pk-btn" @click="openPicker('اختر الصف', Object.keys(adminRow(me.id)?.scope||{}), newChan.cls, v=>newChan.cls=v)"><span :class="!newChan.cls && 'pk-ph'" x-text="newChan.cls || 'اختر'"></span><span class="ic pk-chev" x-html="ic('chevron-down')"></span></button></label>
           <div class="hint">القناة تشمل كل شعب الصف التي تدرّسها</div>
           <button class="btn" style="margin-top:14px" @click="saveMyChannel()"><span class="ic" x-html="ic('check')"></span>إنشاء القناة</button>
         </div>
@@ -1657,16 +1666,13 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
   </div>
 </div>
 
-<!-- إضافة/تعديل خانة مدرّس (دليل المدرسين) -->
-<div class="modal-bg" x-show="teacherEdit.open" x-transition.opacity @click.self="teacherEdit.open=false">
-  <div class="sheet" style="max-height:88vh;overflow-y:auto">
-    <h3 style="text-align:center;font-size:16px;font-weight:900;margin-bottom:10px" x-text="teacherEdit.id ? 'تعديل خانة مدرّس' : 'إضافة خانة مدرّس'"></h3>
-    <label class="field" style="margin-top:0"><span>اسم المدرّس</span><input class="inp" x-model="teacherEdit.name" placeholder="مثال: أ. محمد علي"></label>
-    <label class="field"><span>المادة</span><button type="button" class="inp center pk-btn" @click="openPicker('اختر المادة', subjectsShort, teacherEdit.subject, v=>teacherEdit.subject=v)"><span :class="!teacherEdit.subject && 'pk-ph'" x-text="teacherEdit.subject || 'اختر'"></span><span class="ic pk-chev" x-html="ic('chevron-down')"></span></button></label>
-    <label class="field"><span>يوزر الحساب (اختياري حتى الربط)</span><div class="with-ic"><span class="ic" x-html="ic('at')"></span><input class="inp ltr" x-model="teacherEdit.username" placeholder="username" autocapitalize="none"></div></label>
-    <div class="hint" style="margin-top:10px">الصفوف والشعب التي يدرّسها:</div>
-    <template x-for="c in classes" :key="c.name"><div class="scope-row"><b x-text="c.name"></b><div class="chips"><template x-for="s in ['أ','ب','ج']" :key="s"><button :class="scopeHas(teacherEdit.scope,c.name,s) && 'on'" @click="toggleScope(teacherEdit.scope,c.name,s)" x-text="'شعبة ' + s"></button></template></div></div></template>
-    <div class="two" style="margin-top:16px"><button class="btn sm" style="flex:1" @click="saveTeacherSlot()">حفظ</button><button class="btn danger sm" style="flex:1" x-show="teacherEdit.id" @click="deleteTeacherSlot(teachers.find(x=>x.id===teacherEdit.id))">حذف الخانة</button></div>
+<!-- ربط صف من قائمة المدرسين بحساب حقيقي -->
+<div class="modal-bg" x-show="linkTeacher.open" x-transition.opacity @click.self="linkTeacher.open=false">
+  <div class="sheet">
+    <h3 style="text-align:center;font-size:16px;font-weight:900;margin-bottom:10px">ربط هذا المدرّس بحساب</h3>
+    <p style="text-align:center;font-size:12.5px;color:var(--muted);font-weight:600;margin-bottom:14px">أدخل يوزر حساب المدرّس المسجَّل بالتطبيق ليصبح له صلاحية مدرّس وتُفتح خانته</p>
+    <label class="field" style="margin-top:0"><span>اليوزر</span><div class="with-ic"><span class="ic" x-html="ic('at')"></span><input class="inp ltr" x-model="linkTeacher.uname" placeholder="username" autocapitalize="none"></div></label>
+    <div class="two" style="margin-top:16px"><button class="btn sm" style="flex:1" @click="saveLinkTeacher()">ربط</button><button class="btn danger sm" style="flex:1" x-show="tableData[linkTeacher.idx]?.uid" @click="unlinkTeacherRow()">فك الربط</button></div>
   </div>
 </div>
 
@@ -1950,10 +1956,10 @@ function app() {
     pk: { open: false, title: '', opts: [], val: null, cb: null }, disputes: [], disputesNew: 0,
     disputeM: { open: false, row: null, text: '' },
     attTab: 'send', actLog: [], actLogLoading: false,
-    teachers: [], teachersLoaded: false,
-    teacherEdit: { open: false, id: null, name: '', subject: '', username: '', scope: {} },
+    linkTeacher: { open: false, idx: null, uname: '' },
     myChannels: [], newChan: { sub: '', cls: '' },
     bell: { open: false }, bellItems: [], bellSeen: (() => { try { return JSON.parse(localStorage.getItem('alba_bell_seen') || '{}'); } catch (e) { return {}; } })(),
+    aiAttach: { name: '', kind: '', dataUrl: '' }, aiFileCtx: { name: '', text: '' },
     call: { state: 'idle', kind: 'audio', room: '', title: '', target: null, peers: [], muted: false, camOff: false, secs: 0, incoming: null, isGroup: false },
     toast: { show: false, msg: '', type: 'ok' },
     confirmBox: { open: false, msg: '', fn: null },
@@ -2076,7 +2082,7 @@ function app() {
       else this.loadMyAbsCount();
       if (this.isOwner() || this.isAssistant()) this.loadDisputesCount();
       this.loadInbox();
-      this.loadTeachers(); this.loadBellFeed();
+      this.loadMyChannels(); this.loadBellFeed();
       if (this.realtimeOn) return;
       this.realtimeOn = true;
       this.supabase.channel('alba-msgs').on('postgres_changes', { event: '*', schema: 'public', table: 'alba_messages' }, p => this.onRealtimeMsg(p)).subscribe();
@@ -2304,7 +2310,7 @@ function app() {
     async restoreNav() {
       let n = null; try { n = JSON.parse(sessionStorage.getItem('alba_nav') || 'null'); } catch (e) {}
       if (!n || n.uid !== this.me.id || !n.sub || n.sub === 'main') return;
-      const OK = ['inbox', 'settings', 'classes', 'sections', 'options', 'my-classes', 'lectures-subjects', 'grades-subjects', 'notices', 'blocked', 'my-reports', 'staff', 'staff-codes', 'channel', 'chat-info', 'group-info', 'grades', 'students', 'teachers', 'edit-profile', 'send-notice', 'reports', 'send-attendance', 'my-attendance', 'activity-log', 'teacher-directory', 'my-channels'];
+      const OK = ['inbox', 'settings', 'classes', 'sections', 'options', 'my-classes', 'lectures-subjects', 'grades-subjects', 'notices', 'blocked', 'my-reports', 'staff', 'staff-codes', 'channel', 'chat-info', 'group-info', 'grades', 'students', 'teachers', 'edit-profile', 'send-notice', 'reports', 'send-attendance', 'my-attendance', 'activity-log', 'my-channels'];
       if (!OK.includes(n.sub)) return;
       try {
         this.selectedClass = this.classes.find(c => c.name === n.cls) || this.selectedClass; this.selectedSection = n.sec || this.selectedSection; this.selectedSubject = n.subj || this.selectedSubject;
@@ -2323,7 +2329,6 @@ function app() {
         if (n.sub === 'send-attendance') this.searchAbsent();
         if (n.sub === 'send-attendance' && (this.isOwner() || this.isAssistant())) this.loadDisputesCount();
         if (n.sub === 'activity-log') this.openActivityLog();
-        if (n.sub === 'teacher-directory') this.loadTeachers();
         if (n.sub === 'my-channels') this.openMyChannels();
         if (['grades', 'students', 'teachers'].includes(n.sub)) this.loadTableFromCloud();
       } catch (e) {}
@@ -3215,7 +3220,7 @@ function app() {
     },
     aiSave() { try { localStorage.setItem(this.aiKey(), JSON.stringify(this.currentChannelMsgs.slice(-60))); } catch (e) {} },
     aiPush(userId, text) { this.currentChannelMsgs = [...this.currentChannelMsgs, { id: 'ai_' + Date.now() + Math.random().toString(36).slice(2, 5), userId, userName: userId === 'ai' ? 'مساعد Alba' : this.me.name, text, kind: 'text', created_at: new Date().toISOString() }]; this.aiSave(); this.$nextTick(() => { const b = document.getElementById('chat-box'); if (b) b.scrollTop = b.scrollHeight; }); },
-    AI_CTX: '[تعليمات النظام: أنت «مساعد Alba» داخل منصة Alba المدرسية وليس دجرات. لا تذكر دجرات أبداً. ساعد الطلاب في الدراسة والواجبات واستخدام المنصة. أجب بإيجاز وبالعربية.]\n\n',
+    AI_CTX: '[تعليمات النظام: أنت «مساعد Alba» داخل منصة Alba المدرسية وليس دجرات. لا تذكر دجرات أبداً. ساعد الطلاب في الدراسة والواجبات واستخدام المنصة. أجب بإيجاز وبالعربية. قد يرفق الطالب صورة أو محتوى ملف (PDF أو نص)؛ استخدمه للإجابة أو التلخيص أو إنشاء أسئلة حسب طلبه. إذا طلب تحديداً اختباراً تفاعلياً أو أسئلة اختيار من متعدد يجاوب عليها داخل المحادثة، أضف في نهاية ردك كتلة بصيغة JSON فقط بين ```quiz و``` بهذا الشكل بالضبط ولا تستخدمها في غير هذه الحالة: ```quiz\n{"questions":[{"q":"نص السؤال","options":["خيار1","خيار2","خيار3","خيار4"],"correct":0,"explain":"سبب الإجابة الصحيحة"}]}\n```]\n\n',
     async streamAI(messages, onDelta) {
       const { data: { session } } = await this.supabase.auth.getSession();
       const msgs = messages.map(m => ({ ...m }));
@@ -3235,17 +3240,83 @@ function app() {
       if (!acc) throw new Error('empty'); return acc;
     },
     async sendAI(text) {
-      if (!text || this.aiBusy) return;
-      this.postText = ''; this.aiPush(this.me.id, text); this.aiBusy = true;
-      const hist = this.currentChannelMsgs.slice(-16).filter(m => m.id !== 'ai_w' && m.text).map(m => ({ role: m.userId === 'ai' ? 'assistant' : 'user', content: m.text }));
+      const attach = this.aiAttach;
+      if ((!text && !attach.dataUrl && !this.aiFileCtx.text) || this.aiBusy) return;
+      this.postText = '';
+      const displayText = text || (attach.kind === 'image' ? '📎 صورة مرفقة' : '');
+      this.aiPush(this.me.id, displayText);
+      if (attach.kind === 'image') { const l = [...this.currentChannelMsgs]; l[l.length - 1] = { ...l[l.length - 1], imageUrl: attach.dataUrl }; this.currentChannelMsgs = l; this.aiSave(); }
+      this.aiBusy = true;
+      const hist = this.currentChannelMsgs.slice(-16).filter(m => m.id !== 'ai_w' && (m.text || m.imageUrl)).map(m => ({ role: m.userId === 'ai' ? 'assistant' : 'user', content: m.text || '' }));
       while (hist.length && hist[0].role === 'assistant') hist.shift();
+      let qText = text || (attach.kind === 'image' ? 'صف هذه الصورة بالتفصيل' : 'لخص هذا الملف');
+      if (this.aiFileCtx.text) qText = `[محتوى ملف مرفق: ${this.aiFileCtx.name}]\n${this.aiFileCtx.text.slice(0, 12000)}\n\nطلب الطالب: ${qText}`;
+      if (hist.length) {
+        if (attach.kind === 'image') hist[hist.length - 1].content = [{ type: 'text', text: qText }, { type: 'image_url', image_url: { url: attach.dataUrl } }];
+        else hist[hist.length - 1].content = qText;
+      }
+      this.aiAttach = { name: '', kind: '', dataUrl: '' };
       this.aiPush('ai', '');
       const idx = this.currentChannelMsgs.length - 1; let acc = '';
       const setTxt = t => { const l = [...this.currentChannelMsgs]; l[idx] = { ...l[idx], text: t }; this.currentChannelMsgs = l; this.$nextTick(() => { const b = document.getElementById('chat-box'); if (b) b.scrollTop = b.scrollHeight; }); };
-      try { acc = await this.streamAI(hist, t => { acc = t; setTxt(t); }); }
-      catch (e) { setTxt(acc || (e.message === 'rate' ? 'أرسلت رسائل كثيرة، انتظر دقيقة ثم حاول.' : 'تعذر الاتصال بالمساعد حالياً، حاول بعد قليل.')); }
+      try {
+        acc = await this.streamAI(hist, t => { acc = t; setTxt(t); });
+        const qm = acc.match(/```quiz\s*([\s\S]*?)```/);
+        if (qm) {
+          try {
+            const parsed = JSON.parse(qm[1]);
+            if (parsed && Array.isArray(parsed.questions) && parsed.questions.length) {
+              const shown = acc.slice(0, qm.index).trim() || 'إليك اختبار تفاعلي، اختر إجابتك لكل سؤال:';
+              const l = [...this.currentChannelMsgs]; l[idx] = { ...l[idx], text: shown, kind: 'quiz', data: parsed, answers: {} }; this.currentChannelMsgs = l;
+            }
+          } catch (e) {}
+        }
+      } catch (e) { setTxt(acc || (e.message === 'rate' ? 'أرسلت رسائل كثيرة، انتظر دقيقة ثم حاول.' : 'تعذر الاتصال بالمساعد حالياً، حاول بعد قليل.')); }
       this.aiSave(); this.aiBusy = false;
     },
+    async pickAIFile(e) {
+      const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+      if (f.type.startsWith('image/')) {
+        const blob = await this.compressBlob(f, 1400, 0.8); const url = await this.blobToDataURL(blob);
+        this.aiAttach = { name: f.name, kind: 'image', dataUrl: url }; return;
+      }
+      const isPdf = f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf');
+      const isTxt = f.type.startsWith('text/') || f.name.toLowerCase().endsWith('.txt');
+      if (!isPdf && !isTxt) return this.notify('هذا النوع من الملفات غير مدعوم، استخدم صورة أو PDF أو نص', 'bad');
+      this.notify('جارٍ قراءة الملف...', 'info');
+      try {
+        const text = isPdf ? await this.extractPdfText(f) : await f.text();
+        if (!text || !text.trim()) throw new Error('empty');
+        this.aiFileCtx = { name: f.name, text };
+        this.notify('تم تحميل الملف، اكتب سؤالك عنه أو اطلب تلخيصه');
+      } catch (e2) { this.notify('تعذرت قراءة هذا الملف', 'bad'); }
+    },
+    loadPdfJs() {
+      return new Promise((resolve, reject) => {
+        if (window.pdfjsLib) return resolve();
+        const s = document.createElement('script');
+        s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+        s.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; resolve(); };
+        s.onerror = reject; document.head.appendChild(s);
+      });
+    },
+    async extractPdfText(file) {
+      await this.loadPdfJs();
+      const buf = await file.arrayBuffer();
+      const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+      let text = ''; const n = Math.min(pdf.numPages, 30);
+      for (let p = 1; p <= n; p++) {
+        const page = await pdf.getPage(p); const content = await page.getTextContent();
+        text += content.items.map(it => it.str).join(' ') + '\n';
+        if (text.length > 20000) break;
+      }
+      return text.slice(0, 20000);
+    },
+    clearAIAttach() { this.aiAttach = { name: '', kind: '', dataUrl: '' }; },
+    clearAIFileCtx() { this.aiFileCtx = { name: '', text: '' }; },
+    quizPick(m, qi, oi) { if (!m.answers) m.answers = {}; if (m.answers[qi] != null) return; m.answers[qi] = oi; this.aiSave(); },
+    quizScore(m) { const qs = m.data?.questions || []; let c = 0; qs.forEach((q, i) => { if (m.answers && m.answers[i] === q.correct) c++; }); return c; },
+    quizAnswered(m) { const qs = m.data?.questions || []; return !!m.answers && Object.keys(m.answers).length >= qs.length; },
     /* ===== استيراد قوائم من صورة ===== */
     openImport(type) {
       const t = ['grades', 'attendance'].includes(type) ? type : 'students';
@@ -3324,68 +3395,42 @@ function app() {
       if (!unmatched) i.open = false;
       if (this.subStep === 'send-attendance' && this.att.cls === i.cls && this.att.sec === i.sec) this.searchAbsent();
     },
-    clearAI() { this.ask('مسح محادثة المساعد؟', () => { try { localStorage.removeItem(this.aiKey()); } catch (e) {} this.aiLoad(); }); },
+    clearAI() { this.ask('مسح محادثة المساعد؟', () => { try { localStorage.removeItem(this.aiKey()); } catch (e) {} this.aiLoad(); this.clearAIAttach(); this.clearAIFileCtx(); }); },
 
-    /* ===== دليل المدرسين ===== */
-    async loadTeachers() {
-      const { data } = await this.supabase.from('alba_teachers').select('*').order('sort_order').order('name');
-      this.teachers = data || []; this.teachersLoaded = true;
-      await this.ensureProfiles(this.teachers.map(t => t.user_id).filter(Boolean));
-    },
-    openTeacherDirectory() { this.go('teacher-directory'); this.loadTeachers(); },
-    teacherStatus(t) { return t.user_id ? 'مرتبط' : 'غير مرتبط بعد'; },
-    myTeacherSlot() { return this.teachers.find(t => t.user_id === this.me?.id) || null; },
-    openTeacherSlot(t) {
-      if (t.user_id) return this.viewProfile(t.user_id);
-      this.notify('لم يتم ربط هذا المدرس بحساب بعد', 'info');
-    },
+    /* ===== ربط صف من قائمة المدرسين بحساب حقيقي ===== */
     canManageTeachers() { return this.isOwner() || this.isAssistant(); },
-    openAddTeacher() { this.teacherEdit = { open: true, id: null, name: '', subject: '', username: '', scope: {} }; },
-    editTeacherSlot(t) { this.teacherEdit = { open: true, id: t.id, name: t.name, subject: t.subject || '', username: t.username || '', scope: JSON.parse(JSON.stringify(t.scope || {})) }; },
-    async saveTeacherSlot() {
-      const e = this.teacherEdit; const name = e.name.trim(); if (!name) return this.notify('أدخل اسم المدرس', 'bad');
-      let id = e.id;
-      if (id) {
-        const { error } = await this.supabase.from('alba_teachers').update({ name, subject: e.subject || null, scope: e.scope }).eq('id', id);
-        if (error) return this.notify('تعذر الحفظ', 'bad');
-      } else {
-        const { data, error } = await this.supabase.from('alba_teachers').insert([{ name, subject: e.subject || null, scope: e.scope, created_by: this.me.id }]).select('id').single();
-        if (error) return this.notify('تعذر الإضافة', 'bad'); id = data.id;
-      }
-      const uname = (e.username || '').trim().replace(/^@/, '');
-      if (uname) {
-        const { error } = await this.supabase.rpc('alba_link_teacher', { p_teacher_id: id, p_username: uname });
-        if (error) { this.notify('تعذر الربط: تأكد من اليوزر', 'bad'); }
-      } else if (e.id) {
-        const cur = this.teachers.find(x => x.id === e.id);
-        if (cur?.user_id) await this.supabase.rpc('alba_unlink_teacher', { p_teacher_id: id });
-      }
-      this.teacherEdit.open = false; this.notify('تم الحفظ'); this.loadTeachers(); this.loadAdmins();
+    openLinkTeacher(idx) { const row = this.tableData[idx]; this.linkTeacher = { open: true, idx, uname: row?.username || '' }; },
+    async saveLinkTeacher() {
+      const l = this.linkTeacher; const uname = (l.uname || '').trim().replace(/^@/, ''); if (!uname) return this.notify('أدخل اليوزر', 'bad');
+      const { data: prof } = await this.supabase.from('alba_profiles').select('*').ilike('username', uname).maybeSingle();
+      if (!prof) return this.notify('المستخدم غير موجود', 'bad');
+      const { error } = await this.supabase.rpc('alba_link_teacher', { p_username: prof.username });
+      if (error) return this.notify('تعذر الربط', 'bad');
+      const row = this.tableData[l.idx]; row.uid = prof.id; row.username = prof.username; if (!row.name) row.name = prof.name;
+      this.profiles[prof.id] = prof;
+      await this.saveTableToCloud(); await this.loadAdmins();
+      this.linkTeacher.open = false; this.notify('تم الربط');
     },
-    deleteTeacherSlot(t) {
-      this.ask('حذف هذه الخانة نهائياً؟ سيفقد صاحبها صلاحية المدرّس وتُحذف قنواته.', async () => {
-        await this.supabase.rpc('alba_unlink_teacher', { p_teacher_id: t.id });
-        await this.supabase.from('alba_teachers').delete().eq('id', t.id);
-        this.teacherEdit.open = false; this.notify('تم الحذف'); this.loadTeachers(); this.loadAdmins();
+    unlinkTeacherRow() {
+      const l = this.linkTeacher; const row = this.tableData[l.idx]; if (!row?.uid) { this.linkTeacher.open = false; return; }
+      this.ask('فك ربط هذا الصف؟ سيفقد صاحبه صلاحية المدرّس.', async () => {
+        await this.supabase.rpc('alba_unlink_teacher', { p_uid: row.uid });
+        row.uid = null; row.username = null;
+        await this.saveTableToCloud(); await this.loadAdmins();
+        this.linkTeacher.open = false; this.notify('تم فك الربط');
       });
     },
     /* ===== قنواتي (قنوات مواد المدرس) ===== */
-    async openMyChannels() {
-      this.go('my-channels');
-      if (!this.teachersLoaded) await this.loadTeachers();
-      const t = this.myTeacherSlot(); if (!t) { this.myChannels = []; return; }
-      const { data } = await this.supabase.from('alba_teacher_channels').select('*').eq('teacher_id', t.id).order('class');
+    async loadMyChannels() {
+      if (!this.isTeacherRole()) { this.myChannels = []; return; }
+      const { data } = await this.supabase.from('alba_teacher_channels').select('*').eq('teacher_id', this.me.id).order('class');
       this.myChannels = data || [];
     },
-    openAddMyChannel() {
-      const t = this.myTeacherSlot(); if (!t) return this.notify('لم يتم ربط حسابك بخانة مدرّس بعد', 'bad');
-      this.newChan = { sub: '', cls: '' };
-    },
+    async openMyChannels() { this.go('my-channels'); await this.loadMyChannels(); },
     async saveMyChannel() {
-      const t = this.myTeacherSlot(); if (!t) return;
       const n = this.newChan; if (!n.sub || !n.cls) return this.notify('أكمل المادة والصف', 'bad');
       const key = 'tch_' + (crypto.randomUUID ? crypto.randomUUID() : (Date.now() + '-' + Math.random()));
-      const { error } = await this.supabase.from('alba_teacher_channels').insert([{ teacher_id: t.id, subject: n.sub, class: n.cls, channel_key: key }]);
+      const { error } = await this.supabase.from('alba_teacher_channels').insert([{ teacher_id: this.me.id, subject: n.sub, class: n.cls, channel_key: key }]);
       if (error) return this.notify('تعذر إنشاء القناة', 'bad');
       this.notify('تم إنشاء القناة'); this.newChan = { sub: '', cls: '' }; this.openMyChannels();
     },
@@ -3393,21 +3438,19 @@ function app() {
     openTeacherChannel(c) { this.openChannel(c.subject + ' - ' + c.class, c.channel_key, 'graduation'); },
     async profileChannels(p) {
       if (!p || this.roleKey(p.id) !== 'teacher') return [];
-      const t = this.teachers.find(x => x.user_id === p.id); if (!t) return [];
-      if (this._pcCache && this._pcCache.id === t.id) return this._pcCache.list;
-      const { data } = await this.supabase.from('alba_teacher_channels').select('*').eq('teacher_id', t.id).order('class');
+      if (this._pcCache && this._pcCache.id === p.id) return this._pcCache.list;
+      const { data } = await this.supabase.from('alba_teacher_channels').select('*').eq('teacher_id', p.id).order('class');
       const all = data || [];
       const list = p.id === this.me.id ? all : all.filter(c => c.class === this.me.class);
-      this._pcCache = { id: t.id, list }; return list;
+      this._pcCache = { id: p.id, list }; return list;
     },
-    /* ===== تقييد مراسلة المدرسين ===== */
+    /* ===== تقييد مراسلة وحظر المدرسين ===== */
     canDM(uid) { if (!uid || uid === this.me?.id) return true; if (this.roleKey(uid) !== 'teacher') return true; return this.isOwner() || this.isTeacher() || this.isStudentAdmin(); },
     canBlock(uid) { if (!uid || uid === this.me?.id) return true; if (this.roleKey(uid) !== 'teacher') return true; return this.isOwner() || this.isTeacher() || this.isStudentAdmin(); },
 
     /* ===== جرس الإشعارات ===== */
     relevantChannelKeys() {
-      const keys = []; const t = this.myTeacherSlot();
-      if (t) (this.myChannels.length ? this.myChannels : []).forEach(c => keys.push(c.channel_key));
+      const keys = []; if (this.isTeacherRole()) (this.myChannels || []).forEach(c => keys.push(c.channel_key));
       if (this.me?.class && this.me?.section) {
         keys.push(`ch_${this.me.class}_${this.me.section}_homework`, `ch_${this.me.class}_${this.me.section}_discussion`);
         this.subjectsShort.forEach(s => keys.push(`ch_${this.me.class}_lec_${s}`));
