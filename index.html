@@ -3405,7 +3405,7 @@ function app() {
       const { data: prof } = await this.supabase.from('alba_profiles').select('*').ilike('username', uname).maybeSingle();
       if (!prof) return this.notify('المستخدم غير موجود', 'bad');
       const { error } = await this.supabase.rpc('alba_link_teacher', { p_username: prof.username });
-      if (error) return this.notify('تعذر الربط', 'bad');
+      if (error) { console.error('alba_link_teacher', error); return this.notify('تعذر الربط: ' + (error.message || error.code || ''), 'bad'); }
       const row = this.tableData[l.idx]; row.uid = prof.id; row.username = prof.username; if (!row.name) row.name = prof.name;
       this.profiles[prof.id] = prof;
       await this.saveTableToCloud(); await this.loadAdmins();
@@ -3431,7 +3431,7 @@ function app() {
       const n = this.newChan; if (!n.sub || !n.cls) return this.notify('أكمل المادة والصف', 'bad');
       const key = 'tch_' + (crypto.randomUUID ? crypto.randomUUID() : (Date.now() + '-' + Math.random()));
       const { error } = await this.supabase.from('alba_teacher_channels').insert([{ teacher_id: this.me.id, subject: n.sub, class: n.cls, channel_key: key }]);
-      if (error) return this.notify('تعذر إنشاء القناة', 'bad');
+      if (error) { console.error('saveMyChannel', error); return this.notify(error.code === '42501' ? 'لم يتم تحديد صفك وشعبك من الإدارة بعد، راجع المالك أو المعاون' : 'تعذر إنشاء القناة: ' + (error.message || ''), 'bad'); }
       this.notify('تم إنشاء القناة'); this.newChan = { sub: '', cls: '' }; this.openMyChannels();
     },
     deleteMyChannel(c) { this.ask('حذف قناة ' + c.subject + ' ' + c.class + '؟', async () => { await this.supabase.from('alba_teacher_channels').delete().eq('id', c.id); this.openMyChannels(); }); },
