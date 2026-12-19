@@ -201,9 +201,7 @@ select.inp{appearance:none}
 .toast.ok{background:#059669}.toast.bad{background:#e11d48}.toast.info{background:#4f46e5}
 .modal-bg{position:fixed;inset:0;z-index:2500;background:rgba(2,6,23,.6);backdrop-filter:blur(8px);display:flex;align-items:flex-end;justify-content:center;padding:16px}
 .pk-modal-bg{z-index:2800}
-.bell-fab{position:fixed;top:14px;right:14px;z-index:1400;width:44px;height:44px;border-radius:50%;border:none;background:var(--surface);color:var(--text);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center}
-.bell-fab .ic{font-size:21px}
-.bell-fab .bell-n{position:absolute;top:-2px;right:-2px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#ef4444;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+.icon-btn .bell-n{position:absolute;top:-2px;right:-2px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#ef4444;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
 .modal{width:100%;max-width:440px;max-height:88vh;overflow-y:auto;background:var(--surface);border-radius:32px;padding:26px 22px;border:1px solid var(--line);animation:rise .3s both}
 .modal h3{font-size:18px;font-weight:900;text-align:center;margin-bottom:6px}
 .modal p{font-size:13px;color:var(--muted);text-align:center;margin-bottom:18px;font-weight:600}
@@ -748,6 +746,7 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
     <div class="spacer" x-show="!stack.length"></div>
     <div class="brand"><b>Alba</b><small x-text="roleName(me.id) + (me.class ? ' • ' + me.class : '')"></small></div>
     <div class="grp">
+      <button class="icon-btn" @click="openBell()" aria-label="الإشعارات"><span class="ic" x-html="ic('bell')"></span><span class="bell-n" x-show="bellCount()" x-text="bellCount() > 9 ? '9+' : bellCount()"></span></button>
       <button class="icon-btn" @click="toggleTheme()" aria-label="الوضع"><span class="ic" x-html="ic(darkMode ? 'sun' : 'moon')"></span></button>
       <img class="avatar-sm" :src="avatarOf(me, me.name)" @click="tab('settings')" alt="">
     </div>
@@ -988,6 +987,12 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
         <div class="ythd" x-text="yt.kind==='song' ? 'اقتراحات أغاني' : 'اقتراحات فيديو'"></div>
         <div class="ytl" x-show="yt.loading">جارٍ البحث...</div><div class="ytl" x-show="yt.err && !yt.loading" x-text="yt.err"></div>
         <template x-for="it in yt.items" :key="it.id"><button class="ytr" @click="pickYT(it)"><img :src="it.thumb" alt=""><span><b x-text="it.title"></b><small x-text="(it.by || '') + (it.dur ? ' • ' + it.dur : '')"></small></span></button></template>
+      </div>
+      <div class="ytpop" x-show="fsrch.open" x-transition>
+        <div class="ythd">اقتراحات ملفات</div>
+        <div class="ytl" x-show="fsrch.loading || fsrch.busy" x-text="fsrch.busy ? 'جارٍ إحضار الملف...' : 'جارٍ البحث...'"></div>
+        <div class="ytl" x-show="fsrch.err && !fsrch.loading && !fsrch.busy" x-text="fsrch.err"></div>
+        <template x-for="(it,i) in fsrch.items" :key="i"><button class="ytr" :disabled="fsrch.busy" @click="pickFileSuggestion(it)"><span class="ic" style="width:36px;flex:none;font-size:22px" x-html="ic('file')"></span><span><b x-text="it.title"></b><small x-text="it.displayLink || it.link"></small></span></button></template>
       </div>
       <div class="mpop" x-show="mention.open"><template x-for="p in mention.list" :key="p.id">
         <button @click="pickMention(p)"><img :src="avatarOf(p,p.name)" alt=""><span><b x-text="p.name"></b><small x-text="'@'+p.username"></small></span></button></template></div>
@@ -1539,8 +1544,6 @@ body>.toast,body>.modal-bg,body>.lightbox{position:fixed}
     </template>
   </section>
 
-  <button class="bell-fab" x-show="subStep !== 'channel'" @click="openBell()" aria-label="الإشعارات"><span class="ic" x-html="ic('bell')"></span><span class="bell-n" x-show="bellCount()" x-text="bellCount() > 9 ? '9+' : bellCount()"></span></button>
-
   <div class="modal-bg" x-show="bell.open" @click.self="bell.open=false">
     <div class="sheet" style="max-height:78vh">
       <div class="pk-head"><b>الإشعارات</b><button @click="bell.open=false"><span class="ic" x-html="ic('x')"></span></button></div>
@@ -1948,6 +1951,7 @@ function app() {
     themeList: [{ id: 'light', n: 'فاتح', c: 'linear-gradient(135deg,#fff,#c7d2fe)' }, { id: 'dark', n: 'داكن', c: 'linear-gradient(135deg,#1e293b,#6366f1)' }, { id: 'ocean', n: 'محيط', c: 'linear-gradient(135deg,#0284c7,#22d3ee)' }, { id: 'forest', n: 'غابة', c: 'linear-gradient(135deg,#059669,#84cc16)' }, { id: 'sunset', n: 'غروب', c: 'linear-gradient(135deg,#f97316,#ec4899)' }, { id: 'royal', n: 'ملكي', c: 'linear-gradient(135deg,#7c3aed,#f472b6)' }, { id: 'rose', n: 'وردي', c: 'linear-gradient(135deg,#fff,#f472b6)' }, { id: 'amoled', n: 'أسود', c: 'linear-gradient(135deg,#000,#404040)' }],
     wall: (() => { try { return localStorage.getItem('alba_wall') || ''; } catch (e) { return ''; } })(),
     diag: { open: false, lines: [] }, exitBox: false, ytPlay: '', yt: { open: false, items: [], loading: false, kind: 'video' },
+    fsrch: { open: false, items: [], loading: false, err: '', busy: false },
     ready: false, mutes: [], muteSheet: false,
     imp: { open: false, type: 'students', cls: '', sec: '', sub: '', file: null, prev: '', rows: [], busy: false },
     reports: [], reportsNew: 0, reportModal: { open: false, target: null, text: '', ctx: '', q: '', results: [] },
@@ -2887,7 +2891,7 @@ function app() {
       catch (err) { this.notify('تعذر رفع الملف', 'bad'); }
     },
     async onType() {
-      this.sendTyping(); this.ytSuggest();
+      this.sendTyping(); this.ytSuggest(); this.fileSuggest();
       const m = this.postText.match(/(?:^|\s)@([a-z0-9_.]*)$/i);
       if (!m || this.chan.type === 'ai') { this.mention.open = false; return; }
       const q = m[1].toLowerCase(); let pool = [];
@@ -2928,6 +2932,47 @@ function app() {
       await this.postMessage({ text: it.title, kind, media: it.id });
     },
     ytSrc(m) { return 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(m.media) + '?autoplay=1&playsinline=1&rel=0'; },
+    /* ===== البحث عن ملف (اكتب: مل <اسم الملف>) ===== */
+    fileSuggest() {
+      clearTimeout(this._fsT);
+      const m = this.postText.match(/^مل\s+(.{2,80})$/);
+      if (!m || this.chan.type === 'ai' || this.postState() || this.editing) { this.fsrch = { ...this.fsrch, open: false }; return; }
+      const q = m[1].trim();
+      this._fsT = setTimeout(async () => {
+        this.fsrch = { open: true, items: [], loading: true, err: '', busy: false };
+        try {
+          const { data, error } = await this.supabase.functions.invoke('alba-filesearch', { body: { action: 'search', q } });
+          if (error) throw error;
+          if (this.postText.trim() === 'مل ' + q) this.fsrch = { open: true, items: (data?.items || []).slice(0, 5), loading: false, err: (data?.items || []).length ? '' : (data?.note || 'لا توجد نتائج'), busy: false };
+        } catch (e) {
+          const st = e?.context?.status;
+          this.fsrch = { open: true, items: [], loading: false, err: st === 404 || !st ? 'دالة البحث عن الملفات غير منشورة في Supabase' : 'تعذر البحث الآن (' + st + ')', busy: false };
+        }
+      }, 700);
+    },
+    async pickFileSuggestion(it) {
+      if (this.fsrch.busy) return;
+      this.fsrch = { ...this.fsrch, busy: true };
+      this.postText = '';
+      this.notify('جارٍ التحضير...', 'info');
+      try {
+        const { data, error } = await this.supabase.functions.invoke('alba-filesearch', { body: { action: 'fetch', url: it.link } });
+        if (error) throw error;
+        if (data?.isFile && data?.base64) {
+          const bin = atob(data.base64); const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          const ct = data.contentType || 'application/octet-stream';
+          const blob = new Blob([bytes], { type: ct });
+          const name = data.filename || it.title || 'ملف';
+          const ext = (name.split('.').pop() || 'bin').replace(/[^a-z0-9]/gi, '').slice(0, 8) || 'bin';
+          const url = await this.uploadMedia(blob, ext, ct);
+          await this.postMessage({ kind: ct.startsWith('image/') ? 'image' : 'file', media: url, text: name });
+        } else {
+          await this.postMessage({ text: (it.title ? it.title + '\n' : '') + (data?.link || it.link), kind: 'text' });
+        }
+      } catch (e) { this.notify('تعذر إحضار الملف، جرّب رابطاً آخر', 'bad'); }
+      this.fsrch = { open: false, items: [], loading: false, err: '', busy: false };
+    },
     snippet(m) { if (!m) return ''; return (m.kind === 'text' || !m.kind) ? (m.text || '').slice(0, 60) : (KIND_LABEL[m.kind] || ''); },
     jumpTo(id) { const el = document.getElementById('m_' + id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); },
     reactList(m) { const r = m.reactions || {}; return ['heart', 'thumb', 'star', 'flame'].filter(k => (r[k] || []).length).map(k => ({ k, n: r[k].length, mine: r[k].includes(this.me.id) })); },
