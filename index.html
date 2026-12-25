@@ -15,8 +15,8 @@
 <script>
   try { const t = localStorage.getItem('alba_theme'); document.documentElement.dataset.theme = ['light','dark','ocean','forest','sunset','rose','amoled','royal'].includes(t) ? t : 'dark'; } catch(e) { document.documentElement.dataset.theme = 'dark'; }
 </script>
-<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="https://unpkg.com/alpinejs@3.14.1/dist/cdn.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
@@ -3336,19 +3336,17 @@ function app() {
         this.notify('تم تحميل الملف، اكتب سؤالك عنه أو اطلب تلخيصه');
       } catch (e2) { this.notify('تعذرت قراءة هذا الملف', 'bad'); }
     },
-    loadPdfJs() {
-      return new Promise((resolve, reject) => {
-        if (window.pdfjsLib) return resolve();
-        const s = document.createElement('script');
-        s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
-        s.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; resolve(); };
-        s.onerror = reject; document.head.appendChild(s);
-      });
+    async loadPdfJs() {
+      // نسخة 3.11.174 القديمة فيها ثغرة تنفيذ كود عشوائي (CVE-2024-4367)، لذا ننتقل لبناء وحدات ES الحديث والمُصلَح (4.4.168+)
+      if (this._pdfjs) return this._pdfjs;
+      const mod = await import('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs');
+      mod.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.worker.min.mjs';
+      this._pdfjs = mod; return mod;
     },
     async extractPdfText(file) {
-      await this.loadPdfJs();
+      const pdfjsLib = await this.loadPdfJs();
       const buf = await file.arrayBuffer();
-      const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+      const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
       let text = ''; const n = Math.min(pdf.numPages, 30);
       for (let p = 1; p <= n; p++) {
         const page = await pdf.getPage(p); const content = await page.getTextContent();
